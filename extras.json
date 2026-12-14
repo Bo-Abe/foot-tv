@@ -1,0 +1,187 @@
+[
+ {
+  "utc": "2026-12-15T20:00:00Z",
+  "timeTbc": false,
+  "match": "Manchester City – Bradford",
+  "teams": [
+   "mci"
+  ],
+  "comp": "Carabao Cup",
+  "fr": [],
+  "uk": [
+   "Sky Sports"
+  ],
+  "es": [],
+  "blackout": false
+ },
+ {
+  "utc": "2026-12-16T16:00:00Z",
+  "timeTbc": false,
+  "match": "PSG – vainqueur de la Challenger Cup",
+  "teams": [
+   "psg"
+  ],
+  "comp": "Coupe intercontinentale (finale)",
+  "fr": [
+   "M6",
+   "beIN SPORTS"
+  ],
+  "uk": [
+   "DAZN"
+  ],
+  "es": [
+   "DAZN"
+  ],
+  "blackout": false
+ },
+ {
+  "utc": "2026-12-16T20:00:00Z",
+  "timeTbc": false,
+  "match": "Liverpool – Bournemouth",
+  "teams": [
+   "liv"
+  ],
+  "comp": "Carabao Cup",
+  "fr": [],
+  "uk": [
+   "Sky Sports",
+   "ITV"
+  ],
+  "es": [],
+  "blackout": false
+ },
+ {
+  "utc": "2026-12-19T20:00:00Z",
+  "timeTbc": false,
+  "match": "Milizac – PSG",
+  "teams": [
+   "psg"
+  ],
+  "comp": "Coupe de France",
+  "fr": [
+   "beIN SPORTS"
+  ],
+  "uk": [],
+  "es": [],
+  "blackout": false
+ },
+ {
+  "utc": "2026-12-20T13:45:00Z",
+  "timeTbc": false,
+  "match": "Castanet – Marseille",
+  "teams": [
+   "om"
+  ],
+  "comp": "Coupe de France",
+  "fr": [
+   "beIN SPORTS 2",
+   "France 3"
+  ],
+  "uk": [],
+  "es": [],
+  "blackout": false
+ },
+ {
+  "utc": "2026-12-20T13:45:00Z",
+  "timeTbc": false,
+  "match": "Lyon – Nancy",
+  "teams": [
+   "lyo"
+  ],
+  "comp": "Coupe de France",
+  "fr": [
+   "beIN SPORTS",
+   "France 3"
+  ],
+  "uk": [],
+  "es": [],
+  "blackout": false
+ },
+ {
+  "utc": "2026-12-20T20:00:00Z",
+  "timeTbc": false,
+  "match": "Reipertswiller – Lens",
+  "teams": [
+   "rcl"
+  ],
+  "comp": "Coupe de France",
+  "fr": [
+   "beIN SPORTS 1"
+  ],
+  "uk": [],
+  "es": [],
+  "blackout": false
+ },
+ {
+  "utc": "2027-01-08T19:45:00Z",
+  "timeTbc": false,
+  "match": "Bradford – Arsenal",
+  "teams": [
+   "ars"
+  ],
+  "comp": "FA Cup",
+  "fr": [],
+  "uk": [
+   "TNT Sports 1",
+   "HBO Max"
+  ],
+  "es": [
+   "Movistar Plus+"
+  ],
+  "blackout": false
+ },
+ {
+  "utc": "2027-01-09T17:15:00Z",
+  "timeTbc": false,
+  "match": "Nottingham Forest – Liverpool",
+  "teams": [
+   "liv"
+  ],
+  "comp": "FA Cup",
+  "fr": [],
+  "uk": [
+   "BBC One",
+   "TNT Sports 2"
+  ],
+  "es": [
+   "Movistar Plus+"
+  ],
+  "blackout": false
+ },
+ {
+  "utc": "2027-01-09T20:00:00Z",
+  "timeTbc": false,
+  "match": "Exeter – Manchester City",
+  "teams": [
+   "mci"
+  ],
+  "comp": "FA Cup",
+  "fr": [],
+  "uk": [
+   "TNT Sports 1",
+   "HBO Max"
+  ],
+  "es": [
+   "Movistar Plus+"
+  ],
+  "blackout": false
+ },
+ {
+  "utc": "2027-01-10T16:30:00Z",
+  "timeTbc": false,
+  "match": "Chelsea – Manchester United",
+  "teams": [
+   "mun"
+  ],
+  "comp": "FA Cup",
+  "fr": [],
+  "uk": [
+   "TNT Sports 1",
+   "HBO Max"
+  ],
+  "es": [
+   "Movistar Plus+"
+  ],
+  "blackout": false
+ }
+]

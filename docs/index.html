@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<title>Foot à la télé France, Royaume-Uni, Espagne</title>
+<meta name="claude:search" content="Guide TV des matchs de football de grands clubs européens, avec les chaînes en France, au Royaume-Uni et en Espagne. On choisit une équipe dans une liste et on affiche une semaine ou un mois de diffusions.">
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#15201a;--mute:#5c6a61;--line:#dde3dd;--acc:#146c43;--fr:#e6edfb;--frk:#1d3f8f;--uk:#fbe9ea;--ukk:#8f1d2c;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1411;--card:#17201b;--ink:#e8efe9;--mute:#9aa9a0;--line:#2a362f;--acc:#5fd09a;--fr:#1c2a4a;--frk:#b9ccff;--uk:#43202a;--ukk:#ffc0c8;--warn:#f0c46a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 14px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>h1{font-size:23px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 16px;font-size:13px}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+select{width:100%}.row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.seg button{flex:1;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.nav button{cursor:pointer;min-width:46px}.nav button:disabled{opacity:.35}.nav span{flex:1;text-align:center;font-weight:600}</style>
+<h1>Foot à la télé</h1>
+<p class="sub" id="upd">Chargement…</p>
+<label for="team">Équipe</label><select id="team"></select>
+<div class="row seg"><button id="bw" aria-pressed="true">Semaine</button><button id="bm" aria-pressed="false">Mois</button></div>
+<div class="row nav" id="nav"><button id="prev" aria-label="Semaine précédente">‹</button><span id="range"></span><button id="next" aria-label="Semaine suivante">›</button></div>
+<style>h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:22px 0 8px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}.t{font-weight:700;color:var(--ink);font-size:14px}
+.teams{font-weight:700;font-size:16px;margin:4px 0 8px}
+.tv{display:flex;gap:8px;margin-top:5px;align-items:flex-start}.tv b{font-size:11px;width:28px;padding-top:4px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.c{border-radius:6px;padding:2px 8px;font-size:13px}.fr{background:var(--fr);color:var(--frk)}.uk{background:var(--uk);color:var(--ukk)}.es{background:#fdf0c8;color:#6b4a00}@media (prefers-color-scheme:dark){.es{background:#3d3212;color:#f6dc8c}}
+.no{font-size:13px;color:var(--mute);padding-top:2px}.q{color:var(--warn);font-size:12px;margin-top:6px}</style>
+<style>h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:22px 0 8px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}.t{font-weight:700;color:var(--ink);font-size:14px}
+.teams{font-weight:700;font-size:16px;margin:4px 0 8px}
+.tv{display:flex;gap:8px;margin-top:5px;align-items:flex-start}.tv b{font-size:11px;width:28px;padding-top:4px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.c{border-radius:6px;padding:2px 8px;font-size:13px}.fr{background:var(--fr);color:var(--frk)}.uk{background:var(--uk);color:var(--ukk)}.es{background:#fdf0c8;color:#6b4a00}@media (prefers-color-scheme:dark){.es{background:#3d3212;color:#f6dc8c}}
+.no{font-size:13px;color:var(--mute);padding-top:2px}.q{color:var(--warn);font-size:12px;margin-top:6px}</style>
+<p class="sub" id="count" style="margin:14px 0 0"></p><div id="list"></div>
+<p class="sub" style="margin-top:24px">Heure de votre téléphone. ✓ = chaîne trouvée dans le programme TV ; sinon, chaîne habituelle pour la compétition, à vérifier.</p>
+</main><script>
+const $=i=>document.getElementById(i),DAY=864e5;
+let D={teams:{},matches:[]},week=0,mode="w",team="all";
+try{team=localStorage.getItem("team")||"all"}catch(e){}
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f=(x,o)=>x.toLocaleDateString("fr-FR",o);
+function tv(m,k){const x=m[k],ok=(m.confirmed||[]).includes(k);
+ const b=x.length?`<span class="chips">${x.map(n=>`<span class="c ${k}">${esc(n)}${ok?" ✓":""}</span>`).join("")}</span>`:`<span class="no">${k==="uk"&&m.blackout?"Pas de direct TV (samedi 15 h)":"À confirmer"}</span>`;
+ return `<div class="tv"><b>${k.toUpperCase()}</b>${b}</div>`}
+function draw(){
+ const today=new Date();today.setHours(0,0,0,0);
+ const last=new Date(+today+31*DAY),a=mode==="w"?new Date(+today+week*7*DAY):today,b=mode==="w"?new Date(Math.min(+a+7*DAY,+last)):last;
+ $("nav").style.display=mode==="w"?"flex":"none";$("prev").disabled=week===0;$("next").disabled=week===4;
+ const s={day:"numeric",month:"short"};$("range").textContent=f(a,s)+" – "+f(new Date(+b-1),s);
+ const r=D.matches.filter(m=>{const t=new Date(m.utc);return t>=a&&t<b&&(team==="all"||m.teams.includes(team))});
+ $("count").textContent=r.length?r.length+(r.length>1?" matchs":" match"):"Aucun match programmé sur cette période.";
+ let prev="",h="";
+ for(const m of r){const t=new Date(m.utc),day=f(t,{weekday:"long",day:"numeric",month:"long"});
+  if(day!==prev){h+=`<h2>${day}</h2>`;prev=day}
+  h+=`<article class="m"><div class="top"><span class="t">${m.timeTbc?"Heure à confirmer":t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span><span>${esc(m.comp)}</span></div><div class="teams">${esc(m.match)}</div>${tv(m,"fr")}${tv(m,"uk")}${tv(m,"es")}</article>`}
+ $("list").innerHTML=h}
+function setMode(x){mode=x;$("bw").setAttribute("aria-pressed",x==="w");$("bm").setAttribute("aria-pressed",x==="m");draw()}
+$("bw").onclick=()=>setMode("w");$("bm").onclick=()=>setMode("m");
+$("prev").onclick=()=>{week--;draw()};$("next").onclick=()=>{week++;draw()};
+$("team").onchange=e=>{team=e.target.value;try{localStorage.setItem("team",team)}catch(_){}draw()};
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;
+ $("upd").textContent="Mis à jour le "+f(new Date(j.updated),{day:"numeric",month:"long",year:"numeric"});
+ $("team").innerHTML='<option value="all">Toutes les équipes</option>'+Object.entries(j.teams).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("");
+ if(team!=="all"&&!j.teams[team])team="all";$("team").value=team;draw()}).catch(()=>$("upd").textContent="Impossible de charger les matchs.");
+</script></body></html>

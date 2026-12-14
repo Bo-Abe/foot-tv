@@ -1,0 +1,14 @@
+# Foot à la télé (gratuit, sans base de données)
+
+1. Créez un compte gratuit sur https://www.football-data.org et copiez votre clé API.
+2. Sur GitHub, créez un dépôt public et déposez-y tout le contenu de ce dossier, y compris `.github` (dossier caché).
+3. Settings > Secrets and variables > Actions > New repository secret : `FOOTBALL_DATA_TOKEN` = votre clé.
+4. Settings > Pages > Deploy from a branch > `main`, dossier `/docs`.
+5. Actions > Mise à jour des matchs > Run workflow. Vérifiez le journal.
+6. Partagez l'adresse https://VOTRE-NOM.github.io/NOM-DU-DEPOT/ (menu du navigateur > Ajouter à l'écran d'accueil).
+
+## À savoir
+- Coupes nationales et finale intercontinentale : à ajouter à la main dans `extras.json`. La Ligue Europa (Lyon) n'est pas incluse.
+- Chaînes habituelles et adresses des programmes TV : `config.json`. L'adresse britannique est à vérifier au premier lancement.
+- Les programmes TV ne couvrent que quelques jours ; au-delà, la chaîne affichée est la chaîne habituelle.
+- Usage privé : vérifiez les conditions de football-data.org et de la source des programmes TV.
