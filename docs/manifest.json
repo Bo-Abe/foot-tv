@@ -1,1 +1,19 @@
-{"name":"Foot TV","short_name":"Foot TV","start_url":".","display":"standalone","background_color":"#0e1411","theme_color":"#146c43"}
+{
+  "name": "Foot TV",
+  "short_name": "Foot TV",
+  "description": "Matchs de football, chaînes TV, heures locales, scores et buteurs.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c5c33",
+  "theme_color": "#0c5c33",
+  "categories": ["sports"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

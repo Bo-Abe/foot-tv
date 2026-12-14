@@ -12,3 +12,5 @@
 - Chaînes habituelles et adresses des programmes TV : `config.json`. L'adresse britannique est à vérifier au premier lancement.
 - Les programmes TV ne couvrent que quelques jours ; au-delà, la chaîne affichée est la chaîne habituelle.
 - Usage privé : vérifiez les conditions de football-data.org et de la source des programmes TV.
+- Contrôle des clubs : FOOTBALL_DATA_TOKEN=... python update.py --check liste les clubs de config.json non reconnus par l'API ou reconnus en double.
+- Le service worker (docs/sw.js) met la page et les dernières données en cache pour l'usage hors connexion.

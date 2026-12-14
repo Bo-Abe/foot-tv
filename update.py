@@ -117,18 +117,40 @@ def enrich(matches, cfg, country, xml):
             return [norm(side)]
         a, b = words(sides[0]), words(sides[1])
         kick = parse(m["utc"])
-        found = sorted({ch for start, ch, txt in progs
-                        if abs(start - kick) <= timedelta(minutes=45)
-                        and any(w in txt for w in a) and any(w in txt for w in b)})
+        hits = [(start, ch) for start, ch, txt in progs
+                if abs(start - kick) <= timedelta(minutes=45)
+                and any(w in txt for w in a) and any(w in txt for w in b)]
+        found = sorted({ch for _, ch in hits})
         if found:
             m[country] = found[:3]
             m.setdefault("confirmed", []).append(country)
+            # heure réelle du programme (UTC), affichée dans la bulle des chaînes
+            m.setdefault("at", {})[country] = min(s for s, _ in hits).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+def check_teams(cfg, token):
+    """Contrôle : chaque club de config.json est-il reconnu, et une seule fois par compétition ? (python update.py --check)"""
+    seen = {k: [] for k in cfg["teams"]}
+    for code in cfg["competitions"]:
+        time.sleep(6.5)  # offre gratuite : 10 appels par minute
+        teams = json.loads(get(f"https://api.football-data.org/v4/competitions/{code}/teams", {"X-Auth-Token": token}))["teams"]
+        for k, v in cfg["teams"].items():
+            hit = [t["name"] for t in teams if v in (t.get("name") or "")]
+            if len(hit) > 1:
+                print(f"AMBIGU  {k} ({v}) dans {code} : {hit}")
+            seen[k] += hit
+    missing = [k for k, v in seen.items() if not v]
+    for k in missing:
+        print(f"ABSENT  {k} ({cfg['teams'][k]}) : aucun club reconnu, corriger config.json")
+    print(f"{len(seen) - len(missing)}/{len(seen)} clubs reconnus")
+    return not missing
 
 def main():
     cfg = json.load(open("config.json", encoding="utf8"))
     token = os.environ.get("FOOTBALL_DATA_TOKEN")
     if not token:
         sys.exit("FOOTBALL_DATA_TOKEN manquant")
+    if "--check" in sys.argv:
+        sys.exit(0 if check_teams(cfg, token) else 1)
     now = datetime.now(timezone.utc)
     start, end = now.date(), (now + timedelta(days=31)).date()
     matches = fixtures(cfg, token, start - timedelta(days=1), end)  # en cas d'erreur, l'ancien data.json reste en place
@@ -136,7 +158,8 @@ def main():
         old = {(o["utc"], o["match"]): o["goals"] for o in json.load(open("docs/data.json", encoding="utf8"))["matches"] if "goals" in o}
     except Exception:
         old = {}
-    add_goals(matches, token, old)
+    if cfg.get("goals"):  # buteurs : offre payante de football-data.org uniquement (désactivé par défaut)
+        add_goals(matches, token, old)
     for m in matches:
         m.pop("_id", None)
         m.pop("_home", None)
@@ -148,7 +171,15 @@ def main():
         except Exception as e:
             print(f"Programme TV {country} indisponible : {e}")
     matches.sort(key=lambda m: m["utc"])
-    json.dump(dict(updated=str(start), teams=cfg["names"], matches=matches),
+    doc = dict(updated=str(start), teams=cfg["names"], matches=matches)
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:  # l'horodatage ne change que si les données changent (évite un commit à chaque exécution)
+        previous = json.load(open("docs/data.json", encoding="utf8"))
+        if {k: v for k, v in previous.items() if k != "generatedAt"} == doc:
+            stamp = previous.get("generatedAt", stamp)
+    except Exception:
+        pass
+    json.dump({**doc, "generatedAt": stamp},
               open("docs/data.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print(len(matches), "matchs")
 

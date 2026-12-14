@@ -15,5 +15,6 @@
   "es": "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz",
   "it": "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz"
  },
+ "goals": false,
  "sportChannels": "sport|canal|bein|dazn|tnt|sky|movistar|ligue|m6|france 3|bbc|itv|premier"
 }
