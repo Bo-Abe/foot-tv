@@ -1,4 +1,4 @@
-# Foot à la télé (gratuit, sans base de données)
+# Foot TV (gratuit, sans base de données)
 
 1. Créez un compte gratuit sur https://www.football-data.org et copiez votre clé API.
 2. Sur GitHub, créez un dépôt public et déposez-y tout le contenu de ce dossier, y compris `.github` (dossier caché).

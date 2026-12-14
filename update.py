@@ -16,7 +16,28 @@ def norm(s):
 ALIASES = {"Manchester United": ["man utd", "manchester united", "man united"], "Manchester City": ["man city", "manchester city"],
            "Paris Saint-Germain": ["psg", "paris saint-germain", "paris sg"], "Olympique de Marseille": ["marseille"],
            "Olympique Lyonnais": ["lyon"], "Racing Club de Lens": ["lens"], "Atlético de Madrid": ["atletico"],
-           "FC Barcelona": ["barcelon", "barca"], "Arsenal FC": ["arsenal"], "Liverpool FC": ["liverpool"]}
+           "FC Barcelona": ["barcelon", "barca"], "Arsenal FC": ["arsenal"], "Liverpool FC": ["liverpool"],
+           "Chelsea": ["chelsea"],
+           "Tottenham": ["tottenham", "spurs"],
+           "Newcastle United": ["newcastle"],
+           "Aston Villa": ["aston villa"],
+           "Monaco": ["monaco"],
+           "Lille": ["lille"],
+           "Sevilla": ["sevilla", "seville"],
+           "Athletic Club": ["athletic"],
+           "Villarreal": ["villarreal"],
+           "Borussia Dortmund": ["dortmund", "bvb"],
+           "Leverkusen": ["leverkusen"],
+           "RB Leipzig": ["leipzig"],
+           "Eintracht Frankfurt": ["frankfurt", "francfort"],
+           "Juventus": ["juventus", "juve"],
+           "AC Milan": ["milan"],
+           "Internazionale": ["inter"],
+           "Napoli": ["napoli"],
+           "AS Roma": ["roma"],
+           "Lazio": ["lazio"],
+           "Atalanta": ["atalanta"],
+           "Real Sociedad": ["sociedad"]}
 
 def parse(u):
     return datetime.strptime(u, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
@@ -36,7 +57,7 @@ def fixtures(cfg, token, start, end):
             out.append(dict(utc=m["utcDate"], timeTbc=m["status"] == "SCHEDULED",
                 match=f'{home.get("shortName") or names[0]} – {away.get("shortName") or names[1]}',
                 teams=ids, comp=comp["name"], fr=comp["fr"], uk=[] if blackout else comp["uk"],
-                es=comp["es"], blackout=blackout, confirmed=[]))
+                es=comp["es"], it=comp.get("it", []), us=comp.get("us", []), blackout=blackout, confirmed=[]))
     return out
 
 def enrich(matches, cfg, country, xml):

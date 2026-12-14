@@ -2,6 +2,8 @@ name: Mise à jour des matchs
 on:
   schedule:
     - cron: "17 4,14 * * *"   # deux fois par jour (heure UTC)
+  push:
+    paths: [config.json, extras.json, update.py]
   workflow_dispatch:           # bouton "Run workflow" pour relancer à la main
 permissions:
   contents: write

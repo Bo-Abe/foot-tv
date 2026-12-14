@@ -1,17 +1,19 @@
 {
- "teams": {"ars":"Arsenal FC","mun":"Manchester United","mci":"Manchester City","liv":"Liverpool FC","psg":"Paris Saint-Germain","om":"Olympique de Marseille","lyo":"Olympique Lyonnais","rcl":"Racing Club de Lens","bay":"Bayern","rma":"Real Madrid","atm":"Atlético de Madrid","bar":"FC Barcelona"},
- "names": {"ars":"Arsenal","mun":"Manchester United","mci":"Manchester City","liv":"Liverpool","psg":"Paris Saint-Germain","om":"Marseille","lyo":"Lyon","rcl":"Lens","bay":"Bayern de Munich","rma":"Real Madrid","atm":"Atlético de Madrid","bar":"Barcelone"},
+ "teams": {"ars":"Arsenal FC","mun":"Manchester United","mci":"Manchester City","liv":"Liverpool FC","psg":"Paris Saint-Germain","om":"Olympique de Marseille","lyo":"Olympique Lyonnais","rcl":"Racing Club de Lens","bay":"Bayern","rma":"Real Madrid","atm":"Atlético de Madrid","bar":"FC Barcelona","che":"Chelsea","tot":"Tottenham","new":"Newcastle United","avl":"Aston Villa","mon":"Monaco","lil":"Lille","nic":"OGC Nice","rso":"Real Sociedad","sev":"Sevilla","ath":"Athletic Club","vil":"Villarreal","bvb":"Borussia Dortmund","b04":"Leverkusen","rbl":"RB Leipzig","sge":"Eintracht Frankfurt","juv":"Juventus","mil":"AC Milan","int":"Internazionale","nap":"Napoli","rom":"AS Roma","laz":"Lazio","ata":"Atalanta"},
+ "names": {"ars":"Arsenal","mun":"Manchester United","mci":"Manchester City","liv":"Liverpool","psg":"Paris Saint-Germain","om":"Marseille","lyo":"Lyon","rcl":"Lens","bay":"Bayern de Munich","rma":"Real Madrid","atm":"Atlético de Madrid","bar":"Barcelone","che":"Chelsea","tot":"Tottenham","new":"Newcastle","avl":"Aston Villa","mon":"Monaco","lil":"Lille","nic":"Nice","rso":"Real Sociedad","sev":"Séville","ath":"Athletic Bilbao","vil":"Villarreal","bvb":"Dortmund","b04":"Leverkusen","rbl":"Leipzig","sge":"Francfort","juv":"Juventus","mil":"Milan AC","int":"Inter Milan","nap":"Naples","rom":"AS Rome","laz":"Lazio","ata":"Atalanta"},
  "competitions": {
-  "PL": {"name":"Premier League","fr":["Canal+"],"uk":["Sky Sports ou TNT Sports"],"es":["DAZN"]},
-  "PD": {"name":"Liga","fr":["DAZN","Disney+"],"uk":["Premier Sports ou Disney+"],"es":["Movistar Plus+ ou DAZN"]},
-  "BL1": {"name":"Bundesliga","fr":["beIN SPORTS"],"uk":["Sky Sports"],"es":["DAZN"]},
-  "FL1": {"name":"Ligue 1","fr":["Ligue 1+"],"uk":["Ligue 1+"],"es":["DAZN"]},
-  "CL": {"name":"Ligue des champions","fr":["Canal+"],"uk":["TNT Sports ou Prime Video"],"es":["Movistar Plus+"]}
+  "PL": {"name":"Premier League","fr":["Canal+"],"uk":["Sky Sports ou TNT Sports"],"es":["DAZN"],"it":["Sky Sport ou DAZN"]},
+  "PD": {"name":"Liga","fr":["DAZN","Disney+"],"uk":["Premier Sports ou Disney+"],"es":["Movistar Plus+ ou DAZN"],"it":["DAZN"]},
+  "BL1": {"name":"Bundesliga","fr":["beIN SPORTS"],"uk":["Sky Sports"],"es":["DAZN"],"it":["Sky Sport"]},
+  "FL1": {"name":"Ligue 1","fr":["Ligue 1+"],"uk":["Ligue 1+"],"es":["DAZN"],"it":["DAZN"]},
+  "SA": {"name":"Serie A","fr":["DAZN ou beIN SPORTS"],"uk":["Premier Sports ou TNT Sports"],"es":["DAZN"],"it":["DAZN ou Sky Sport"]},
+  "CL": {"name":"Ligue des champions","fr":["Canal+"],"uk":["TNT Sports ou Prime Video"],"es":["Movistar Plus+"],"it":["Sky Sport ou Prime Video"],"us":["CBS Sports Golazo Network","CBS Global Network"]}
  },
  "epg": {
   "fr": "https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz",
   "uk": "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz",
-  "es": "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz"
+  "es": "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz",
+  "it": "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz"
  },
  "sportChannels": "sport|canal|bein|dazn|tnt|sky|movistar|ligue|m6|france 3|bbc|itv|premier"
 }
