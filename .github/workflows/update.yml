@@ -1,7 +1,7 @@
 name: Mise à jour des matchs
 on:
   schedule:
-    - cron: "17 4,14 * * *"   # deux fois par jour (heure UTC)
+    - cron: "17 * * * *"      # toutes les heures (scores et buteurs à jour)
   push:
     paths: [config.json, extras.json, update.py]
   workflow_dispatch:           # bouton "Run workflow" pour relancer à la main

@@ -1,5 +1,5 @@
 """Met à jour docs/data.json : matchs (football-data.org) + chaînes (règles + programmes TV XMLTV)."""
-import gzip, io, json, os, re, sys, unicodedata, urllib.request
+import gzip, io, json, os, re, sys, time, unicodedata, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -54,11 +54,45 @@ def fixtures(cfg, token, start, end):
                 continue
             local = parse(m["utcDate"]).astimezone(ZoneInfo("Europe/London"))
             blackout = code == "PL" and local.weekday() == 5 and local.hour == 15
-            out.append(dict(utc=m["utcDate"], timeTbc=m["status"] == "SCHEDULED",
+            entry = dict(utc=m["utcDate"], timeTbc=m["status"] == "SCHEDULED",
                 match=f'{home.get("shortName") or names[0]} – {away.get("shortName") or names[1]}',
                 teams=ids, comp=comp["name"], fr=comp["fr"], uk=[] if blackout else comp["uk"],
-                es=comp["es"], it=comp.get("it", []), us=comp.get("us", []), blackout=blackout, confirmed=[]))
+                es=comp["es"], it=comp.get("it", []), us=comp.get("us", []), blackout=blackout, confirmed=[])
+            if m["status"] in ("FINISHED", "IN_PLAY", "PAUSED"):
+                ft = (m.get("score") or {}).get("fullTime") or {}
+                if ft.get("home") is not None and ft.get("away") is not None:
+                    entry.update(status=m["status"], score=[ft["home"], ft["away"]], _id=m["id"], _home=home.get("id"))
+            out.append(entry)
     return out
+
+def add_goals(matches, token, old, limit=8):
+    """Buteurs des matchs terminés (1 appel par match, réutilise l'ancien data.json). Facultatif : une erreur est ignorée."""
+    done = 0
+    for m in matches:
+        if m.get("status") != "FINISHED" or "_id" not in m:
+            continue
+        cached = old.get((m["utc"], m["match"]))
+        if cached is not None:
+            m["goals"] = cached
+            continue
+        if done >= limit:
+            continue
+        done += 1
+        try:
+            time.sleep(6.5)  # offre gratuite : 10 appels par minute
+            detail = json.loads(get(f"https://api.football-data.org/v4/matches/{m['_id']}", {"X-Auth-Token": token}))
+            goals = []
+            for g in detail.get("goals") or []:
+                who = (g.get("scorer") or {}).get("name")
+                if not who:
+                    continue
+                minute = f'{g.get("minute")}' + (f'+{g["injuryTime"]}' if g.get("injuryTime") else "")
+                kind = {"PENALTY": "pen", "OWN": "og"}.get(g.get("type"))
+                goals.append(dict(t=0 if (g.get("team") or {}).get("id") == m.get("_home") else 1,
+                                  p=who, min=minute, **({"k": kind} if kind else {})))
+            m["goals"] = goals
+        except Exception as e:
+            print(f"Buteurs indisponibles pour {m['match']} : {e}")
 
 def enrich(matches, cfg, country, xml):
     """Remplace la chaîne probable par celle du programme TV quand les deux équipes y figurent."""
@@ -97,7 +131,15 @@ def main():
         sys.exit("FOOTBALL_DATA_TOKEN manquant")
     now = datetime.now(timezone.utc)
     start, end = now.date(), (now + timedelta(days=31)).date()
-    matches = fixtures(cfg, token, start, end)  # en cas d'erreur, l'ancien data.json reste en place
+    matches = fixtures(cfg, token, start - timedelta(days=1), end)  # en cas d'erreur, l'ancien data.json reste en place
+    try:
+        old = {(o["utc"], o["match"]): o["goals"] for o in json.load(open("docs/data.json", encoding="utf8"))["matches"] if "goals" in o}
+    except Exception:
+        old = {}
+    add_goals(matches, token, old)
+    for m in matches:
+        m.pop("_id", None)
+        m.pop("_home", None)
     extras = json.load(open("extras.json", encoding="utf8"))
     matches += [e for e in extras if start <= parse(e["utc"]).date() <= end]
     for country, url in cfg["epg"].items():

@@ -66,7 +66,11 @@ h2.today{background:var(--gold);color:#241c00}
 h2.today .tag{background:#241c00;color:var(--gold)}
 h2 .tag{background:var(--gold);color:#241c00;margin-left:auto;border-radius:5px;padding:1px 7px;font-size:11px;letter-spacing:.03em}
 .m{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
-.m.past{opacity:.55}
+.m.past{opacity:.75}
+.sc{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;background:var(--ink);color:var(--bg);border-radius:10px;padding:2px 12px;white-space:nowrap}
+.sc.live{background:#d62839;color:#fff}
+.lv{font-style:normal;font-weight:900;color:#ff8a94;text-transform:uppercase;font-size:11px}
+.gl{font-size:12px;color:var(--mute);line-height:1.5;margin-top:-4px}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;color:#fff;background:linear-gradient(90deg,var(--pitch),var(--pitch2))}
 .comp{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .ko{font-size:12px;opacity:.9;white-space:nowrap}.ko b{font-size:15px;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -122,7 +126,7 @@ h3 .n{background:var(--accsoft);color:var(--ink);border-radius:999px;padding:0 7
 <script>
 const $=i=>document.getElementById(i),DAY=864e5,MAXW=4,MAXD=30,CC=["fr","uk","es","it"],CCALL=[...CC,"us"],CLN="Ligue des champions",CLUS=["CBS Sports Golazo Network","CBS Global Network"];
 const GROUPS=[["France",["psg","om","lyo","rcl","mon","lil","nic"]],["Angleterre",["ars","mun","mci","liv","che","tot","new","avl"]],["Espagne",["rma","atm","bar","sev","ath","vil","rso"]],["Allemagne",["bay","bvb","b04","rbl","sge"]],["Italie",["int","mil","juv","nap","rom","laz","ata"]]];
-let D={teams:{},matches:[]},week=0,mode="w",dayoff=0,tab="m",view="h",sel=new Set(),cs=new Set(CCALL),col=new Set();
+let D={teams:{},matches:[]},week=0,mode="d",dayoff=0,tab="m",view="c",sel=new Set(),cs=new Set(CCALL),col=new Set();
 try{col=new Set(csv(localStorage.getItem("col")))}catch(e){}
 const rows=()=>tab==="c"?CCALL:CC;
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -133,11 +137,10 @@ const csv=v=>(v||"").split(",").map(s=>s.trim()).filter(Boolean);
 function readURL(){
  const p=new URLSearchParams(location.search);
  if(p.has("equipes"))sel=new Set(csv(p.get("equipes")));
- else try{sel=new Set(csv(localStorage.getItem("teams")))}catch(e){}
- if(p.get("vue")==="mois")mode="m";else if(p.get("vue")==="jour")mode="d";
+ if(p.get("vue")==="mois")mode="m";else if(p.get("vue")==="semaine")mode="w";
  const dj=parseInt(p.get("jour"),10);if(dj>=0&&dj<=MAXD)dayoff=dj;
  if(p.get("onglet")==="ldc")tab="c";
- if(p.get("tri")==="championnat")view="c";
+ if(p.get("tri")==="heure")view="h";
  const w=parseInt(p.get("sem"),10);if(w>=0&&w<=MAXW)week=w;
  if(p.has("pays")){const c=csv(p.get("pays")).filter(x=>CCALL.includes(x));if(c.length)cs=new Set(c)}
 }
@@ -145,15 +148,14 @@ function buildURL(){
  const p=new URLSearchParams();
  if(sel.size)p.set("equipes",[...sel].join(","));
  if(tab==="c")p.set("onglet","ldc");
- if(view==="c")p.set("tri","championnat");
- if(mode==="m")p.set("vue","mois");else if(mode==="d"){p.set("vue","jour");if(dayoff)p.set("jour",dayoff)}else if(week)p.set("sem",week);
+ if(view==="h")p.set("tri","heure");
+ if(mode==="m")p.set("vue","mois");else if(mode==="w"){p.set("vue","semaine");if(week)p.set("sem",week)}else if(dayoff)p.set("jour",dayoff);
  if(cs.size<CCALL.length)p.set("pays",CCALL.filter(c=>cs.has(c)).join(","));
  const q=p.toString().replace(/%2C/g,",");
  return location.origin+location.pathname+(q?"?"+q:"")
 }
 function sync(){
  history.replaceState(null,"",buildURL());
- try{localStorage.setItem("teams",[...sel].join(","))}catch(e){}
 }
 
 const TZ={us:["America/New_York","États-Unis (ET)"],fr:["Europe/Paris","France"],uk:["Europe/London","Royaume-Uni"],es:["Europe/Madrid","Espagne"],it:["Europe/Rome","Italie"]};
@@ -193,10 +195,13 @@ function draw(){
  $("count").textContent=r.length?r.length+(r.length>1?" matchs":" match")+(sel.size?" · "+(sel.size>3?sel.size+" équipes":[...sel].map(i=>D.teams[i]).filter(Boolean).join(", ")):""):"";
  let prev="",h="";
  const dkey=t=>t.toDateString(),tom=new Date(+today+DAY),names=[...sel].map(i=>D.teams[i]).filter(Boolean);
- const card=(m,byComp)=>{const t=new Date(m.utc),past=+t+2*36e5<+now;
+ const gl=(m,i)=>(m.goals||[]).filter(g=>g.t===i).map(g=>`⚽ ${esc(g.p)} ${esc(g.min)}'${g.k==="pen"?" (pen.)":g.k==="og"?" (c.s.c.)":""}`).join("<br>");
+ const card=(m,byComp)=>{const t=new Date(m.utc),live=m.status==="IN_PLAY"||m.status==="PAUSED",past=m.status?m.status==="FINISHED":+t+2*36e5<+now;
+  const mid=m.score?`<span class="sc${live?" live":""}">${m.score[0]} – ${m.score[1]}</span>`:'<span class="v">VS</span>';
+  const gls=m.goals&&m.goals.length?`<div class="gl">${gl(m,0)}</div><span></span><div class="gl">${gl(m,1)}</div>`:"";
   const sides=m.match.split(/\s+[–-]\s+/).map(x=>{const hl=names.some(n=>x.includes(n));return `<span class="tm${hl?" sel":""}">${esc(x)}</span>`});
-  const ko=m.timeTbc?`<b>?</b> à confirmer`:`<b>${t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</b> votre heure${past?" · terminé":""}`;
-  return `<article class="m${past?" past":""}"><div class="mh${byComp?" solo":""}">${byComp?"":`<span class="comp">${esc(m.comp)}</span>`}<span class="ko">${ko}</span></div><div class="vs">${sides.length===2?sides[0]+'<span class="v">VS</span>'+sides[1]:`<span class="tm" style="grid-column:1/-1">${esc(m.match)}</span>`}</div><div class="tvs">${rows().filter(c=>cs.has(c)).map(c=>tv(m,c)).join("")}</div></article>`};
+  const ko=m.timeTbc?`<b>?</b> à confirmer`:`<b>${t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</b> votre heure${past?" · terminé":live?" · <em class=\"lv\">en direct</em>":""}`;
+  return `<article class="m${past?" past":""}"><div class="mh${byComp?" solo":""}">${byComp?"":`<span class="comp">${esc(m.comp)}</span>`}<span class="ko">${ko}</span></div><div class="vs">${sides.length===2?sides[0]+mid+sides[1]+gls:`<span class="tm" style="grid-column:1/-1">${esc(m.match)}</span>`}</div><div class="tvs">${rows().filter(c=>cs.has(c)).map(c=>tv(m,c)).join("")}</div></article>`};
  const days=new Map();for(const m of r){const k=dkey(new Date(m.utc));if(!days.has(k))days.set(k,[]);days.get(k).push(m)}
  for(const l of days.values()){const t=new Date(l[0].utc),tag=dkey(t)===dkey(today)?"Aujourd'hui":dkey(t)===dkey(tom)?"Demain":"";
   h+=`<h2${tag==="Aujourd'hui"?' class="today"':""}>${f(t,{weekday:"long",day:"numeric",month:"long"})}${tag?`<span class="tag">${tag}</span>`:""}</h2>`;
