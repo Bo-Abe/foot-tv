@@ -1,69 +1,176 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#146c43">
 <title>Foot à la télé France, Royaume-Uni, Espagne</title>
-<meta name="claude:search" content="Guide TV des matchs de football de grands clubs européens, avec les chaînes en France, au Royaume-Uni et en Espagne. On choisit une équipe dans une liste et on affiche une semaine ou un mois de diffusions.">
+<meta name="claude:search" content="Guide TV des matchs de football de grands clubs européens, avec les chaînes en France, au Royaume-Uni et en Espagne. On choisit une ou plusieurs équipes et on affiche une semaine ou un mois de diffusions. L'adresse se partage avec les équipes présélectionnées.">
 <style>
-:root{--bg:#f3f5f2;--card:#fff;--ink:#15201a;--mute:#5c6a61;--line:#dde3dd;--acc:#146c43;--fr:#e6edfb;--frk:#1d3f8f;--uk:#fbe9ea;--ukk:#8f1d2c;--warn:#8a5a00}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1411;--card:#17201b;--ink:#e8efe9;--mute:#9aa9a0;--line:#2a362f;--acc:#5fd09a;--fr:#1c2a4a;--frk:#b9ccff;--uk:#43202a;--ukk:#ffc0c8;--warn:#f0c46a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 14px 40px}
+:root{--bg:#f1f4f1;--card:#fff;--ink:#15201a;--mute:#5c6a61;--line:#dde3dd;--acc:#146c43;--accink:#fff;--accsoft:#dff1e7;--fr:#e6edfb;--frk:#1d3f8f;--uk:#fbe9ea;--ukk:#8f1d2c;--es:#fdf0c8;--esk:#6b4a00;--warn:#8a5a00;--shadow:0 1px 2px rgba(20,40,30,.06),0 4px 14px rgba(20,40,30,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1411;--card:#17201b;--ink:#e8efe9;--mute:#9aa9a0;--line:#2a362f;--acc:#5fd09a;--accink:#0b1a12;--accsoft:#1b3a2b;--fr:#1c2a4a;--frk:#b9ccff;--uk:#43202a;--ukk:#ffc0c8;--es:#3d3212;--esk:#f6dc8c;--warn:#f0c46a;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:0 14px 48px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 0 14px}
+h1{font-size:26px;line-height:1.15;margin:0;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:4px 0 0;font-size:13px}
+.share{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:var(--accink);border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}
+.share svg{width:16px;height:16px}
+.panel{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;margin:0 -14px;padding-left:14px;padding-right:14px;border-bottom:1px solid transparent}
+.panel.stuck{border-bottom-color:var(--line)}
+.lbl{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:10px 0 6px}
+.lbl button{background:none;border:0;padding:2px 4px;color:var(--acc);font-size:12px;font-weight:700;text-transform:none;letter-spacing:0}
+.lbl button[hidden]{display:none}
+.chipsel{display:flex;flex-wrap:wrap;gap:6px}
+.grp{font-size:11px;color:var(--mute);align-self:center;margin:0 2px 0 6px;font-weight:600}
+.grp:first-child{margin-left:0}
+.tchip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;transition:background .15s,border-color .15s}
+.tchip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.tchip[aria-pressed=true]::before{content:"✓ "}
+.bar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{background:none;border:0;border-radius:7px;padding:7px 14px;font-weight:700;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+.cf button{padding:7px 11px}
+.cf button[aria-pressed=true]{background:var(--accsoft);color:var(--ink)}
+.nav{display:flex;align-items:center;gap:6px;flex:1;min-width:190px}
+.nav button{background:var(--card);border:1px solid var(--line);border-radius:10px;width:42px;height:38px;font-size:20px;line-height:1}
+.nav button:disabled{opacity:.3;cursor:default}
+.nav span{flex:1;text-align:center;font-weight:700;font-size:14px}
+.count{color:var(--mute);font-size:13px;margin:14px 0 0}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+h2 .tag{background:var(--acc);color:var(--accink);border-radius:5px;padding:1px 7px;font-size:11px;letter-spacing:.03em}
+.m{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.m.past{opacity:.55}
+.time{flex:none;width:58px;text-align:center;border-right:1px solid var(--line);padding-right:12px;display:flex;flex-direction:column;justify-content:center}
+.time b{font-size:18px;letter-spacing:-.01em;line-height:1.1}
+.time small{font-size:11px;color:var(--mute);margin-top:2px}
+.body{flex:1;min-width:0}
+.comp{font-size:12px;color:var(--mute);font-weight:600}
+.teams{font-weight:700;font-size:16px;margin:1px 0 7px}
+.teams mark{background:var(--accsoft);color:inherit;border-radius:4px;padding:0 4px}
+.tv{display:flex;gap:8px;margin-top:5px;align-items:flex-start}
+.tv b{font-size:11px;width:24px;flex:none;padding-top:4px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.c{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
+.fr{background:var(--fr);color:var(--frk)}.uk{background:var(--uk);color:var(--ukk)}.es{background:var(--es);color:var(--esk)}
+.no{font-size:13px;color:var(--mute);padding-top:2px}
+.empty{text-align:center;color:var(--mute);padding:36px 12px;background:var(--card);border:1px dashed var(--line);border-radius:14px;margin-top:14px}
+.empty button{margin-top:10px;background:var(--acc);color:var(--accink);border:0;border-radius:999px;padding:8px 14px;font-weight:700}
+.foot{color:var(--mute);font-size:12px;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:420px){h1{font-size:22px}.share span{display:none}.share{padding:10px}.time{width:50px;padding-right:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<style>h1{font-size:23px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 16px;font-size:13px}
-label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}
-select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-select{width:100%}.row{display:flex;gap:8px;margin-top:10px;align-items:center}
-.seg button{flex:1;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
-.nav button{cursor:pointer;min-width:46px}.nav button:disabled{opacity:.35}.nav span{flex:1;text-align:center;font-weight:600}</style>
-<h1>Foot à la télé</h1>
-<p class="sub" id="upd">Chargement…</p>
-<label for="team">Équipe</label><select id="team"></select>
-<div class="row seg"><button id="bw" aria-pressed="true">Semaine</button><button id="bm" aria-pressed="false">Mois</button></div>
-<div class="row nav" id="nav"><button id="prev" aria-label="Semaine précédente">‹</button><span id="range"></span><button id="next" aria-label="Semaine suivante">›</button></div>
-<style>h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:22px 0 8px}
-.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
-.top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}.t{font-weight:700;color:var(--ink);font-size:14px}
-.teams{font-weight:700;font-size:16px;margin:4px 0 8px}
-.tv{display:flex;gap:8px;margin-top:5px;align-items:flex-start}.tv b{font-size:11px;width:28px;padding-top:4px;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:5px}.c{border-radius:6px;padding:2px 8px;font-size:13px}.fr{background:var(--fr);color:var(--frk)}.uk{background:var(--uk);color:var(--ukk)}.es{background:#fdf0c8;color:#6b4a00}@media (prefers-color-scheme:dark){.es{background:#3d3212;color:#f6dc8c}}
-.no{font-size:13px;color:var(--mute);padding-top:2px}.q{color:var(--warn);font-size:12px;margin-top:6px}</style>
-<style>h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:22px 0 8px}
-.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
-.top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}.t{font-weight:700;color:var(--ink);font-size:14px}
-.teams{font-weight:700;font-size:16px;margin:4px 0 8px}
-.tv{display:flex;gap:8px;margin-top:5px;align-items:flex-start}.tv b{font-size:11px;width:28px;padding-top:4px;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:5px}.c{border-radius:6px;padding:2px 8px;font-size:13px}.fr{background:var(--fr);color:var(--frk)}.uk{background:var(--uk);color:var(--ukk)}.es{background:#fdf0c8;color:#6b4a00}@media (prefers-color-scheme:dark){.es{background:#3d3212;color:#f6dc8c}}
-.no{font-size:13px;color:var(--mute);padding-top:2px}.q{color:var(--warn);font-size:12px;margin-top:6px}</style>
-<p class="sub" id="count" style="margin:14px 0 0"></p><div id="list"></div>
-<p class="sub" style="margin-top:24px">Heure de votre téléphone. ✓ = chaîne trouvée dans le programme TV ; sinon, chaîne habituelle pour la compétition, à vérifier.</p>
-</main><script>
-const $=i=>document.getElementById(i),DAY=864e5;
-let D={teams:{},matches:[]},week=0,mode="w",team="all";
-try{team=localStorage.getItem("team")||"all"}catch(e){}
+<header class="hero">
+ <div><h1>⚽ Foot à la télé</h1><p class="sub" id="upd">Chargement…</p></div>
+ <button class="share" id="share" aria-label="Partager cette page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Partager</span></button>
+</header>
+<section class="panel" id="panel" aria-label="Filtres">
+ <div class="lbl" style="margin-top:0"><span id="tl">Équipes</span><button id="clear" hidden>Tout effacer</button></div>
+ <div class="chipsel" id="teams" role="group" aria-labelledby="tl"></div>
+ <div class="bar">
+  <div class="seg" role="group" aria-label="Période"><button id="bw" aria-pressed="true">Semaine</button><button id="bm" aria-pressed="false">Mois</button></div>
+  <div class="seg cf" role="group" aria-label="Pays affichés" id="cf"></div>
+  <div class="nav" id="nav"><button id="prev" aria-label="Semaine précédente">‹</button><span id="range"></span><button id="next" aria-label="Semaine suivante">›</button></div>
+ </div>
+</section>
+<p class="count" id="count" aria-live="polite"></p><div id="list"></div>
+<p class="foot">Heure de votre appareil. ✓ = chaîne trouvée dans le programme TV ; sinon, chaîne habituelle pour la compétition, à vérifier.</p>
+</main><div class="toast" id="toast" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),DAY=864e5,MAXW=4,CC=["fr","uk","es"];
+const GROUPS=[["Angleterre",["ars","mun","mci","liv"]],["France",["psg","om","lyo","rcl"]],["Allemagne",["bay"]],["Espagne",["rma","atm","bar"]]];
+let D={teams:{},matches:[]},week=0,mode="w",sel=new Set(),cs=new Set(CC);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const f=(x,o)=>x.toLocaleDateString("fr-FR",o);
-function tv(m,k){const x=m[k],ok=(m.confirmed||[]).includes(k);
+const csv=v=>(v||"").split(",").map(s=>s.trim()).filter(Boolean);
+
+/* État <-> URL : ?equipes=psg,om&vue=mois&sem=2&pays=fr,uk */
+function readURL(){
+ const p=new URLSearchParams(location.search);
+ if(p.has("equipes"))sel=new Set(csv(p.get("equipes")));
+ else try{sel=new Set(csv(localStorage.getItem("teams")))}catch(e){}
+ if(p.get("vue")==="mois")mode="m";
+ const w=parseInt(p.get("sem"),10);if(w>=0&&w<=MAXW)week=w;
+ if(p.has("pays")){const c=csv(p.get("pays")).filter(x=>CC.includes(x));if(c.length)cs=new Set(c)}
+}
+function buildURL(){
+ const p=new URLSearchParams();
+ if(sel.size)p.set("equipes",[...sel].join(","));
+ if(mode==="m")p.set("vue","mois");else if(week)p.set("sem",week);
+ if(cs.size<CC.length)p.set("pays",CC.filter(c=>cs.has(c)).join(","));
+ const q=p.toString().replace(/%2C/g,",");
+ return location.origin+location.pathname+(q?"?"+q:"")
+}
+function sync(){
+ history.replaceState(null,"",buildURL());
+ try{localStorage.setItem("teams",[...sel].join(","))}catch(e){}
+}
+
+function tv(m,k){
+ const x=m[k],ok=(m.confirmed||[]).includes(k);
  const b=x.length?`<span class="chips">${x.map(n=>`<span class="c ${k}">${esc(n)}${ok?" ✓":""}</span>`).join("")}</span>`:`<span class="no">${k==="uk"&&m.blackout?"Pas de direct TV (samedi 15 h)":"À confirmer"}</span>`;
  return `<div class="tv"><b>${k.toUpperCase()}</b>${b}</div>`}
+
+function drawTeams(){
+ const ids=Object.keys(D.teams),seen=new Set();let h="";
+ for(const[g,l]of GROUPS){const v=l.filter(i=>D.teams[i]);if(!v.length)continue;v.forEach(i=>seen.add(i));
+  h+=`<span class="grp">${g}</span>`+v.map(chip).join("")}
+ const rest=ids.filter(i=>!seen.has(i));if(rest.length)h+=`<span class="grp">Autres</span>`+rest.map(chip).join("");
+ $("teams").innerHTML=h;
+ function chip(i){return `<button class="tchip" data-t="${esc(i)}" aria-pressed="${sel.has(i)}">${esc(D.teams[i])}</button>`}
+}
+function drawCountries(){
+ $("cf").innerHTML=CC.map(c=>`<button data-c="${c}" aria-pressed="${cs.has(c)}" aria-label="Chaînes ${c.toUpperCase()}">${c.toUpperCase()}</button>`).join("")}
+
 function draw(){
- const today=new Date();today.setHours(0,0,0,0);
+ const now=new Date(),today=new Date();today.setHours(0,0,0,0);
  const last=new Date(+today+31*DAY),a=mode==="w"?new Date(+today+week*7*DAY):today,b=mode==="w"?new Date(Math.min(+a+7*DAY,+last)):last;
- $("nav").style.display=mode==="w"?"flex":"none";$("prev").disabled=week===0;$("next").disabled=week===4;
+ $("nav").style.display=mode==="w"?"flex":"none";$("prev").disabled=week===0;$("next").disabled=week===MAXW;
+ $("bw").setAttribute("aria-pressed",mode==="w");$("bm").setAttribute("aria-pressed",mode==="m");
+ $("clear").hidden=!sel.size;
+ document.querySelectorAll(".tchip").forEach(e=>e.setAttribute("aria-pressed",sel.has(e.dataset.t)));
+ document.querySelectorAll("#cf button").forEach(e=>e.setAttribute("aria-pressed",cs.has(e.dataset.c)));
  const s={day:"numeric",month:"short"};$("range").textContent=f(a,s)+" – "+f(new Date(+b-1),s);
- const r=D.matches.filter(m=>{const t=new Date(m.utc);return t>=a&&t<b&&(team==="all"||m.teams.includes(team))});
- $("count").textContent=r.length?r.length+(r.length>1?" matchs":" match"):"Aucun match programmé sur cette période.";
+ const r=D.matches.filter(m=>{const t=new Date(m.utc);return t>=a&&t<b&&(!sel.size||m.teams.some(x=>sel.has(x)))});
+ $("count").textContent=r.length?r.length+(r.length>1?" matchs":" match")+(sel.size?" · "+[...sel].map(i=>D.teams[i]).filter(Boolean).join(", "):""):"";
  let prev="",h="";
+ const dkey=t=>t.toDateString(),tom=new Date(+today+DAY);
  for(const m of r){const t=new Date(m.utc),day=f(t,{weekday:"long",day:"numeric",month:"long"});
-  if(day!==prev){h+=`<h2>${day}</h2>`;prev=day}
-  h+=`<article class="m"><div class="top"><span class="t">${m.timeTbc?"Heure à confirmer":t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</span><span>${esc(m.comp)}</span></div><div class="teams">${esc(m.match)}</div>${tv(m,"fr")}${tv(m,"uk")}${tv(m,"es")}</article>`}
- $("list").innerHTML=h}
-function setMode(x){mode=x;$("bw").setAttribute("aria-pressed",x==="w");$("bm").setAttribute("aria-pressed",x==="m");draw()}
-$("bw").onclick=()=>setMode("w");$("bm").onclick=()=>setMode("m");
-$("prev").onclick=()=>{week--;draw()};$("next").onclick=()=>{week++;draw()};
-$("team").onchange=e=>{team=e.target.value;try{localStorage.setItem("team",team)}catch(_){}draw()};
+  if(day!==prev){const tag=dkey(t)===dkey(today)?"Aujourd'hui":dkey(t)===dkey(tom)?"Demain":"";
+   h+=`<h2>${day}${tag?`<span class="tag">${tag}</span>`:""}</h2>`;prev=day}
+  const past=+t+2*36e5<+now,names=esc(m.match);
+  const when=m.timeTbc?`<b>?</b><small>à confirmer</small>`:`<b>${t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</b>${past?"<small>terminé</small>":""}`;
+  h+=`<article class="m${past?" past":""}"><div class="time">${when}</div><div class="body"><div class="comp">${esc(m.comp)}</div><div class="teams">${names}</div>${CC.filter(c=>cs.has(c)).map(c=>tv(m,c)).join("")}</div></article>`}
+ if(!r.length)h=`<div class="empty"><div style="font-size:30px">📺</div>Aucun match programmé sur cette période${sel.size?" pour cette sélection":""}.${sel.size?`<br><button id="clr2">Voir toutes les équipes</button>`:mode==="w"&&week<MAXW?`<br><button id="nxt2">Semaine suivante</button>`:""}</div>`;
+ $("list").innerHTML=h;
+ const c2=$("clr2");if(c2)c2.onclick=()=>{sel.clear();draw();sync()};
+ const n2=$("nxt2");if(n2)n2.onclick=()=>{week++;draw();sync()};
+}
+const upd=()=>{draw();sync()};
+$("teams").onclick=e=>{const b=e.target.closest(".tchip");if(!b)return;const i=b.dataset.t;sel.has(i)?sel.delete(i):sel.add(i);upd()};
+$("clear").onclick=()=>{sel.clear();upd()};
+$("cf").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;
+ if(cs.has(c)){if(cs.size>1)cs.delete(c)}else cs.add(c);upd()};
+$("bw").onclick=()=>{mode="w";upd()};$("bm").onclick=()=>{mode="m";upd()};
+$("prev").onclick=()=>{week--;upd()};$("next").onclick=()=>{week++;upd()};
+
+let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)}
+$("share").onclick=async()=>{
+ const url=buildURL(),names=[...sel].map(i=>D.teams[i]).filter(Boolean);
+ const text=names.length?"Matchs à la télé : "+names.join(", "):"Foot à la télé";
+ if(navigator.share){try{await navigator.share({title:"Foot à la télé",text,url});return}catch(e){if(e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(url);toast("Lien copié ✓")}
+ catch(e){prompt("Copiez ce lien :",url)}
+};
+new IntersectionObserver(([e])=>$("panel").classList.toggle("stuck",!e.isIntersecting),{rootMargin:"-1px 0px 0px 0px"}).observe($("upd"));
+
+readURL();
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;
  $("upd").textContent="Mis à jour le "+f(new Date(j.updated),{day:"numeric",month:"long",year:"numeric"});
- $("team").innerHTML='<option value="all">Toutes les équipes</option>'+Object.entries(j.teams).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("");
- if(team!=="all"&&!j.teams[team])team="all";$("team").value=team;draw()}).catch(()=>$("upd").textContent="Impossible de charger les matchs.");
+ sel=new Set([...sel].filter(i=>j.teams[i]));
+ drawTeams();drawCountries();draw();sync()}).catch(()=>$("upd").textContent="Impossible de charger les matchs.");
 </script></body></html>
