@@ -19,11 +19,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1{font-size:28px;line-height:1.05;margin:0;letter-spacing:-.03em;font-weight:900;text-transform:uppercase}
 h1 span{color:var(--gold)}
 .sub{color:rgba(255,255,255,.7);margin:2px 0 0;font-size:12px}
-.now{margin:8px 0 0;display:inline-block;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:3px 10px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.now{margin:10px 0 0;display:inline-block;background:rgba(0,0,0,.4);border:2px solid var(--gold);border-radius:12px;padding:6px 14px;font-weight:900;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
 .now::first-letter{text-transform:uppercase}
 .share{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#241c00;border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px}
 .share svg{width:16px;height:16px}
-.panel{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;margin:0 -14px;padding-left:14px;padding-right:14px;border-bottom:1px solid transparent}
+.panel{background:var(--bg);padding:8px 0 10px;margin:0 -14px;padding-left:14px;padding-right:14px;border-bottom:1px solid transparent}
 .panel.stuck{border-bottom-color:var(--line)}
 .lbl{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:10px 0 6px}
 .lbl button{background:none;border:0;padding:2px 4px;color:var(--acc);font-size:12px;font-weight:700;text-transform:none;letter-spacing:0}
@@ -61,9 +61,10 @@ h1 span{color:var(--gold)}
 .nav button:disabled{opacity:.3;cursor:default}
 .nav span{flex:1;text-align:center;font-weight:800;font-size:14px}
 .count{color:var(--mute);font-size:13px;margin:14px 0 0}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin:24px 0 10px;display:flex;align-items:center;gap:8px;font-weight:900}
-h2::before{content:"";width:5px;height:16px;border-radius:2px;background:var(--acc)}
-h2 .tag{background:var(--gold);color:#241c00;border-radius:5px;padding:1px 7px;font-size:11px;letter-spacing:.03em}
+h2{position:sticky;top:0;z-index:6;margin:16px -14px 10px;padding:10px 14px;background:var(--pitch);color:#fff;font-size:15px;text-transform:uppercase;letter-spacing:.05em;font-weight:900;display:flex;align-items:center;gap:10px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+h2.today{background:var(--gold);color:#241c00}
+h2.today .tag{background:#241c00;color:var(--gold)}
+h2 .tag{background:var(--gold);color:#241c00;margin-left:auto;border-radius:5px;padding:1px 7px;font-size:11px;letter-spacing:.03em}
 .m{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
 .m.past{opacity:.55}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;color:#fff;background:linear-gradient(90deg,var(--pitch),var(--pitch2))}
@@ -88,6 +89,9 @@ h3 .n{background:var(--accsoft);color:var(--ink);border-radius:999px;padding:0 7
 .lt{font-weight:900;font-size:12px;font-variant-numeric:tabular-nums}
 .c{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;cursor:help}
 .c.fr{background:var(--fr);color:var(--frk)}.c.uk{background:var(--uk);color:var(--ukk)}.c.es{background:var(--es);color:var(--esk)}.c.us{background:#e6e6f4;color:#2a2a6a}.c.it{background:var(--it);color:var(--itk)}
+.pop{position:fixed;z-index:20;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:7px 11px;border-radius:9px;max-width:260px;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.pop[hidden]{display:none}
+.flw,.c{outline-offset:2px}
 .c.no{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:600}
 .empty{text-align:center;color:var(--mute);padding:36px 12px;background:var(--card);border:1px dashed var(--line);border-radius:16px;margin-top:14px}
 .empty button{margin-top:10px;background:var(--pitch);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800}
@@ -106,19 +110,19 @@ h3 .n{background:var(--accsoft);color:var(--ink);border-radius:999px;padding:0 7
  <div class="lbl" style="margin-top:0"><button id="tt" class="tt" aria-expanded="false" aria-controls="teams">Équipes <b id="tn"></b><i>▾</i></button><button id="clear" hidden>Tout effacer</button></div>
  <div class="chipsel" id="teams" role="group" aria-labelledby="tt" hidden></div>
  <div class="bar">
-  <div class="seg" role="group" aria-label="Période" id="per"><button id="bw" aria-pressed="true">Semaine</button><button id="bm" aria-pressed="false">Mois</button></div>
+  <div class="seg" role="group" aria-label="Période" id="per"><button id="bd" aria-pressed="false">Jour</button><button id="bw" aria-pressed="true">Semaine</button><button id="bm" aria-pressed="false">Mois</button></div>
   <div class="seg" role="group" aria-label="Affichage" id="vw"><button id="vh" aria-pressed="true">Par heure</button><button id="vc" aria-pressed="false">Par championnat</button></div>
   <div class="cfw"><span class="cfl">Chaînes TV :</span><div class="seg cf" role="group" aria-label="Pays affichés" id="cf"></div></div>
   <div class="nav" id="nav"><button id="prev" aria-label="Semaine précédente">‹</button><span id="range"></span><button id="next" aria-label="Semaine suivante">›</button></div>
  </div>
 </section>
 <p class="count" id="count" aria-live="polite"></p><div id="list"></div>
-<p class="foot">Survolez un drapeau ou une chaîne pour l'heure locale du pays (affichée à côté du drapeau quand elle diffère de la vôtre) ; en-tête de carte = heure de votre appareil. ✓ = chaîne trouvée dans le programme TV ; sinon, chaîne habituelle pour la compétition, à vérifier.</p>
-</main><div class="toast" id="toast" role="status"></div>
+<p class="foot">Survolez (ordinateur) ou touchez (mobile) un drapeau ou une chaîne pour voir l'heure locale du pays ; en-tête de carte = heure de votre appareil. ✓ = chaîne trouvée dans le programme TV ; sinon, chaîne habituelle pour la compétition, à vérifier.</p>
+</main><div class="toast" id="toast" role="status"></div><div class="pop" id="pop" role="tooltip" hidden></div>
 <script>
-const $=i=>document.getElementById(i),DAY=864e5,MAXW=4,CC=["fr","uk","es","it"],CCALL=[...CC,"us"],CLN="Ligue des champions",CLUS=["CBS Sports Golazo Network","CBS Global Network"];
+const $=i=>document.getElementById(i),DAY=864e5,MAXW=4,MAXD=30,CC=["fr","uk","es","it"],CCALL=[...CC,"us"],CLN="Ligue des champions",CLUS=["CBS Sports Golazo Network","CBS Global Network"];
 const GROUPS=[["France",["psg","om","lyo","rcl","mon","lil","nic"]],["Angleterre",["ars","mun","mci","liv","che","tot","new","avl"]],["Espagne",["rma","atm","bar","sev","ath","vil","rso"]],["Allemagne",["bay","bvb","b04","rbl","sge"]],["Italie",["int","mil","juv","nap","rom","laz","ata"]]];
-let D={teams:{},matches:[]},week=0,mode="w",tab="m",view="h",sel=new Set(),cs=new Set(CCALL),col=new Set();
+let D={teams:{},matches:[]},week=0,mode="w",dayoff=0,tab="m",view="h",sel=new Set(),cs=new Set(CCALL),col=new Set();
 try{col=new Set(csv(localStorage.getItem("col")))}catch(e){}
 const rows=()=>tab==="c"?CCALL:CC;
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -130,7 +134,8 @@ function readURL(){
  const p=new URLSearchParams(location.search);
  if(p.has("equipes"))sel=new Set(csv(p.get("equipes")));
  else try{sel=new Set(csv(localStorage.getItem("teams")))}catch(e){}
- if(p.get("vue")==="mois")mode="m";
+ if(p.get("vue")==="mois")mode="m";else if(p.get("vue")==="jour")mode="d";
+ const dj=parseInt(p.get("jour"),10);if(dj>=0&&dj<=MAXD)dayoff=dj;
  if(p.get("onglet")==="ldc")tab="c";
  if(p.get("tri")==="championnat")view="c";
  const w=parseInt(p.get("sem"),10);if(w>=0&&w<=MAXW)week=w;
@@ -141,7 +146,7 @@ function buildURL(){
  if(sel.size)p.set("equipes",[...sel].join(","));
  if(tab==="c")p.set("onglet","ldc");
  if(view==="c")p.set("tri","championnat");
- if(mode==="m")p.set("vue","mois");else if(week)p.set("sem",week);
+ if(mode==="m")p.set("vue","mois");else if(mode==="d"){p.set("vue","jour");if(dayoff)p.set("jour",dayoff)}else if(week)p.set("sem",week);
  if(cs.size<CCALL.length)p.set("pays",CCALL.filter(c=>cs.has(c)).join(","));
  const q=p.toString().replace(/%2C/g,",");
  return location.origin+location.pathname+(q?"?"+q:"")
@@ -155,11 +160,10 @@ const TZ={us:["America/New_York","États-Unis (ET)"],fr:["Europe/Paris","France"
 const hm=(t,z)=>t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:z});
 function tv(m,k){
  const x=(k==="us"&&!(m.us||[]).length?CLUS:m[k])||[],ok=(m.confirmed||[]).includes(k),[z,name]=TZ[k];
- const t=new Date(m.utc),loc=m.timeTbc?"":hm(t,z),mine=m.timeTbc?"":hm(t);
+ const t=new Date(m.utc),loc=m.timeTbc?"":hm(t,z);
  const tip=loc?`Heure locale ${name} : ${loc}`:`${name} : heure à confirmer`;
- const diff=loc&&loc!==mine?`<span class="lt">${loc}</span>`:"";
- const b=x.length?x.map(n=>`<span class="c ${k}" title="${esc(n)} — ${loc?`diffusé à ${loc} (${name})`:tip}">${esc(n)}${ok?" ✓":""}</span>`).join(""):`<span class="c no" title="${tip}">${k==="uk"&&m.blackout?"pas de direct TV":"à confirmer"}</span>`;
- return `<span class="bc"><span class="flw" title="${tip}" aria-label="${tip}"><i class="fl ${k}"></i>${diff}</span>${b}</span>`}
+ const b=x.length?x.map(n=>`<span class="c ${k}" data-tip="${esc(n)} — ${loc?`diffusé à ${loc} (${name})`:tip}" tabindex="0">${esc(n)}${ok?" ✓":""}</span>`).join(""):`<span class="c no" data-tip="${tip}" tabindex="0">${k==="uk"&&m.blackout?"pas de direct TV":"à confirmer"}</span>`;
+ return `<span class="bc"><span class="flw" data-tip="${tip}" aria-label="${tip}" tabindex="0"><i class="fl ${k}"></i></span>${b}</span>`}
 
 function groups(){
  const have=new Set(Object.keys(D.teams)),seen=new Set(),out=[];
@@ -173,16 +177,18 @@ function drawCountries(){
 
 function draw(){
  const now=new Date(),today=new Date();today.setHours(0,0,0,0);
- const cl=tab==="c",last=new Date(+today+31*DAY),a=mode==="w"?new Date(+today+week*7*DAY):today,b=mode==="w"?new Date(Math.min(+a+7*DAY,+last)):last;
+ const cl=tab==="c",last=new Date(+today+31*DAY),a=mode==="w"?new Date(+today+week*7*DAY):mode==="d"?new Date(+today+dayoff*DAY):today,b=mode==="w"?new Date(Math.min(+a+7*DAY,+last)):mode==="d"?new Date(+a+DAY):last;
  $("tm").setAttribute("aria-selected",!cl);$("tc").setAttribute("aria-selected",cl); drawCountries();
- $("nav").style.display=mode==="w"?"flex":"none";$("prev").disabled=week===0;$("next").disabled=week===MAXW;
- $("bw").setAttribute("aria-pressed",mode==="w");$("bm").setAttribute("aria-pressed",mode==="m");
+ const off=mode==="d"?dayoff:week,mx=mode==="d"?MAXD:MAXW;
+ $("nav").style.display=mode==="m"?"none":"flex";$("prev").disabled=off===0;$("next").disabled=off===mx;
+ $("prev").setAttribute("aria-label",mode==="d"?"Jour précédent":"Semaine précédente");$("next").setAttribute("aria-label",mode==="d"?"Jour suivant":"Semaine suivante");
+ $("bd").setAttribute("aria-pressed",mode==="d");$("bw").setAttribute("aria-pressed",mode==="w");$("bm").setAttribute("aria-pressed",mode==="m");
  $("vh").setAttribute("aria-pressed",view==="h");$("vc").setAttribute("aria-pressed",view==="c");
  $("clear").hidden=!sel.size;$("tn").textContent=sel.size||"";
  document.querySelectorAll(".tchip").forEach(e=>e.setAttribute("aria-pressed",sel.has(e.dataset.t)));
  for(const[g,v]of groups()){const e=document.querySelector(`.grp[data-g="${g}"]`);if(e)e.setAttribute("aria-pressed",v.every(i=>sel.has(i)))}
  document.querySelectorAll("#cf button").forEach(e=>e.setAttribute("aria-pressed",cs.has(e.dataset.c)));
- const s={day:"numeric",month:"short"};$("range").textContent=f(a,s)+" – "+f(new Date(+b-1),s);
+ const s={day:"numeric",month:"short"};$("range").textContent=mode==="d"?f(a,{weekday:"long",day:"numeric",month:"long"}):f(a,s)+" – "+f(new Date(+b-1),s);
  const r=D.matches.filter(m=>{const t=new Date(m.utc);return t>=a&&t<b&&(!cl||m.comp===CLN)&&(!sel.size||m.teams.some(x=>sel.has(x)))});
  $("count").textContent=r.length?r.length+(r.length>1?" matchs":" match")+(sel.size?" · "+(sel.size>3?sel.size+" équipes":[...sel].map(i=>D.teams[i]).filter(Boolean).join(", ")):""):"";
  let prev="",h="";
@@ -193,14 +199,14 @@ function draw(){
   return `<article class="m${past?" past":""}"><div class="mh${byComp?" solo":""}">${byComp?"":`<span class="comp">${esc(m.comp)}</span>`}<span class="ko">${ko}</span></div><div class="vs">${sides.length===2?sides[0]+'<span class="v">VS</span>'+sides[1]:`<span class="tm" style="grid-column:1/-1">${esc(m.match)}</span>`}</div><div class="tvs">${rows().filter(c=>cs.has(c)).map(c=>tv(m,c)).join("")}</div></article>`};
  const days=new Map();for(const m of r){const k=dkey(new Date(m.utc));if(!days.has(k))days.set(k,[]);days.get(k).push(m)}
  for(const l of days.values()){const t=new Date(l[0].utc),tag=dkey(t)===dkey(today)?"Aujourd'hui":dkey(t)===dkey(tom)?"Demain":"";
-  h+=`<h2>${f(t,{weekday:"long",day:"numeric",month:"long"})}${tag?`<span class="tag">${tag}</span>`:""}</h2>`;
+  h+=`<h2${tag==="Aujourd'hui"?' class="today"':""}>${f(t,{weekday:"long",day:"numeric",month:"long"})}${tag?`<span class="tag">${tag}</span>`:""}</h2>`;
   if(view==="c"){const g=new Map();for(const m of l){if(!g.has(m.comp))g.set(m.comp,[]);g.get(m.comp).push(m)}
    for(const[c,x]of g)h+=`<h3>${esc(c)}<span class="n">${x.length}</span></h3>`+x.map(m=>card(m,true)).join("")}
   else h+=l.map(m=>card(m,false)).join("")}
- if(!r.length)h=`<div class="empty"><div style="font-size:30px">📺</div>${cl?"Aucun match de Ligue des champions programmé":"Aucun match programmé sur cette période"}${sel.size?" pour cette sélection":""}.${sel.size?`<br><button id="clr2">Voir toutes les équipes</button>`:mode==="w"&&week<MAXW?`<br><button id="nxt2">Semaine suivante</button>`:""}</div>`;
+ if(!r.length)h=`<div class="empty"><div style="font-size:30px">📺</div>${cl?"Aucun match de Ligue des champions programmé":"Aucun match programmé sur cette période"}${sel.size?" pour cette sélection":""}.${sel.size?`<br><button id="clr2">Voir toutes les équipes</button>`:mode!=="m"&&off<mx?`<br><button id="nxt2">${mode==="d"?"Jour suivant":"Semaine suivante"}</button>`:""}</div>`;
  $("list").innerHTML=h;
  const c2=$("clr2");if(c2)c2.onclick=()=>{sel.clear();draw();sync()};
- const n2=$("nxt2");if(n2)n2.onclick=()=>{week++;draw();sync()};
+ const n2=$("nxt2");if(n2)n2.onclick=()=>{mode==="d"?dayoff++:week++;draw();sync()};
 }
 const upd=()=>{draw();sync()};
 $("teams").onclick=e=>{
@@ -215,11 +221,24 @@ $("cf").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=b.da
  if(cs.has(c)){if(cs.size>1)cs.delete(c)}else cs.add(c);upd()};
 $("tm").onclick=()=>{tab="m";upd()};$("tc").onclick=()=>{tab="c";upd()};
 $("vh").onclick=()=>{view="h";upd()};$("vc").onclick=()=>{view="c";upd()};
-$("bw").onclick=()=>{mode="w";upd()};$("bm").onclick=()=>{mode="m";upd()};
-$("prev").onclick=()=>{week--;upd()};$("next").onclick=()=>{week++;upd()};
+$("bd").onclick=()=>{mode="d";upd()};$("bw").onclick=()=>{mode="w";upd()};$("bm").onclick=()=>{mode="m";upd()};
+$("prev").onclick=()=>{mode==="d"?dayoff--:week--;upd()};$("next").onclick=()=>{mode==="d"?dayoff++:week++;upd()};
 
 function tick(){const d=new Date();$("now").textContent=f(d,{weekday:"long",day:"numeric",month:"long"})+" · "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
 tick();setInterval(()=>{tick();if(D.matches.length)draw()},6e4);
+let popFor=null;
+function showPop(el){const p=$("pop");p.textContent=el.dataset.tip;p.hidden=false;popFor=el;
+ const b=el.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+ let x=Math.min(Math.max(8,b.left+b.width/2-w/2),innerWidth-w-8),y=b.top-h-8;if(y<8)y=b.bottom+8;
+ p.style.left=x+"px";p.style.top=y+"px"}
+function hidePop(){$("pop").hidden=true;popFor=null}
+const L=$("list"),tipEl=e=>e.target.closest&&e.target.closest("[data-tip]");
+L.addEventListener("pointerover",e=>{if(e.pointerType!=="mouse")return;const t=tipEl(e);t?showPop(t):hidePop()});
+L.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")hidePop()});
+L.addEventListener("click",e=>{const t=tipEl(e);if(!t)return hidePop();if(e.pointerType==="mouse")return;popFor===t?hidePop():showPop(t)});
+L.addEventListener("focusin",e=>{const t=tipEl(e);t?showPop(t):hidePop()});L.addEventListener("focusout",hidePop);
+document.addEventListener("click",e=>{if(!e.target.closest("#list"))hidePop()});
+addEventListener("scroll",hidePop,{passive:true});addEventListener("keydown",e=>{if(e.key==="Escape")hidePop()});
 let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)}
 $("share").onclick=async()=>{
  const url=buildURL(),names=[...sel].map(i=>D.teams[i]).filter(Boolean);
