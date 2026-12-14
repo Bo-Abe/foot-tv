@@ -38,6 +38,484 @@
  },
  "matches": [
   {
+   "utc": "2026-12-13T11:30:00Z",
+   "timeTbc": false,
+   "match": "Lazio – Roma",
+   "teams": [
+    "rom",
+    "laz"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN 1"
+   ],
+   "uk": [
+    "TNT Sports 3 HD"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sportitalia HD"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [
+    "fr",
+    "uk",
+    "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    2,
+    1
+   ]
+  },
+  {
+   "utc": "2026-12-13T13:00:00Z",
+   "timeTbc": false,
+   "match": "Atleti – Valencia",
+   "teams": [
+    "atm"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [],
+   "status": "FINISHED",
+   "score": [
+    2,
+    2
+   ],
+   "goals": []
+  },
+  {
+   "utc": "2026-12-13T14:00:00Z",
+   "timeTbc": false,
+   "match": "Arsenal – Bournemouth",
+   "teams": [
+    "ars"
+   ],
+   "comp": "Premier League",
+   "fr": [
+    "CANAL+LIVE 1"
+   ],
+   "uk": [
+    "Sky Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN 1 Bar"
+   ],
+   "it": [
+    "Sky Sport 4K",
+    "Sky Sport Uno"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [
+    "fr",
+    "es",
+    "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    4,
+    1
+   ],
+   "goals": []
+  },
+  {
+   "utc": "2026-12-13T14:00:00Z",
+   "timeTbc": false,
+   "match": "Lorient – Lille",
+   "teams": [
+    "lil"
+   ],
+   "comp": "Ligue 1",
+   "fr": [
+    "Ligue 1+"
+   ],
+   "uk": [
+    "Ligue 1+"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [],
+   "status": "FINISHED",
+   "score": [
+    2,
+    0
+   ]
+  },
+  {
+   "utc": "2026-12-13T14:00:00Z",
+   "timeTbc": false,
+   "match": "Inter – Torino",
+   "teams": [
+    "int"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN 1"
+   ],
+   "uk": [
+    "BBC ALBA HD"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN 1",
+    "Sportitalia HD"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [
+    "fr",
+    "uk",
+    "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    3,
+    3
+   ]
+  },
+  {
+   "utc": "2026-12-13T15:15:00Z",
+   "timeTbc": false,
+   "match": "Deportivo – Athletic",
+   "teams": [
+    "ath"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [],
+   "status": "FINISHED",
+   "score": [
+    1,
+    1
+   ],
+   "goals": []
+  },
+  {
+   "utc": "2026-12-13T16:15:00Z",
+   "timeTbc": false,
+   "match": "Stade Rennais – Monaco",
+   "teams": [
+    "mon"
+   ],
+   "comp": "Ligue 1",
+   "fr": [
+    "Ligue 1+"
+   ],
+   "uk": [
+    "Ligue 1+"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [],
+   "status": "FINISHED",
+   "score": [
+    4,
+    2
+   ]
+  },
+  {
+   "utc": "2026-12-13T16:30:00Z",
+   "timeTbc": false,
+   "match": "Coventry City – Aston Villa",
+   "teams": [
+    "avl"
+   ],
+   "comp": "Premier League",
+   "fr": [
+    "CANAL+LIVE 1"
+   ],
+   "uk": [
+    "Sky Sports Ultra HD 1"
+   ],
+   "es": [
+    "DAZN 1 Bar"
+   ],
+   "it": [
+    "Sky Sport Max"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [
+    "fr",
+    "uk",
+    "es",
+    "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    0,
+    6
+   ],
+   "goals": []
+  },
+  {
+   "utc": "2026-12-13T16:30:00Z",
+   "timeTbc": false,
+   "match": "Hoffenheim – Bayern",
+   "teams": [
+    "bay"
+   ],
+   "comp": "Bundesliga",
+   "fr": [
+    "beIN SPORTS"
+   ],
+   "uk": [
+    "Sky Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport Arena"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [
+    "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    3,
+    1
+   ]
+  },
+  {
+   "utc": "2026-12-13T17:30:00Z",
+   "timeTbc": false,
+   "match": "Real Sociedad – Getafe",
+   "teams": [
+    "rso"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [],
+   "status": "FINISHED",
+   "score": [
+    2,
+    0
+   ]
+  },
+  {
+   "utc": "2026-12-13T18:30:00Z",
+   "timeTbc": false,
+   "match": "Bremen – Leverkusen",
+   "teams": [
+    "b04"
+   ],
+   "comp": "Bundesliga",
+   "fr": [
+    "beIN SPORTS"
+   ],
+   "uk": [
+    "Sky Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [],
+   "status": "FINISHED",
+   "score": [
+    0,
+    3
+   ]
+  },
+  {
+   "utc": "2026-12-13T19:00:00Z",
+   "timeTbc": false,
+   "match": "Crystal Palace – Man United",
+   "teams": [
+    "mun"
+   ],
+   "comp": "Premier League",
+   "fr": [
+    "CANAL+LIVE 1"
+   ],
+   "uk": [
+    "Sky Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN 1 Bar"
+   ],
+   "it": [
+    "Sky Sport 4K",
+    "Sky Sport Uno"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [
+    "fr",
+    "es",
+    "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    2,
+    1
+   ],
+   "goals": []
+  },
+  {
+   "utc": "2026-12-13T19:45:00Z",
+   "timeTbc": false,
+   "match": "Olympique Lyon – Marseille",
+   "teams": [
+    "om",
+    "lyo"
+   ],
+   "comp": "Ligue 1",
+   "fr": [
+    "Ligue 1+"
+   ],
+   "uk": [
+    "Ligue 1+"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [],
+   "status": "FINISHED",
+   "score": [
+    1,
+    2
+   ]
+  },
+  {
+   "utc": "2026-12-13T19:45:00Z",
+   "timeTbc": false,
+   "match": "Napoli – Milan",
+   "teams": [
+    "mil",
+    "nap"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "TNT Sports 2 HD"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sportitalia HD"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [
+    "uk",
+    "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "utc": "2026-12-13T20:00:00Z",
+   "timeTbc": false,
+   "match": "Real Madrid – Osasuna",
+   "teams": [
+    "rma"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports 1 HD"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [
+    "uk"
+   ],
+   "status": "FINISHED",
+   "score": [
+    5,
+    0
+   ]
+  },
+  {
    "utc": "2026-12-14T17:30:00Z",
    "timeTbc": false,
    "match": "Atalanta – Genoa",
@@ -62,6 +540,11 @@
    "blackout": false,
    "confirmed": [
     "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    3,
+    0
    ]
   },
   {
@@ -91,6 +574,11 @@
    "confirmed": [
     "fr",
     "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    1,
+    2
    ]
   },
   {
@@ -119,6 +607,11 @@
    "confirmed": [
     "fr",
     "it"
+   ],
+   "status": "IN_PLAY",
+   "score": [
+    2,
+    0
    ]
   },
   {
