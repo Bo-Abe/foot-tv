@@ -73,27 +73,28 @@ h2 .tag{background:var(--gold);color:#241c00;border-radius:5px;padding:1px 7px;f
 .tm{font-weight:900;font-size:17px;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
 .tm.sel{color:var(--acc)}
 .v{font-size:11px;font-weight:900;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
-.tvs{border-top:1px dashed var(--line);padding:6px 14px 10px}
-.tv{display:grid;grid-template-columns:62px 54px 1fr;gap:8px;align-items:center;padding:6px 0}
-.tv+.tv{border-top:1px solid var(--line)}
-.cn{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.04em}
+.tvs{border-top:1px dashed var(--line);padding:10px 14px 12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.bc{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px}
+.flw{display:inline-flex;align-items:center;gap:4px;cursor:help;margin-right:1px}
+.mh.solo{justify-content:flex-start}
+h3{margin:14px 0 8px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);display:flex;align-items:center;gap:6px}
+h3 .n{background:var(--accsoft);color:var(--ink);border-radius:999px;padding:0 7px;font-size:11px}
 .fl{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
 .fl.fr{background:linear-gradient(90deg,#1d3f8f 33.3%,#fff 33.3% 66.6%,#d62839 66.6%)}
 .fl.uk{background:linear-gradient(#c8102e,#c8102e) center/100% 3px no-repeat,linear-gradient(#c8102e,#c8102e) center/3px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 6px no-repeat,linear-gradient(#fff,#fff) center/6px 100% no-repeat,#1d3f8f}
 .fl.it{background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)}
 .fl.us{background:linear-gradient(#3c3b6e,#3c3b6e) 0 0/11px 9px no-repeat,repeating-linear-gradient(#b22234 0 2.3px,#fff 2.3px 4.6px)}
 .fl.es{background:linear-gradient(#c60b1e 25%,#ffc400 25% 75%,#c60b1e 75%)}
-.lt{font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.c{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
+.lt{font-weight:900;font-size:12px;font-variant-numeric:tabular-nums}
+.c{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;cursor:help}
 .c.fr{background:var(--fr);color:var(--frk)}.c.uk{background:var(--uk);color:var(--ukk)}.c.es{background:var(--es);color:var(--esk)}.c.us{background:#e6e6f4;color:#2a2a6a}.c.it{background:var(--it);color:var(--itk)}
-.no{font-size:13px;color:var(--mute)}
+.c.no{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:600}
 .empty{text-align:center;color:var(--mute);padding:36px 12px;background:var(--card);border:1px dashed var(--line);border-radius:16px;margin-top:14px}
 .empty button{margin-top:10px;background:var(--pitch);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800}
 .foot{color:var(--mute);font-size:12px;margin-top:26px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:420px){h1{font-size:23px}.share span{display:none}.share{padding:10px}.tv{grid-template-columns:50px 46px 1fr;gap:6px}.cn span{display:none}.tm{font-size:15px}}
+@media (max-width:420px){h1{font-size:23px}.share span{display:none}.share{padding:10px}.tm{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <header class="hero">
@@ -112,7 +113,7 @@ h2 .tag{background:var(--gold);color:#241c00;border-radius:5px;padding:1px 7px;f
  </div>
 </section>
 <p class="count" id="count" aria-live="polite"></p><div id="list"></div>
-<p class="foot">Heures locales de chaque pays à gauche des chaînes ; en-tête de carte = heure de votre appareil. ✓ = chaîne trouvée dans le programme TV ; sinon, chaîne habituelle pour la compétition, à vérifier.</p>
+<p class="foot">Survolez un drapeau ou une chaîne pour l'heure locale du pays (affichée à côté du drapeau quand elle diffère de la vôtre) ; en-tête de carte = heure de votre appareil. ✓ = chaîne trouvée dans le programme TV ; sinon, chaîne habituelle pour la compétition, à vérifier.</p>
 </main><div class="toast" id="toast" role="status"></div>
 <script>
 const $=i=>document.getElementById(i),DAY=864e5,MAXW=4,CC=["fr","uk","es","it"],CCALL=[...CC,"us"],CLN="Ligue des champions",CLUS=["CBS Sports Golazo Network","CBS Global Network"];
@@ -154,8 +155,11 @@ const TZ={us:["America/New_York","États-Unis (ET)"],fr:["Europe/Paris","France"
 const hm=(t,z)=>t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:z});
 function tv(m,k){
  const x=(k==="us"&&!(m.us||[]).length?CLUS:m[k])||[],ok=(m.confirmed||[]).includes(k),[z,name]=TZ[k];
- const b=x.length?`<span class="chips">${x.map(n=>`<span class="c ${k}">${esc(n)}${ok?" ✓":""}</span>`).join("")}</span>`:`<span class="no">${k==="uk"&&m.blackout?"Pas de direct TV (samedi 15 h)":"À confirmer"}</span>`;
- return `<div class="tv"><div class="cn"><i class="fl ${k}" aria-hidden="true"></i><span>${k.toUpperCase()}</span></div><span class="lt" title="Heure locale : ${name}">${m.timeTbc?"?":hm(new Date(m.utc),z)}</span>${b}</div>`}
+ const t=new Date(m.utc),loc=m.timeTbc?"":hm(t,z),mine=m.timeTbc?"":hm(t);
+ const tip=loc?`Heure locale ${name} : ${loc}`:`${name} : heure à confirmer`;
+ const diff=loc&&loc!==mine?`<span class="lt">${loc}</span>`:"";
+ const b=x.length?x.map(n=>`<span class="c ${k}" title="${esc(n)} — ${loc?`diffusé à ${loc} (${name})`:tip}">${esc(n)}${ok?" ✓":""}</span>`).join(""):`<span class="c no" title="${tip}">${k==="uk"&&m.blackout?"pas de direct TV":"à confirmer"}</span>`;
+ return `<span class="bc"><span class="flw" title="${tip}" aria-label="${tip}"><i class="fl ${k}"></i>${diff}</span>${b}</span>`}
 
 function groups(){
  const have=new Set(Object.keys(D.teams)),seen=new Set(),out=[];
@@ -186,14 +190,13 @@ function draw(){
  const card=(m,byComp)=>{const t=new Date(m.utc),past=+t+2*36e5<+now;
   const sides=m.match.split(/\s+[–-]\s+/).map(x=>{const hl=names.some(n=>x.includes(n));return `<span class="tm${hl?" sel":""}">${esc(x)}</span>`});
   const ko=m.timeTbc?`<b>?</b> à confirmer`:`<b>${t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</b> votre heure${past?" · terminé":""}`;
-  const left=byComp?f(t,{weekday:"short",day:"numeric",month:"short"}):esc(m.comp);
-  return `<article class="m${past?" past":""}"><div class="mh"><span class="comp">${left}</span><span class="ko">${ko}</span></div><div class="vs">${sides.length===2?sides[0]+'<span class="v">VS</span>'+sides[1]:`<span class="tm" style="grid-column:1/-1">${esc(m.match)}</span>`}</div><div class="tvs">${rows().filter(c=>cs.has(c)).map(c=>tv(m,c)).join("")}</div></article>`};
- if(view==="c"){const g=new Map();for(const m of r){if(!g.has(m.comp))g.set(m.comp,[]);g.get(m.comp).push(m)}
-  for(const[c,l]of g)h+=`<h2>${esc(c)}<span class="tag">${l.length}</span></h2>`+l.map(m=>card(m,true)).join("")}
- else for(const m of r){const t=new Date(m.utc),day=f(t,{weekday:"long",day:"numeric",month:"long"});
-  if(day!==prev){const tag=dkey(t)===dkey(today)?"Aujourd'hui":dkey(t)===dkey(tom)?"Demain":"";
-   h+=`<h2>${day}${tag?`<span class="tag">${tag}</span>`:""}</h2>`;prev=day}
-  h+=card(m,false)}
+  return `<article class="m${past?" past":""}"><div class="mh${byComp?" solo":""}">${byComp?"":`<span class="comp">${esc(m.comp)}</span>`}<span class="ko">${ko}</span></div><div class="vs">${sides.length===2?sides[0]+'<span class="v">VS</span>'+sides[1]:`<span class="tm" style="grid-column:1/-1">${esc(m.match)}</span>`}</div><div class="tvs">${rows().filter(c=>cs.has(c)).map(c=>tv(m,c)).join("")}</div></article>`};
+ const days=new Map();for(const m of r){const k=dkey(new Date(m.utc));if(!days.has(k))days.set(k,[]);days.get(k).push(m)}
+ for(const l of days.values()){const t=new Date(l[0].utc),tag=dkey(t)===dkey(today)?"Aujourd'hui":dkey(t)===dkey(tom)?"Demain":"";
+  h+=`<h2>${f(t,{weekday:"long",day:"numeric",month:"long"})}${tag?`<span class="tag">${tag}</span>`:""}</h2>`;
+  if(view==="c"){const g=new Map();for(const m of l){if(!g.has(m.comp))g.set(m.comp,[]);g.get(m.comp).push(m)}
+   for(const[c,x]of g)h+=`<h3>${esc(c)}<span class="n">${x.length}</span></h3>`+x.map(m=>card(m,true)).join("")}
+  else h+=l.map(m=>card(m,false)).join("")}
  if(!r.length)h=`<div class="empty"><div style="font-size:30px">📺</div>${cl?"Aucun match de Ligue des champions programmé":"Aucun match programmé sur cette période"}${sel.size?" pour cette sélection":""}.${sel.size?`<br><button id="clr2">Voir toutes les équipes</button>`:mode==="w"&&week<MAXW?`<br><button id="nxt2">Semaine suivante</button>`:""}</div>`;
  $("list").innerHTML=h;
  const c2=$("clr2");if(c2)c2.onclick=()=>{sel.clear();draw();sync()};
