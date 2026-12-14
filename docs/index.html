@@ -24,7 +24,8 @@ h1{font-size:26px;line-height:1.15;margin:0;letter-spacing:-.02em}
 .lbl button[hidden]{display:none}
 .chipsel{display:flex;flex-wrap:wrap;gap:6px}
 .grp{font-size:11px;color:var(--mute);align-self:center;margin:0 2px 0 6px;font-weight:600}
-.grp:first-child{margin-left:0}
+.grp{margin-left:0;min-width:74px}
+.br{flex-basis:100%;height:0}
 .tchip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;transition:background .15s,border-color .15s}
 .tchip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
 .tchip[aria-pressed=true]::before{content:"✓ "}
@@ -55,6 +56,7 @@ h2 .tag{background:var(--acc);color:var(--accink);border-radius:5px;padding:1px 
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .c{border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
 .fr{background:var(--fr);color:var(--frk)}.uk{background:var(--uk);color:var(--ukk)}.es{background:var(--es);color:var(--esk)}
+.lt{font-size:12px;color:var(--mute);padding-top:3px;white-space:nowrap}
 .no{font-size:13px;color:var(--mute);padding-top:2px}
 .empty{text-align:center;color:var(--mute);padding:36px 12px;background:var(--card);border:1px dashed var(--line);border-radius:14px;margin-top:14px}
 .empty button{margin-top:10px;background:var(--acc);color:var(--accink);border:0;border-radius:999px;padding:8px 14px;font-weight:700}
@@ -110,16 +112,18 @@ function sync(){
  try{localStorage.setItem("teams",[...sel].join(","))}catch(e){}
 }
 
+const TZ={fr:["Europe/Paris","France"],uk:["Europe/London","Royaume-Uni"],es:["Europe/Madrid","Espagne"]};
+const lt=(m,k)=>m.timeTbc?"":`<span class="lt">(${new Date(m.utc).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:TZ[k][0]})} ${TZ[k][1]})</span>`;
 function tv(m,k){
  const x=m[k],ok=(m.confirmed||[]).includes(k);
  const b=x.length?`<span class="chips">${x.map(n=>`<span class="c ${k}">${esc(n)}${ok?" ✓":""}</span>`).join("")}</span>`:`<span class="no">${k==="uk"&&m.blackout?"Pas de direct TV (samedi 15 h)":"À confirmer"}</span>`;
- return `<div class="tv"><b>${k.toUpperCase()}</b>${b}</div>`}
+ return `<div class="tv"><b>${k.toUpperCase()}</b>${b}${lt(m,k)}</div>`}
 
 function drawTeams(){
  const ids=Object.keys(D.teams),seen=new Set();let h="";
  for(const[g,l]of GROUPS){const v=l.filter(i=>D.teams[i]);if(!v.length)continue;v.forEach(i=>seen.add(i));
-  h+=`<span class="grp">${g}</span>`+v.map(chip).join("")}
- const rest=ids.filter(i=>!seen.has(i));if(rest.length)h+=`<span class="grp">Autres</span>`+rest.map(chip).join("");
+  h+=`${h?"<span class=\"br\"></span>":""}<span class="grp">${g}</span>`+v.map(chip).join("")}
+ const rest=ids.filter(i=>!seen.has(i));if(rest.length)h+=`${h?"<span class=\"br\"></span>":""}<span class="grp">Autres</span>`+rest.map(chip).join("");
  $("teams").innerHTML=h;
  function chip(i){return `<button class="tchip" data-t="${esc(i)}" aria-pressed="${sel.has(i)}">${esc(D.teams[i])}</button>`}
 }
