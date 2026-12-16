@@ -1902,6 +1902,31 @@
    "blackout": false
   },
   {
+   "utc": "2027-01-09T13:00:00Z",
+   "timeTbc": false,
+   "match": "Atleti – Santander",
+   "teams": [
+    "atm"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
    "utc": "2027-01-09T14:30:00Z",
    "timeTbc": false,
    "match": "Frankfurt – Schalke",
@@ -2019,50 +2044,6 @@
   {
    "utc": "2027-01-09T20:00:00Z",
    "timeTbc": false,
-   "match": "Exeter – Manchester City",
-   "teams": [
-    "mci"
-   ],
-   "comp": "FA Cup",
-   "fr": [],
-   "uk": [
-    "TNT Sports 1",
-    "HBO Max"
-   ],
-   "es": [
-    "Movistar Plus+"
-   ],
-   "blackout": false
-  },
-  {
-   "utc": "2027-01-10T00:00:00Z",
-   "timeTbc": true,
-   "match": "Athletic – Villarreal",
-   "teams": [
-    "ath",
-    "vil"
-   ],
-   "comp": "Liga",
-   "fr": [
-    "DAZN",
-    "Disney+"
-   ],
-   "uk": [
-    "Premier Sports ou Disney+"
-   ],
-   "es": [
-    "Movistar Plus+ ou DAZN"
-   ],
-   "it": [
-    "DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-10T00:00:00Z",
-   "timeTbc": true,
    "match": "Real Madrid – Levante",
    "teams": [
     "rma"
@@ -2086,104 +2067,22 @@
    "confirmed": []
   },
   {
-   "utc": "2027-01-10T00:00:00Z",
-   "timeTbc": true,
-   "match": "Osasuna – Barça",
+   "utc": "2027-01-09T20:00:00Z",
+   "timeTbc": false,
+   "match": "Exeter – Manchester City",
    "teams": [
-    "bar"
+    "mci"
    ],
-   "comp": "Liga",
-   "fr": [
-    "DAZN",
-    "Disney+"
-   ],
+   "comp": "FA Cup",
+   "fr": [],
    "uk": [
-    "Premier Sports ou Disney+"
+    "TNT Sports 1",
+    "HBO Max"
    ],
    "es": [
-    "Movistar Plus+ ou DAZN"
+    "Movistar Plus+"
    ],
-   "it": [
-    "DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-10T00:00:00Z",
-   "timeTbc": true,
-   "match": "Atleti – Santander",
-   "teams": [
-    "atm"
-   ],
-   "comp": "Liga",
-   "fr": [
-    "DAZN",
-    "Disney+"
-   ],
-   "uk": [
-    "Premier Sports ou Disney+"
-   ],
-   "es": [
-    "Movistar Plus+ ou DAZN"
-   ],
-   "it": [
-    "DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-10T00:00:00Z",
-   "timeTbc": true,
-   "match": "Alavés – Real Sociedad",
-   "teams": [
-    "rso"
-   ],
-   "comp": "Liga",
-   "fr": [
-    "DAZN",
-    "Disney+"
-   ],
-   "uk": [
-    "Premier Sports ou Disney+"
-   ],
-   "es": [
-    "Movistar Plus+ ou DAZN"
-   ],
-   "it": [
-    "DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-10T00:00:00Z",
-   "timeTbc": true,
-   "match": "Sevilla FC – Celta",
-   "teams": [
-    "sev"
-   ],
-   "comp": "Liga",
-   "fr": [
-    "DAZN",
-    "Disney+"
-   ],
-   "uk": [
-    "Premier Sports ou Disney+"
-   ],
-   "es": [
-    "Movistar Plus+ ou DAZN"
-   ],
-   "it": [
-    "DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
+   "blackout": false
   },
   {
    "utc": "2027-01-10T11:30:00Z",
@@ -2204,6 +2103,31 @@
    ],
    "it": [
     "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-10T13:00:00Z",
+   "timeTbc": false,
+   "match": "Alavés – Real Sociedad",
+   "teams": [
+    "rso"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
    ],
    "us": [],
    "blackout": false,
@@ -2276,6 +2200,32 @@
    "confirmed": []
   },
   {
+   "utc": "2027-01-10T17:30:00Z",
+   "timeTbc": false,
+   "match": "Athletic – Villarreal",
+   "teams": [
+    "ath",
+    "vil"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
    "utc": "2027-01-10T19:45:00Z",
    "timeTbc": false,
    "match": "Inter – Juventus",
@@ -2301,6 +2251,31 @@
    "confirmed": []
   },
   {
+   "utc": "2027-01-10T20:00:00Z",
+   "timeTbc": false,
+   "match": "Osasuna – Barça",
+   "teams": [
+    "bar"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
    "utc": "2027-01-11T19:45:00Z",
    "timeTbc": false,
    "match": "Udinese – Napoli",
@@ -2319,6 +2294,31 @@
    ],
    "it": [
     "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-11T20:00:00Z",
+   "timeTbc": false,
+   "match": "Sevilla FC – Celta",
+   "teams": [
+    "sev"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
    ],
    "us": [],
    "blackout": false,
@@ -3023,5 +3023,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-16T07:42:13Z"
+ "generatedAt": "2026-12-16T18:55:44Z"
 }
