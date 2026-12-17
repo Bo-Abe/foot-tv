@@ -135,7 +135,9 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+",
+    "CANAL+ UHD",
+    "CANAL+ UHD HDR"
    ],
    "uk": [
     "Sky Sports ou TNT Sports"
@@ -150,9 +152,11 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "it"
    ],
    "at": {
+    "fr": "2026-12-19T12:25:00Z",
     "it": "2026-12-19T12:30:00Z"
    }
   },
@@ -215,7 +219,7 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+LIVE 6"
    ],
    "uk": [],
    "es": [
@@ -228,9 +232,11 @@
    "us": [],
    "blackout": true,
    "confirmed": [
+    "fr",
     "it"
    ],
    "at": {
+    "fr": "2026-12-19T14:55:00Z",
     "it": "2026-12-19T15:00:00Z"
    }
   },
@@ -268,7 +274,8 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+FOOT",
+    "CANAL+LIVE 5"
    ],
    "uk": [
     "Sky Sports Ultra HD 1",
@@ -285,10 +292,12 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "uk",
     "it"
    ],
    "at": {
+    "fr": "2026-12-19T17:25:00Z",
     "uk": "2026-12-19T17:00:00Z",
     "it": "2026-12-19T17:30:00Z"
    }
@@ -397,8 +406,7 @@
    ],
    "comp": "Liga",
    "fr": [
-    "DAZN",
-    "Disney+"
+    "DAZN 1"
    ],
    "uk": [
     "Premier Sports ou Disney+"
@@ -411,7 +419,12 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "fr"
+   ],
+   "at": {
+    "fr": "2026-12-19T20:00:00Z"
+   }
   },
   {
    "utc": "2026-12-19T20:00:00Z",
@@ -2421,6 +2434,30 @@
    "confirmed": []
   },
   {
+   "utc": "2027-01-15T17:30:00Z",
+   "timeTbc": false,
+   "match": "Parma – Inter",
+   "teams": [
+    "int"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
    "utc": "2027-01-15T19:45:00Z",
    "timeTbc": false,
    "match": "Marseille – Lille",
@@ -2440,6 +2477,31 @@
    ],
    "it": [
     "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-15T19:45:00Z",
+   "timeTbc": false,
+   "match": "Atalanta – Roma",
+   "teams": [
+    "rom",
+    "ata"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
    ],
    "us": [],
    "blackout": false,
@@ -2628,6 +2690,30 @@
    "confirmed": []
   },
   {
+   "utc": "2027-01-16T17:00:00Z",
+   "timeTbc": false,
+   "match": "Lazio – Bologna",
+   "teams": [
+    "laz"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
    "utc": "2027-01-16T17:30:00Z",
    "timeTbc": false,
    "match": "Aston Villa – Man United",
@@ -2720,6 +2806,30 @@
    ],
    "it": [
     "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-16T19:45:00Z",
+   "timeTbc": false,
+   "match": "Napoli – Fiorentina",
+   "teams": [
+    "nap"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
    ],
    "us": [],
    "blackout": false,
@@ -2877,151 +2987,6 @@
    "confirmed": []
   },
   {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
-   "match": "Milan – Torino",
-   "teams": [
-    "mil"
-   ],
-   "comp": "Serie A",
-   "fr": [
-    "DAZN ou beIN SPORTS"
-   ],
-   "uk": [
-    "Premier Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "DAZN ou Sky Sport"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
-   "match": "Parma – Inter",
-   "teams": [
-    "int"
-   ],
-   "comp": "Serie A",
-   "fr": [
-    "DAZN ou beIN SPORTS"
-   ],
-   "uk": [
-    "Premier Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "DAZN ou Sky Sport"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
-   "match": "Juventus – Genoa",
-   "teams": [
-    "juv"
-   ],
-   "comp": "Serie A",
-   "fr": [
-    "DAZN ou beIN SPORTS"
-   ],
-   "uk": [
-    "Premier Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "DAZN ou Sky Sport"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
-   "match": "Napoli – Fiorentina",
-   "teams": [
-    "nap"
-   ],
-   "comp": "Serie A",
-   "fr": [
-    "DAZN ou beIN SPORTS"
-   ],
-   "uk": [
-    "Premier Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "DAZN ou Sky Sport"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
-   "match": "Lazio – Bologna",
-   "teams": [
-    "laz"
-   ],
-   "comp": "Serie A",
-   "fr": [
-    "DAZN ou beIN SPORTS"
-   ],
-   "uk": [
-    "Premier Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "DAZN ou Sky Sport"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
-   "match": "Atalanta – Roma",
-   "teams": [
-    "rom",
-    "ata"
-   ],
-   "comp": "Serie A",
-   "fr": [
-    "DAZN ou beIN SPORTS"
-   ],
-   "uk": [
-    "Premier Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "DAZN ou Sky Sport"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
    "utc": "2027-01-17T16:15:00Z",
    "timeTbc": false,
    "match": "Monaco – Brest",
@@ -3094,6 +3059,30 @@
    "confirmed": []
   },
   {
+   "utc": "2027-01-17T17:00:00Z",
+   "timeTbc": false,
+   "match": "Milan – Torino",
+   "teams": [
+    "mil"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
    "utc": "2027-01-17T19:45:00Z",
    "timeTbc": false,
    "match": "Olympique Lyon – Lorient",
@@ -3116,7 +3105,31 @@
    "us": [],
    "blackout": false,
    "confirmed": []
+  },
+  {
+   "utc": "2027-01-17T19:45:00Z",
+   "timeTbc": false,
+   "match": "Juventus – Genoa",
+   "teams": [
+    "juv"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
   }
  ],
- "generatedAt": "2026-12-17T00:56:22Z"
+ "generatedAt": "2026-12-17T07:16:18Z"
 }
