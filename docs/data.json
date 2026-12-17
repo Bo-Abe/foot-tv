@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -38,48 +38,6 @@
  },
  "matches": [
   {
-   "utc": "2026-12-16T16:00:00Z",
-   "timeTbc": false,
-   "match": "PSG – vainqueur de la Challenger Cup",
-   "teams": [
-    "psg"
-   ],
-   "comp": "Coupe intercontinentale (finale)",
-   "fr": [
-    "M6",
-    "beIN SPORTS"
-   ],
-   "uk": [
-    "DAZN"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "blackout": false
-  },
-  {
-   "utc": "2026-12-16T20:00:00Z",
-   "timeTbc": false,
-   "match": "Liverpool – Bournemouth",
-   "teams": [
-    "liv"
-   ],
-   "comp": "Carabao Cup",
-   "fr": [],
-   "uk": [
-    "ITV1 HD",
-    "ITV1+1"
-   ],
-   "es": [],
-   "blackout": false,
-   "confirmed": [
-    "uk"
-   ],
-   "at": {
-    "uk": "2026-12-16T19:30:00Z"
-   }
-  },
-  {
    "utc": "2026-12-18T17:30:00Z",
    "timeTbc": false,
    "match": "Frosinone – Lazio",
@@ -97,9 +55,9 @@
     "DAZN"
    ],
    "it": [
+    "Sky Sport  251",
     "Sky Sport 4K",
-    "Sky Sport Calcio",
-    "Sportitalia HD"
+    "Sky Sport Calcio"
    ],
    "us": [],
    "blackout": false,
@@ -107,7 +65,7 @@
     "it"
    ],
    "at": {
-    "it": "2026-12-18T17:30:00Z"
+    "it": "2026-12-18T17:00:00Z"
    }
   },
   {
@@ -186,11 +144,17 @@
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport 4K",
+    "Sky Sport Uno"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "it"
+   ],
+   "at": {
+    "it": "2026-12-19T12:30:00Z"
+   }
   },
   {
    "utc": "2026-12-19T13:00:00Z",
@@ -258,11 +222,17 @@
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport 4K",
+    "Sky Sport Uno"
    ],
    "us": [],
    "blackout": true,
-   "confirmed": []
+   "confirmed": [
+    "it"
+   ],
+   "at": {
+    "it": "2026-12-19T15:00:00Z"
+   }
   },
   {
    "utc": "2026-12-19T17:00:00Z",
@@ -301,17 +271,27 @@
     "Canal+"
    ],
    "uk": [
-    "Sky Sports ou TNT Sports"
+    "Sky Sports Ultra HD 1",
+    "SkySp PL HD",
+    "SkySpMainEvHD"
    ],
    "es": [
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport 4K",
+    "Sky Sport Uno"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk",
+    "it"
+   ],
+   "at": {
+    "uk": "2026-12-19T17:00:00Z",
+    "it": "2026-12-19T17:30:00Z"
+   }
   },
   {
    "utc": "2026-12-19T17:30:00Z",
@@ -326,7 +306,7 @@
     "Disney+"
    ],
    "uk": [
-    "Premier Sports ou Disney+"
+    "Premier Sports 2 HD"
    ],
    "es": [
     "Movistar Plus+ ou DAZN"
@@ -336,7 +316,12 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk"
+   ],
+   "at": {
+    "uk": "2026-12-19T17:30:00Z"
+   }
   },
   {
    "utc": "2026-12-19T17:30:00Z",
@@ -351,7 +336,9 @@
     "beIN SPORTS"
    ],
    "uk": [
-    "Sky Sports"
+    "Sky Sports Football HD",
+    "SkySp Fball",
+    "SkySp Fball HD"
    ],
    "es": [
     "DAZN"
@@ -361,7 +348,12 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk"
+   ],
+   "at": {
+    "uk": "2026-12-19T17:20:00Z"
+   }
   },
   {
    "utc": "2026-12-19T19:45:00Z",
@@ -382,11 +374,18 @@
     "DAZN"
    ],
    "it": [
-    "DAZN ou Sky Sport"
+    "Sky Sport 4K",
+    "Sky Sport Calcio",
+    "Sky Sport Uno"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "it"
+   ],
+   "at": {
+    "it": "2026-12-19T19:30:00Z"
+   }
   },
   {
    "utc": "2026-12-19T20:00:00Z",
@@ -3021,7 +3020,103 @@
    "us": [],
    "blackout": false,
    "confirmed": []
+  },
+  {
+   "utc": "2027-01-17T16:15:00Z",
+   "timeTbc": false,
+   "match": "Monaco – Brest",
+   "teams": [
+    "mon"
+   ],
+   "comp": "Ligue 1",
+   "fr": [
+    "Ligue 1+"
+   ],
+   "uk": [
+    "Ligue 1+"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-17T16:30:00Z",
+   "timeTbc": false,
+   "match": "Tottenham – Leeds United",
+   "teams": [
+    "tot"
+   ],
+   "comp": "Premier League",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "Sky Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport ou DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-17T16:30:00Z",
+   "timeTbc": false,
+   "match": "Leverkusen – Schalke",
+   "teams": [
+    "b04"
+   ],
+   "comp": "Bundesliga",
+   "fr": [
+    "beIN SPORTS"
+   ],
+   "uk": [
+    "Sky Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-17T19:45:00Z",
+   "timeTbc": false,
+   "match": "Olympique Lyon – Lorient",
+   "teams": [
+    "lyo"
+   ],
+   "comp": "Ligue 1",
+   "fr": [
+    "Ligue 1+"
+   ],
+   "uk": [
+    "Ligue 1+"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
   }
  ],
- "generatedAt": "2026-12-16T18:55:44Z"
+ "generatedAt": "2026-12-17T00:56:22Z"
 }
