@@ -64,6 +64,11 @@
    "confirmed": [
     "it"
    ],
+   "status": "IN_PLAY",
+   "score": [
+    0,
+    0
+   ],
    "at": {
     "it": "2026-12-18T17:00:00Z"
    }
@@ -3162,5 +3167,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-18T12:40:21Z"
+ "generatedAt": "2026-12-18T18:06:01Z"
 }
