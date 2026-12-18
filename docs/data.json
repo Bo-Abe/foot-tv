@@ -482,8 +482,7 @@
    ],
    "comp": "Liga",
    "fr": [
-    "DAZN",
-    "Disney+"
+    "DAZN 1"
    ],
    "uk": [
     "Premier Sports 1 HD"
@@ -497,9 +496,11 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "uk"
    ],
    "at": {
+    "fr": "2026-12-20T15:15:00Z",
     "uk": "2026-12-20T15:10:00Z"
    }
   },
@@ -513,7 +514,9 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+",
+    "CANAL+ UHD",
+    "CANAL+ UHD HDR"
    ],
    "uk": [
     "Sky Sports Ultra HD 1"
@@ -527,10 +530,12 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "uk",
     "it"
    ],
    "at": {
+    "fr": "2026-12-20T16:09:00Z",
     "uk": "2026-12-20T16:00:00Z",
     "it": "2026-12-20T16:30:00Z"
    }
@@ -577,8 +582,7 @@
    ],
    "comp": "Liga",
    "fr": [
-    "DAZN",
-    "Disney+"
+    "DAZN 1"
    ],
    "uk": [
     "Premier Sports 1 HD"
@@ -592,9 +596,11 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "uk"
    ],
    "at": {
+    "fr": "2026-12-20T20:00:00Z",
     "uk": "2026-12-20T19:55:00Z"
    }
   },
@@ -3156,5 +3162,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-18T05:17:24Z"
+ "generatedAt": "2026-12-18T12:40:21Z"
 }
