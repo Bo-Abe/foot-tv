@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -157,7 +157,7 @@
    ],
    "at": {
     "fr": "2026-12-19T12:25:00Z",
-    "it": "2026-12-19T12:30:00Z"
+    "it": "2026-12-19T12:25:00Z"
    }
   },
   {
@@ -237,7 +237,7 @@
    ],
    "at": {
     "fr": "2026-12-19T14:55:00Z",
-    "it": "2026-12-19T15:00:00Z"
+    "it": "2026-12-19T14:55:00Z"
    }
   },
   {
@@ -299,7 +299,7 @@
    "at": {
     "fr": "2026-12-19T17:25:00Z",
     "uk": "2026-12-19T17:00:00Z",
-    "it": "2026-12-19T17:30:00Z"
+    "it": "2026-12-19T17:25:00Z"
    }
   },
   {
@@ -486,7 +486,7 @@
     "Disney+"
    ],
    "uk": [
-    "Premier Sports ou Disney+"
+    "Premier Sports 1 HD"
    ],
    "es": [
     "Movistar Plus+ ou DAZN"
@@ -496,7 +496,12 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk"
+   ],
+   "at": {
+    "uk": "2026-12-20T15:10:00Z"
+   }
   },
   {
    "utc": "2026-12-20T16:30:00Z",
@@ -511,17 +516,24 @@
     "Canal+"
    ],
    "uk": [
-    "Sky Sports ou TNT Sports"
+    "Sky Sports Ultra HD 1"
    ],
    "es": [
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport Uno"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk",
+    "it"
+   ],
+   "at": {
+    "uk": "2026-12-20T16:00:00Z",
+    "it": "2026-12-20T16:30:00Z"
+   }
   },
   {
    "utc": "2026-12-20T19:45:00Z",
@@ -536,17 +548,25 @@
     "DAZN ou beIN SPORTS"
    ],
    "uk": [
-    "Premier Sports ou TNT Sports"
+    "TNT Sports 1 HD"
    ],
    "es": [
     "DAZN"
    ],
    "it": [
-    "DAZN ou Sky Sport"
+    "DAZN 1",
+    "Sportitalia HD"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk",
+    "it"
+   ],
+   "at": {
+    "uk": "2026-12-20T19:30:00Z",
+    "it": "2026-12-20T19:30:00Z"
+   }
   },
   {
    "utc": "2026-12-20T20:00:00Z",
@@ -561,7 +581,7 @@
     "Disney+"
    ],
    "uk": [
-    "Premier Sports ou Disney+"
+    "Premier Sports 1 HD"
    ],
    "es": [
     "Movistar Plus+ ou DAZN"
@@ -571,7 +591,12 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk"
+   ],
+   "at": {
+    "uk": "2026-12-20T19:55:00Z"
+   }
   },
   {
    "utc": "2026-12-20T20:00:00Z",
@@ -3131,5 +3156,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-17T07:16:18Z"
+ "generatedAt": "2026-12-18T05:17:24Z"
 }
