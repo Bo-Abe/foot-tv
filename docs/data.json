@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -138,7 +138,7 @@
    "at": {
     "fr": "2026-12-18T19:35:00Z",
     "uk": "2026-12-18T19:30:00Z",
-    "it": "2026-12-18T19:30:00Z"
+    "it": "2026-12-18T19:00:00Z"
    }
   },
   {
@@ -398,9 +398,9 @@
     "DAZN"
    ],
    "it": [
+    "Sky Sport 24",
     "Sky Sport 4K",
-    "Sky Sport Calcio",
-    "Sky Sport Uno"
+    "Sky Sport Calcio"
    ],
    "us": [],
    "blackout": false,
@@ -552,7 +552,7 @@
    "at": {
     "fr": "2026-12-20T16:09:00Z",
     "uk": "2026-12-20T16:00:00Z",
-    "it": "2026-12-20T16:30:00Z"
+    "it": "2026-12-20T16:25:00Z"
    }
   },
   {
@@ -574,7 +574,6 @@
     "DAZN"
    ],
    "it": [
-    "DAZN 1",
     "Sportitalia HD"
    ],
    "us": [],
@@ -653,11 +652,18 @@
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport 4K",
+    "Sky Sport Calcio",
+    "Sky Sport Uno"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "it"
+   ],
+   "at": {
+    "it": "2026-12-21T19:55:00Z"
+   }
   },
   {
    "utc": "2026-12-21T20:00:00Z",
@@ -672,17 +678,24 @@
     "Disney+"
    ],
    "uk": [
-    "Premier Sports ou Disney+"
+    "Premier Sports 1 HD"
    ],
    "es": [
     "Movistar Plus+ ou DAZN"
    ],
    "it": [
-    "DAZN"
+    "DAZN 1"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk",
+    "it"
+   ],
+   "at": {
+    "uk": "2026-12-21T19:55:00Z",
+    "it": "2026-12-21T19:45:00Z"
+   }
   },
   {
    "utc": "2026-12-26T12:30:00Z",
@@ -3175,7 +3188,171 @@
    "us": [],
    "blackout": false,
    "confirmed": []
+  },
+  {
+   "utc": "2027-01-19T17:45:00Z",
+   "timeTbc": false,
+   "match": "Bodø/Glimt – Atleti",
+   "teams": [
+    "atm"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-19T20:00:00Z",
+   "timeTbc": false,
+   "match": "Real Madrid – LASK",
+   "teams": [
+    "rma"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-19T20:00:00Z",
+   "timeTbc": false,
+   "match": "Inter – Liverpool",
+   "teams": [
+    "liv",
+    "int"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-19T20:00:00Z",
+   "timeTbc": false,
+   "match": "Aston Villa – Dortmund",
+   "teams": [
+    "avl",
+    "bvb"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-19T20:00:00Z",
+   "timeTbc": false,
+   "match": "PAE AEK – Roma",
+   "teams": [
+    "rom"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-19T20:00:00Z",
+   "timeTbc": false,
+   "match": "Lille – Sl. Bratislava",
+   "teams": [
+    "lil"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
   }
  ],
- "generatedAt": "2026-12-18T21:56:53Z"
+ "generatedAt": "2026-12-19T01:16:07Z"
 }
