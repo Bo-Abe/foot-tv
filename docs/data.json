@@ -643,7 +643,8 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+FOOT",
+    "CANAL+LIVE 1"
    ],
    "uk": [
     "Sky Sports ou TNT Sports"
@@ -659,9 +660,11 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "it"
    ],
    "at": {
+    "fr": "2026-12-21T19:54:00Z",
     "it": "2026-12-21T19:55:00Z"
    }
   },
@@ -3354,5 +3357,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-19T01:16:07Z"
+ "generatedAt": "2026-12-19T06:18:37Z"
 }
