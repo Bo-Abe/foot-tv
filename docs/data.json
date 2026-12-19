@@ -170,6 +170,11 @@
     "fr",
     "it"
    ],
+   "status": "IN_PLAY",
+   "score": [
+    1,
+    1
+   ],
    "at": {
     "fr": "2026-12-19T12:25:00Z",
     "it": "2026-12-19T12:25:00Z"
@@ -198,7 +203,12 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [],
+   "status": "IN_PLAY",
+   "score": [
+    0,
+    0
+   ]
   },
   {
    "utc": "2026-12-19T14:30:00Z",
@@ -3357,5 +3367,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-19T06:18:37Z"
+ "generatedAt": "2026-12-19T13:14:18Z"
 }
