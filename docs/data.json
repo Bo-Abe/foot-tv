@@ -435,10 +435,10 @@
     "fr",
     "uk"
    ],
-   "status": "IN_PLAY",
+   "status": "FINISHED",
    "score": [
     0,
-    0
+    2
    ],
    "at": {
     "fr": "2026-12-20T15:15:00Z",
@@ -507,6 +507,11 @@
    "confirmed": [
     "uk",
     "it"
+   ],
+   "status": "IN_PLAY",
+   "score": [
+    0,
+    0
    ],
    "at": {
     "uk": "2026-12-20T19:30:00Z",
@@ -3501,5 +3506,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-20T16:07:49Z"
+ "generatedAt": "2026-12-20T20:02:32Z"
 }
