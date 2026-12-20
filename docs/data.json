@@ -475,6 +475,11 @@
     "uk",
     "it"
    ],
+   "status": "FINISHED",
+   "score": [
+    3,
+    2
+   ],
    "at": {
     "fr": "2026-12-20T16:09:00Z",
     "uk": "2026-12-20T16:00:00Z",
@@ -508,10 +513,10 @@
     "uk",
     "it"
    ],
-   "status": "IN_PLAY",
+   "status": "FINISHED",
    "score": [
-    0,
-    0
+    2,
+    2
    ],
    "at": {
     "uk": "2026-12-20T19:30:00Z",
@@ -543,6 +548,11 @@
    "confirmed": [
     "fr",
     "uk"
+   ],
+   "status": "FINISHED",
+   "score": [
+    0,
+    3
    ],
    "at": {
     "fr": "2026-12-20T20:00:00Z",
@@ -3506,5 +3516,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-20T20:02:32Z"
+ "generatedAt": "2026-12-20T23:31:33Z"
 }
