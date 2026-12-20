@@ -46,9 +46,7 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "CANAL+",
-    "CANAL+ UHD",
-    "CANAL+ UHD HDR"
+    "CANAL+LIVE 5"
    ],
    "uk": [
     "Sky Sports ou TNT Sports"
@@ -145,7 +143,7 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "CANAL+LIVE 6"
+    "Canal+"
    ],
    "uk": [],
    "es": [
@@ -158,7 +156,6 @@
    "us": [],
    "blackout": true,
    "confirmed": [
-    "fr",
     "it"
    ],
    "status": "FINISHED",
@@ -167,7 +164,6 @@
     1
    ],
    "at": {
-    "fr": "2026-12-19T14:55:00Z",
     "it": "2026-12-19T14:55:00Z"
    }
   },
@@ -193,7 +189,12 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [],
+   "status": "FINISHED",
+   "score": [
+    1,
+    1
+   ]
   },
   {
    "utc": "2026-12-19T17:30:00Z",
@@ -205,7 +206,6 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "CANAL+FOOT",
     "CANAL+LIVE 5"
    ],
    "uk": [
@@ -333,6 +333,11 @@
    "confirmed": [
     "it"
    ],
+   "status": "FINISHED",
+   "score": [
+    0,
+    3
+   ],
    "at": {
     "it": "2026-12-19T19:30:00Z"
    }
@@ -369,7 +374,7 @@
     0
    ],
    "at": {
-    "fr": "2026-12-19T20:00:00Z"
+    "fr": "2026-12-19T19:45:00Z"
    }
   },
   {
@@ -3491,5 +3496,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-20T04:56:00Z"
+ "generatedAt": "2026-12-20T10:48:02Z"
 }
