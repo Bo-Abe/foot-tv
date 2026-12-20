@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -37,98 +37,6 @@
   "ata": "Atalanta"
  },
  "matches": [
-  {
-   "utc": "2026-12-18T17:30:00Z",
-   "timeTbc": false,
-   "match": "Frosinone – Lazio",
-   "teams": [
-    "laz"
-   ],
-   "comp": "Serie A",
-   "fr": [
-    "DAZN ou beIN SPORTS"
-   ],
-   "uk": [
-    "Premier Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "DAZN ou Sky Sport"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [],
-   "status": "FINISHED",
-   "score": [
-    2,
-    6
-   ]
-  },
-  {
-   "utc": "2026-12-18T19:30:00Z",
-   "timeTbc": false,
-   "match": "Bayern – Bremen",
-   "teams": [
-    "bay"
-   ],
-   "comp": "Bundesliga",
-   "fr": [
-    "beIN SPORTS"
-   ],
-   "uk": [
-    "Sky Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [],
-   "status": "FINISHED",
-   "score": [
-    2,
-    0
-   ]
-  },
-  {
-   "utc": "2026-12-18T19:45:00Z",
-   "timeTbc": false,
-   "match": "Lecce – Inter",
-   "teams": [
-    "int"
-   ],
-   "comp": "Serie A",
-   "fr": [
-    "DAZN 1"
-   ],
-   "uk": [
-    "Premier Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "DAZN ou Sky Sport"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr"
-   ],
-   "status": "FINISHED",
-   "score": [
-    1,
-    5
-   ],
-   "at": {
-    "fr": "2026-12-18T19:35:00Z"
-   }
-  },
   {
    "utc": "2026-12-19T12:30:00Z",
    "timeTbc": false,
@@ -285,12 +193,7 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": [],
-   "status": "FINISHED",
-   "score": [
-    1,
-    1
-   ]
+   "confirmed": []
   },
   {
    "utc": "2026-12-19T17:30:00Z",
@@ -430,11 +333,6 @@
    "confirmed": [
     "it"
    ],
-   "status": "FINISHED",
-   "score": [
-    0,
-    3
-   ],
    "at": {
     "it": "2026-12-19T19:30:00Z"
    }
@@ -473,21 +371,6 @@
    "at": {
     "fr": "2026-12-19T20:00:00Z"
    }
-  },
-  {
-   "utc": "2026-12-19T20:00:00Z",
-   "timeTbc": false,
-   "match": "Milizac – PSG",
-   "teams": [
-    "psg"
-   ],
-   "comp": "Coupe de France",
-   "fr": [
-    "beIN SPORTS"
-   ],
-   "uk": [],
-   "es": [],
-   "blackout": false
   },
   {
    "utc": "2026-12-20T13:45:00Z",
@@ -3388,7 +3271,225 @@
    ],
    "blackout": false,
    "confirmed": []
+  },
+  {
+   "utc": "2027-01-20T17:45:00Z",
+   "timeTbc": false,
+   "match": "Fenerbahçe – Villarreal",
+   "teams": [
+    "vil"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-20T17:45:00Z",
+   "timeTbc": false,
+   "match": "Sabah FK – Napoli",
+   "teams": [
+    "nap"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-20T20:00:00Z",
+   "timeTbc": false,
+   "match": "RC Lens – Man City",
+   "teams": [
+    "mci",
+    "rcl"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-20T20:00:00Z",
+   "timeTbc": false,
+   "match": "Sporting CP – Barça",
+   "teams": [
+    "bar"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-20T20:00:00Z",
+   "timeTbc": false,
+   "match": "Como 1907 – PSG",
+   "teams": [
+    "psg"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-20T20:00:00Z",
+   "timeTbc": false,
+   "match": "Real Betis – Arsenal",
+   "teams": [
+    "ars"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-20T20:00:00Z",
+   "timeTbc": false,
+   "match": "Man United – Bayern",
+   "teams": [
+    "mun",
+    "bay"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-20T20:00:00Z",
+   "timeTbc": false,
+   "match": "RB Leipzig – Shaktar",
+   "teams": [
+    "rbl"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
   }
  ],
- "generatedAt": "2026-12-19T23:53:10Z"
+ "generatedAt": "2026-12-20T04:56:00Z"
 }
