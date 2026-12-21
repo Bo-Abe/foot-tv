@@ -213,6 +213,11 @@
     "fr",
     "it"
    ],
+   "status": "FINISHED",
+   "score": [
+    0,
+    2
+   ],
    "at": {
     "fr": "2026-12-21T19:54:00Z",
     "it": "2026-12-21T19:55:00Z"
@@ -244,6 +249,11 @@
    "confirmed": [
     "uk",
     "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    2,
+    1
    ],
    "at": {
     "uk": "2026-12-21T19:55:00Z",
@@ -3125,5 +3135,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-21T15:11:00Z"
+ "generatedAt": "2026-12-21T22:38:01Z"
 }
