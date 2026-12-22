@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -37,152 +37,6 @@
   "ata": "Atalanta"
  },
  "matches": [
-  {
-   "utc": "2026-12-20T15:15:00Z",
-   "timeTbc": false,
-   "match": "Celta – Atleti",
-   "teams": [
-    "atm"
-   ],
-   "comp": "Liga",
-   "fr": [
-    "DAZN 1"
-   ],
-   "uk": [
-    "Premier Sports ou Disney+"
-   ],
-   "es": [
-    "Movistar Plus+ ou DAZN"
-   ],
-   "it": [
-    "DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr"
-   ],
-   "status": "FINISHED",
-   "score": [
-    0,
-    2
-   ],
-   "at": {
-    "fr": "2026-12-20T15:15:00Z"
-   }
-  },
-  {
-   "utc": "2026-12-20T16:30:00Z",
-   "timeTbc": false,
-   "match": "Arsenal – Man United",
-   "teams": [
-    "ars",
-    "mun"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 1"
-   ],
-   "uk": [
-    "Sky Sports Ultra HD 1"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport Uno"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr",
-    "uk",
-    "it"
-   ],
-   "status": "FINISHED",
-   "score": [
-    3,
-    2
-   ],
-   "at": {
-    "fr": "2026-12-20T16:09:00Z",
-    "uk": "2026-12-20T16:00:00Z",
-    "it": "2026-12-20T16:25:00Z"
-   }
-  },
-  {
-   "utc": "2026-12-20T19:45:00Z",
-   "timeTbc": false,
-   "match": "Atalanta – Napoli",
-   "teams": [
-    "nap",
-    "ata"
-   ],
-   "comp": "Serie A",
-   "fr": [
-    "DAZN ou beIN SPORTS"
-   ],
-   "uk": [
-    "TNT Sports 1 HD"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sportitalia HD"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "uk",
-    "it"
-   ],
-   "status": "FINISHED",
-   "score": [
-    2,
-    2
-   ],
-   "at": {
-    "uk": "2026-12-20T19:30:00Z",
-    "it": "2026-12-20T19:30:00Z"
-   }
-  },
-  {
-   "utc": "2026-12-20T20:00:00Z",
-   "timeTbc": false,
-   "match": "Deportivo – Real Madrid",
-   "teams": [
-    "rma"
-   ],
-   "comp": "Liga",
-   "fr": [
-    "DAZN 1"
-   ],
-   "uk": [
-    "Premier Sports 1 HD"
-   ],
-   "es": [
-    "Movistar Plus+ ou DAZN"
-   ],
-   "it": [
-    "DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr",
-    "uk"
-   ],
-   "status": "FINISHED",
-   "score": [
-    0,
-    3
-   ],
-   "at": {
-    "fr": "2026-12-20T20:00:00Z",
-    "uk": "2026-12-20T19:55:00Z"
-   }
-  },
   {
    "utc": "2026-12-21T20:00:00Z",
    "timeTbc": false,
@@ -3133,7 +2987,55 @@
    ],
    "blackout": false,
    "confirmed": []
+  },
+  {
+   "utc": "2027-01-22T19:45:00Z",
+   "timeTbc": false,
+   "match": "Troyes – Monaco",
+   "teams": [
+    "mon"
+   ],
+   "comp": "Ligue 1",
+   "fr": [
+    "Ligue 1+"
+   ],
+   "uk": [
+    "Ligue 1+"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-22T19:45:00Z",
+   "timeTbc": false,
+   "match": "Bologna – Atalanta",
+   "teams": [
+    "ata"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
   }
  ],
- "generatedAt": "2026-12-21T22:38:01Z"
+ "generatedAt": "2026-12-22T03:54:57Z"
 }
