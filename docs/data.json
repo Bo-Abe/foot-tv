@@ -97,7 +97,7 @@
     "it"
    ],
    "at": {
-    "fr": "2026-12-26T14:57:00Z",
+    "fr": "2026-12-26T14:56:00Z",
     "es": "2026-12-26T14:50:00Z",
     "it": "2026-12-26T14:55:00Z"
    }
@@ -193,7 +193,8 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+FOOT",
+    "CANAL+LIVE 6"
    ],
    "uk": [
     "SkySpMainEvHD"
@@ -208,11 +209,13 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "uk",
     "es",
     "it"
    ],
    "at": {
+    "fr": "2026-12-27T13:55:00Z",
     "uk": "2026-12-27T14:00:00Z",
     "es": "2026-12-27T13:50:00Z",
     "it": "2026-12-27T13:55:00Z"
@@ -227,7 +230,8 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+FOOT",
+    "CANAL+LIVE 6"
    ],
    "uk": [
     "Sky Sports Ultra HD 1"
@@ -242,10 +246,12 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "uk",
     "it"
    ],
    "at": {
+    "fr": "2026-12-27T15:55:00Z",
     "uk": "2026-12-27T16:00:00Z",
     "it": "2026-12-27T16:25:00Z"
    }
@@ -259,7 +265,8 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+FOOT",
+    "CANAL+LIVE 6"
    ],
    "uk": [
     "Sky Sports Ultra HD 1",
@@ -277,10 +284,12 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "uk",
     "it"
    ],
    "at": {
+    "fr": "2026-12-27T18:25:00Z",
     "uk": "2026-12-27T18:45:00Z",
     "it": "2026-12-27T18:55:00Z"
    }
@@ -3768,5 +3777,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-25T02:33:11Z"
+ "generatedAt": "2026-12-25T10:26:27Z"
 }
