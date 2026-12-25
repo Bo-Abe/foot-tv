@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -162,7 +162,8 @@
     "SkySpMainEvHD"
    ],
    "es": [
-    "DAZN 1 Bar"
+    "DAZN 1 Bar",
+    "Movistar Liga de Campeones"
    ],
    "it": [
     "Sky Sport 4K",
@@ -195,17 +196,27 @@
     "Canal+"
    ],
    "uk": [
-    "Sky Sports ou TNT Sports"
+    "SkySpMainEvHD"
    ],
    "es": [
-    "DAZN"
+    "DAZN 1 Bar"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport 4K",
+    "Sky Sport Calcio"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk",
+    "es",
+    "it"
+   ],
+   "at": {
+    "uk": "2026-12-27T14:00:00Z",
+    "es": "2026-12-27T13:50:00Z",
+    "it": "2026-12-27T13:55:00Z"
+   }
   },
   {
    "utc": "2026-12-27T16:30:00Z",
@@ -219,17 +230,25 @@
     "Canal+"
    ],
    "uk": [
-    "Sky Sports ou TNT Sports"
+    "Sky Sports Ultra HD 1"
    ],
    "es": [
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport 4K",
+    "Sky Sport Calcio"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk",
+    "it"
+   ],
+   "at": {
+    "uk": "2026-12-27T16:00:00Z",
+    "it": "2026-12-27T16:25:00Z"
+   }
   },
   {
    "utc": "2026-12-27T19:00:00Z",
@@ -243,17 +262,28 @@
     "Canal+"
    ],
    "uk": [
-    "Sky Sports ou TNT Sports"
+    "Sky Sports Ultra HD 1",
+    "SkySp PL HD",
+    "SkySpMainEvHD"
    ],
    "es": [
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport 4K",
+    "Sky Sport Calcio",
+    "Sky Sport Uno"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "uk",
+    "it"
+   ],
+   "at": {
+    "uk": "2026-12-27T18:45:00Z",
+    "it": "2026-12-27T18:55:00Z"
+   }
   },
   {
    "utc": "2026-12-29T19:30:00Z",
@@ -3688,7 +3718,55 @@
    "us": [],
    "blackout": false,
    "confirmed": []
+  },
+  {
+   "utc": "2027-01-25T19:45:00Z",
+   "timeTbc": false,
+   "match": "Monza – Lazio",
+   "teams": [
+    "laz"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-25T20:00:00Z",
+   "timeTbc": false,
+   "match": "Leeds United – Chelsea",
+   "teams": [
+    "che"
+   ],
+   "comp": "Premier League",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "Sky Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport ou DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
   }
  ],
- "generatedAt": "2026-12-24T08:49:00Z"
+ "generatedAt": "2026-12-25T02:33:11Z"
 }
