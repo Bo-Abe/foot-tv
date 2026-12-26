@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -82,7 +82,6 @@
    ],
    "uk": [],
    "es": [
-    "DAZN 2",
     "DAZN 2 Bar"
    ],
    "it": [
@@ -121,6 +120,7 @@
     "SkySpMainEvHD"
    ],
    "es": [
+    "DAZN 1",
     "DAZN 1 Bar"
    ],
    "it": [
@@ -162,6 +162,7 @@
     "SkySpMainEvHD"
    ],
    "es": [
+    "DAZN 1",
     "DAZN 1 Bar",
     "Movistar Liga de Campeones"
    ],
@@ -200,6 +201,7 @@
     "SkySpMainEvHD"
    ],
    "es": [
+    "DAZN 1",
     "DAZN 1 Bar"
    ],
    "it": [
@@ -3777,5 +3779,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-25T10:26:27Z"
+ "generatedAt": "2026-12-26T02:57:51Z"
 }
