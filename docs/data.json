@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -178,8 +178,7 @@
    ],
    "es": [
     "DAZN 1",
-    "DAZN 1 Bar",
-    "Movistar Liga de Campeones"
+    "DAZN 1 Bar"
    ],
    "it": [
     "Sky Sport 4K",
@@ -193,7 +192,7 @@
     "es",
     "it"
    ],
-   "status": "IN_PLAY",
+   "status": "FINISHED",
    "score": [
     1,
     2
@@ -358,11 +357,17 @@
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport 4K",
+    "Sky Sport Uno"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "it"
+   ],
+   "at": {
+    "it": "2026-12-29T20:15:00Z"
+   }
   },
   {
    "utc": "2026-12-30T19:30:00Z",
@@ -3797,7 +3802,415 @@
    "us": [],
    "blackout": false,
    "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Shaktar – Real Madrid",
+   "teams": [
+    "rma"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Man City – Sporting CP",
+   "teams": [
+    "mci"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Sl. Bratislava – Inter",
+   "teams": [
+    "int"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Barça – Como 1907",
+   "teams": [
+    "bar"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Atleti – Fenerbahçe",
+   "teams": [
+    "atm"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "PSG – Galatasaray",
+   "teams": [
+    "psg"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Liverpool – RC Lens",
+   "teams": [
+    "liv",
+    "rcl"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Arsenal – Sabah FK",
+   "teams": [
+    "ars"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Bayern – Real Betis",
+   "teams": [
+    "bay"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Dortmund – PAE AEK",
+   "teams": [
+    "bvb"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Slavia Praha – Aston Villa",
+   "teams": [
+    "avl"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Roma – Lille",
+   "teams": [
+    "lil",
+    "rom"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Villarreal – Man United",
+   "teams": [
+    "mun",
+    "vil"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Feyenoord – RB Leipzig",
+   "teams": [
+    "rbl"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-27T20:00:00Z",
+   "timeTbc": false,
+   "match": "Napoli – Viking",
+   "teams": [
+    "nap"
+   ],
+   "comp": "Ligue des champions",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "TNT Sports ou Prime Video"
+   ],
+   "es": [
+    "Movistar Plus+"
+   ],
+   "it": [
+    "Sky Sport ou Prime Video"
+   ],
+   "us": [
+    "CBS Sports Golazo Network",
+    "CBS Global Network"
+   ],
+   "blackout": false,
+   "confirmed": []
   }
  ],
- "generatedAt": "2026-12-26T20:51:18Z"
+ "generatedAt": "2026-12-27T00:43:45Z"
 }
