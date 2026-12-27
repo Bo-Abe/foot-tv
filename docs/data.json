@@ -82,7 +82,6 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "CANAL+FOOT",
     "CANAL+LIVE 1"
    ],
    "uk": [],
@@ -120,9 +119,7 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "CANAL+",
-    "CANAL+ UHD",
-    "CANAL+ UHD HDR"
+    "CANAL+LIVE 1"
    ],
    "uk": [
     "Sky Sports Ultra HD 1",
@@ -167,9 +164,7 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "CANAL+",
-    "CANAL+ UHD",
-    "CANAL+ UHD HDR"
+    "CANAL+LIVE 1"
    ],
    "uk": [
     "Sky Sports Ultra HD 1",
@@ -348,7 +343,8 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+FOOT",
+    "CANAL+LIVE 1"
    ],
    "uk": [
     "Sky Sports ou TNT Sports"
@@ -363,9 +359,11 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "it"
    ],
    "at": {
+    "fr": "2026-12-29T20:05:00Z",
     "it": "2026-12-29T20:15:00Z"
    }
   },
@@ -4212,5 +4210,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-27T00:43:45Z"
+ "generatedAt": "2026-12-27T07:10:48Z"
 }
