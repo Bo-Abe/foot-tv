@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -38,136 +38,6 @@
  },
  "matches": [
   {
-   "utc": "2026-12-26T12:30:00Z",
-   "timeTbc": false,
-   "match": "Aston Villa – Leeds United",
-   "teams": [
-    "avl"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "Canal+"
-   ],
-   "uk": [
-    "Sky Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport ou DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [],
-   "status": "FINISHED",
-   "score": [
-    2,
-    0
-   ]
-  },
-  {
-   "utc": "2026-12-26T15:00:00Z",
-   "timeTbc": false,
-   "match": "Tottenham – Bournemouth",
-   "teams": [
-    "tot"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 1"
-   ],
-   "uk": [],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport ou DAZN"
-   ],
-   "us": [],
-   "blackout": true,
-   "confirmed": [
-    "fr"
-   ],
-   "status": "FINISHED",
-   "score": [
-    1,
-    0
-   ],
-   "at": {
-    "fr": "2026-12-26T14:55:00Z"
-   }
-  },
-  {
-   "utc": "2026-12-26T17:30:00Z",
-   "timeTbc": false,
-   "match": "Hull City – Liverpool",
-   "teams": [
-    "liv"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 1"
-   ],
-   "uk": [
-    "Sky Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport ou DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr"
-   ],
-   "status": "FINISHED",
-   "score": [
-    1,
-    1
-   ],
-   "at": {
-    "fr": "2026-12-26T17:20:00Z"
-   }
-  },
-  {
-   "utc": "2026-12-26T20:00:00Z",
-   "timeTbc": false,
-   "match": "Newcastle – Man City",
-   "teams": [
-    "mci",
-    "new"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 1"
-   ],
-   "uk": [
-    "Sky Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport ou DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr"
-   ],
-   "status": "FINISHED",
-   "score": [
-    1,
-    2
-   ],
-   "at": {
-    "fr": "2026-12-26T19:50:00Z"
-   }
-  },
-  {
    "utc": "2026-12-27T14:00:00Z",
    "timeTbc": false,
    "match": "Coventry City – Chelsea",
@@ -176,7 +46,6 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "CANAL+FOOT",
     "CANAL+LIVE 6"
    ],
    "uk": [
@@ -197,11 +66,6 @@
     "es",
     "it"
    ],
-   "status": "FINISHED",
-   "score": [
-    1,
-    3
-   ],
    "at": {
     "fr": "2026-12-27T13:55:00Z",
     "uk": "2026-12-27T14:00:00Z",
@@ -218,7 +82,6 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "CANAL+FOOT",
     "CANAL+LIVE 6"
    ],
    "uk": [
@@ -238,11 +101,6 @@
     "uk",
     "it"
    ],
-   "status": "FINISHED",
-   "score": [
-    2,
-    0
-   ],
    "at": {
     "fr": "2026-12-27T15:55:00Z",
     "uk": "2026-12-27T16:00:00Z",
@@ -258,7 +116,6 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "CANAL+FOOT",
     "CANAL+LIVE 6"
    ],
    "uk": [
@@ -280,11 +137,6 @@
     "fr",
     "uk",
     "it"
-   ],
-   "status": "FINISHED",
-   "score": [
-    1,
-    1
    ],
    "at": {
     "fr": "2026-12-27T18:25:00Z",
@@ -358,7 +210,8 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+LIVE 1",
+    "CANAL+SPORT360"
    ],
    "uk": [
     "Sky Sports ou TNT Sports"
@@ -372,9 +225,11 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "it"
    ],
    "at": {
+    "fr": "2026-12-30T19:25:00Z",
     "it": "2026-12-30T19:30:00Z"
    }
   },
@@ -387,7 +242,7 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+LIVE 5"
    ],
    "uk": [
     "Sky Sports ou TNT Sports"
@@ -400,7 +255,12 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [
+    "fr"
+   ],
+   "at": {
+    "fr": "2026-12-30T19:25:00Z"
+   }
   },
   {
    "utc": "2026-12-30T19:30:00Z",
@@ -411,7 +271,7 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+LIVE 2"
    ],
    "uk": [
     "Sky Sports ou TNT Sports"
@@ -425,9 +285,11 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "es"
    ],
    "at": {
+    "fr": "2026-12-30T19:25:00Z",
     "es": "2026-12-30T19:20:00Z"
    }
   },
@@ -441,7 +303,7 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+LIVE 3"
    ],
    "uk": [
     "Sky Sports ou TNT Sports"
@@ -455,10 +317,12 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "es",
     "it"
    ],
    "at": {
+    "fr": "2026-12-30T20:10:00Z",
     "es": "2026-12-30T20:05:00Z",
     "it": "2026-12-30T20:15:00Z"
    }
@@ -472,7 +336,7 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "Canal+"
+    "CANAL+LIVE 4"
    ],
    "uk": [
     "Sky Sports ou TNT Sports"
@@ -486,9 +350,11 @@
    "us": [],
    "blackout": false,
    "confirmed": [
+    "fr",
     "es"
    ],
    "at": {
+    "fr": "2026-12-30T20:10:00Z",
     "es": "2026-12-30T20:05:00Z"
    }
   },
@@ -4214,5 +4080,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-27T23:49:46Z"
+ "generatedAt": "2026-12-28T06:22:29Z"
 }
