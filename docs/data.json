@@ -59,7 +59,12 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": []
+   "confirmed": [],
+   "status": "FINISHED",
+   "score": [
+    1,
+    1
+   ]
   },
   {
    "utc": "2026-12-29T20:15:00Z",
@@ -88,6 +93,11 @@
    "confirmed": [
     "fr",
     "it"
+   ],
+   "status": "FINISHED",
+   "score": [
+    0,
+    0
    ],
    "at": {
     "fr": "2026-12-29T20:05:00Z",
@@ -3997,5 +4007,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-29T17:58:01Z"
+ "generatedAt": "2026-12-29T23:34:30Z"
 }
