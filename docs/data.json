@@ -1785,6 +1785,31 @@
    "confirmed": []
   },
   {
+   "utc": "2027-01-16T13:00:00Z",
+   "timeTbc": false,
+   "match": "Villarreal – Alavés",
+   "teams": [
+    "vil"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
    "utc": "2027-01-16T14:30:00Z",
    "timeTbc": false,
    "match": "Hoffenheim – RB Leipzig",
@@ -1940,6 +1965,32 @@
    ],
    "us": [],
    "blackout": true,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-16T15:15:00Z",
+   "timeTbc": false,
+   "match": "Atleti – Real Sociedad",
+   "teams": [
+    "atm",
+    "rso"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
    "confirmed": []
   },
   {
@@ -2113,8 +2164,8 @@
    "confirmed": []
   },
   {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
+   "utc": "2027-01-16T20:00:00Z",
+   "timeTbc": false,
    "match": "Málaga – Real Madrid",
    "teams": [
     "rma"
@@ -2138,58 +2189,8 @@
    "confirmed": []
   },
   {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
-   "match": "Barça – Elche",
-   "teams": [
-    "bar"
-   ],
-   "comp": "Liga",
-   "fr": [
-    "DAZN",
-    "Disney+"
-   ],
-   "uk": [
-    "Premier Sports ou Disney+"
-   ],
-   "es": [
-    "Movistar Plus+ ou DAZN"
-   ],
-   "it": [
-    "DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
-   "match": "Villarreal – Alavés",
-   "teams": [
-    "vil"
-   ],
-   "comp": "Liga",
-   "fr": [
-    "DAZN",
-    "Disney+"
-   ],
-   "uk": [
-    "Premier Sports ou Disney+"
-   ],
-   "es": [
-    "Movistar Plus+ ou DAZN"
-   ],
-   "it": [
-    "DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
+   "utc": "2027-01-17T13:00:00Z",
+   "timeTbc": false,
    "match": "Getafe – Athletic",
    "teams": [
     "ath"
@@ -2213,37 +2214,11 @@
    "confirmed": []
   },
   {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
-   "match": "Rayo Vallecano – Sevilla FC",
+   "utc": "2027-01-17T15:15:00Z",
+   "timeTbc": false,
+   "match": "Barça – Elche",
    "teams": [
-    "sev"
-   ],
-   "comp": "Liga",
-   "fr": [
-    "DAZN",
-    "Disney+"
-   ],
-   "uk": [
-    "Premier Sports ou Disney+"
-   ],
-   "es": [
-    "Movistar Plus+ ou DAZN"
-   ],
-   "it": [
-    "DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": []
-  },
-  {
-   "utc": "2027-01-17T00:00:00Z",
-   "timeTbc": true,
-   "match": "Atleti – Real Sociedad",
-   "teams": [
-    "atm",
-    "rso"
+    "bar"
    ],
    "comp": "Liga",
    "fr": [
@@ -2354,6 +2329,31 @@
    ],
    "it": [
     "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-17T17:30:00Z",
+   "timeTbc": false,
+   "match": "Rayo Vallecano – Sevilla FC",
+   "teams": [
+    "sev"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
    ],
    "us": [],
    "blackout": false,
@@ -3997,5 +3997,5 @@
    "confirmed": []
   }
  ],
- "generatedAt": "2026-12-29T01:51:27Z"
+ "generatedAt": "2026-12-29T17:58:01Z"
 }
