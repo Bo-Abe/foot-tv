@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -37,113 +37,6 @@
   "ata": "Atalanta"
  },
  "matches": [
-  {
-   "utc": "2026-12-27T14:00:00Z",
-   "timeTbc": false,
-   "match": "Coventry City – Chelsea",
-   "teams": [
-    "che"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 6"
-   ],
-   "uk": [
-    "SkySpMainEvHD"
-   ],
-   "es": [
-    "DAZN 1 Bar"
-   ],
-   "it": [
-    "Sky Sport 4K",
-    "Sky Sport Calcio"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr",
-    "uk",
-    "es",
-    "it"
-   ],
-   "at": {
-    "fr": "2026-12-27T13:55:00Z",
-    "uk": "2026-12-27T14:00:00Z",
-    "es": "2026-12-27T13:50:00Z",
-    "it": "2026-12-27T13:55:00Z"
-   }
-  },
-  {
-   "utc": "2026-12-27T16:30:00Z",
-   "timeTbc": false,
-   "match": "Man United – Nottingham",
-   "teams": [
-    "mun"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 6"
-   ],
-   "uk": [
-    "Sky Sports Ultra HD 1"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport 4K",
-    "Sky Sport Calcio"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr",
-    "uk",
-    "it"
-   ],
-   "at": {
-    "fr": "2026-12-27T15:55:00Z",
-    "uk": "2026-12-27T16:00:00Z",
-    "it": "2026-12-27T16:25:00Z"
-   }
-  },
-  {
-   "utc": "2026-12-27T19:00:00Z",
-   "timeTbc": false,
-   "match": "Crystal Palace – Arsenal",
-   "teams": [
-    "ars"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 6"
-   ],
-   "uk": [
-    "Sky Sports Ultra HD 1",
-    "SkySp PL HD",
-    "SkySpMainEvHD"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport 4K",
-    "Sky Sport Calcio",
-    "Sky Sport Uno"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr",
-    "uk",
-    "it"
-   ],
-   "at": {
-    "fr": "2026-12-27T18:25:00Z",
-    "uk": "2026-12-27T18:45:00Z",
-    "it": "2026-12-27T18:55:00Z"
-   }
-  },
   {
    "utc": "2026-12-29T19:30:00Z",
    "timeTbc": false,
@@ -198,7 +91,7 @@
    ],
    "at": {
     "fr": "2026-12-29T20:05:00Z",
-    "it": "2026-12-29T20:15:00Z"
+    "it": "2026-12-29T20:10:00Z"
    }
   },
   {
@@ -4078,7 +3971,31 @@
    ],
    "blackout": false,
    "confirmed": []
+  },
+  {
+   "utc": "2027-01-29T19:30:00Z",
+   "timeTbc": false,
+   "match": "Augsburg – Frankfurt",
+   "teams": [
+    "sge"
+   ],
+   "comp": "Bundesliga",
+   "fr": [
+    "beIN SPORTS"
+   ],
+   "uk": [
+    "Sky Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
   }
  ],
- "generatedAt": "2026-12-28T06:22:29Z"
+ "generatedAt": "2026-12-29T01:51:27Z"
 }
