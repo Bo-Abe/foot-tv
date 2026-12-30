@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "teams": {
   "ars": "Arsenal",
   "mun": "Manchester United",
@@ -75,7 +75,6 @@
    ],
    "comp": "Premier League",
    "fr": [
-    "CANAL+FOOT",
     "CANAL+LIVE 1"
    ],
    "uk": [
@@ -133,7 +132,7 @@
    ],
    "at": {
     "fr": "2026-12-30T19:25:00Z",
-    "it": "2026-12-30T19:30:00Z"
+    "it": "2026-12-30T19:25:00Z"
    }
   },
   {
@@ -212,7 +211,7 @@
     "Sky Sports ou TNT Sports"
    ],
    "es": [
-    "DAZN 2"
+    "DAZN"
    ],
    "it": [
     "Sky Sport Arena"
@@ -221,13 +220,11 @@
    "blackout": false,
    "confirmed": [
     "fr",
-    "es",
     "it"
    ],
    "at": {
     "fr": "2026-12-30T20:10:00Z",
-    "es": "2026-12-30T20:05:00Z",
-    "it": "2026-12-30T20:15:00Z"
+    "it": "2026-12-30T20:10:00Z"
    }
   },
   {
@@ -4005,7 +4002,493 @@
    "us": [],
    "blackout": false,
    "confirmed": []
+  },
+  {
+   "utc": "2027-01-30T12:30:00Z",
+   "timeTbc": false,
+   "match": "Liverpool – Everton",
+   "teams": [
+    "liv"
+   ],
+   "comp": "Premier League",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "Sky Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport ou DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-30T14:30:00Z",
+   "timeTbc": false,
+   "match": "RB Leipzig – Bremen",
+   "teams": [
+    "rbl"
+   ],
+   "comp": "Bundesliga",
+   "fr": [
+    "beIN SPORTS"
+   ],
+   "uk": [
+    "Sky Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-30T15:00:00Z",
+   "timeTbc": false,
+   "match": "Newcastle – Brighton Hove",
+   "teams": [
+    "new"
+   ],
+   "comp": "Premier League",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport ou DAZN"
+   ],
+   "us": [],
+   "blackout": true,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-30T15:00:00Z",
+   "timeTbc": false,
+   "match": "Aston Villa – Ipswich Town",
+   "teams": [
+    "avl"
+   ],
+   "comp": "Premier League",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport ou DAZN"
+   ],
+   "us": [],
+   "blackout": true,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-30T16:15:00Z",
+   "timeTbc": false,
+   "match": "Monaco – PSG",
+   "teams": [
+    "psg",
+    "mon"
+   ],
+   "comp": "Ligue 1",
+   "fr": [
+    "Ligue 1+"
+   ],
+   "uk": [
+    "Ligue 1+"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-30T17:30:00Z",
+   "timeTbc": false,
+   "match": "Chelsea – Nottingham",
+   "teams": [
+    "che"
+   ],
+   "comp": "Premier League",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "Sky Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport ou DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-30T17:30:00Z",
+   "timeTbc": false,
+   "match": "Bayern – Schalke",
+   "teams": [
+    "bay"
+   ],
+   "comp": "Bundesliga",
+   "fr": [
+    "beIN SPORTS"
+   ],
+   "uk": [
+    "Sky Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-30T19:45:00Z",
+   "timeTbc": false,
+   "match": "Le Mans – Nice",
+   "teams": [
+    "nic"
+   ],
+   "comp": "Ligue 1",
+   "fr": [
+    "Ligue 1+"
+   ],
+   "uk": [
+    "Ligue 1+"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-30T19:45:00Z",
+   "timeTbc": false,
+   "match": "Toulouse – RC Lens",
+   "teams": [
+    "rcl"
+   ],
+   "comp": "Ligue 1",
+   "fr": [
+    "Ligue 1+"
+   ],
+   "uk": [
+    "Ligue 1+"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Rayo Vallecano – Real Madrid",
+   "teams": [
+    "rma"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Atleti – Espanyol",
+   "teams": [
+    "atm"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Villarreal – Santander",
+   "teams": [
+    "vil"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Levante – Real Sociedad",
+   "teams": [
+    "rso"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Barça – Valencia",
+   "teams": [
+    "bar"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Sevilla FC – Athletic",
+   "teams": [
+    "sev",
+    "ath"
+   ],
+   "comp": "Liga",
+   "fr": [
+    "DAZN",
+    "Disney+"
+   ],
+   "uk": [
+    "Premier Sports ou Disney+"
+   ],
+   "es": [
+    "Movistar Plus+ ou DAZN"
+   ],
+   "it": [
+    "DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Milan – Juventus",
+   "teams": [
+    "juv",
+    "mil"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Monza – Roma",
+   "teams": [
+    "rom"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Atalanta – Fiorentina",
+   "teams": [
+    "ata"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Lazio – Venezia FC",
+   "teams": [
+    "laz"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
+  },
+  {
+   "utc": "2027-01-31T00:00:00Z",
+   "timeTbc": true,
+   "match": "Napoli – Inter",
+   "teams": [
+    "int",
+    "nap"
+   ],
+   "comp": "Serie A",
+   "fr": [
+    "DAZN ou beIN SPORTS"
+   ],
+   "uk": [
+    "Premier Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "DAZN ou Sky Sport"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": []
   }
  ],
- "generatedAt": "2026-12-29T23:34:30Z"
+ "generatedAt": "2026-12-30T06:18:02Z"
 }
