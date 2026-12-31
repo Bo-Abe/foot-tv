@@ -10,7 +10,7 @@
 
 Aujourd'hui c'est un **site statique** (GitHub Pages) alimenté par un script Python lancé toutes les heures. **Objectif : en faire une vraie application dynamique**, hébergée sur un **VPS OVHcloud**, avec scores quasi temps réel, rafraîchissement automatique, données fiables, installation en PWA et, en option, notifications push.
 
-Repo : `E:\_dev\ai\perso\foot-tv-webapp` (GitHub `Bo-Abe/foot-tv`, branche `main`). Un fichier `CNAME` existe à la racine : domaine actuel `foot-tv.sabaibo.com`, à faire pointer vers le VPS en fin de projet.
+Repo : `E:\_dev\ai\perso\foot-tv-webapp` (GitHub `Bo-Abe/foot-tv`, branche `main`). Un fichier `CNAME` existe à la racine : domaine actuel `foot.sabaibo.com`, à faire pointer vers le VPS en fin de projet.
 
 Le projet vit dans un dossier de l'agence « Bo Design » dont le `CLAUDE.md` impose une stack et des règles (voir section 5). Les appliquer, sauf décision contraire du propriétaire (voir questions, section 12).
 

@@ -2,7 +2,7 @@
 
 Foot TV tourne en conteneurs à côté de bomberarena et de Carbureo. Il n'a pas
 de porte d'entrée à lui : le Caddy de bomberarena, qui tient déjà les ports 80
-et 443 et le HTTPS, sert aussi `foot-tv.sabaibo.com`.
+et 443 et le HTTPS, sert aussi `foot.sabaibo.com`.
 
 ```
 Internet ─443─► caddy de bomberarena ─(réseau edge)─► foot-tv-web:8080 ◄─ volume donnees
@@ -85,18 +85,18 @@ journalctl -u foot-tv-maj.service -n 20 --no-pager
 
 ## 5. Le DNS (chez OVH)
 
-Aujourd'hui `foot-tv` est un **CNAME** vers `bo-abe.github.io`. Un CNAME ne peut pas cohabiter avec un A : il faut le **supprimer**, puis ajouter les deux adresses du VPS (les mêmes que pour Carbureo).
+Aujourd'hui `foot` est un **CNAME** vers `bo-abe.github.io`. Un CNAME ne peut pas cohabiter avec un A : il faut le **supprimer**, puis ajouter les deux adresses du VPS (les mêmes que pour Carbureo).
 
 | Type | Sous-domaine | Cible |
 |---|---|---|
-| ~~CNAME~~ | ~~foot-tv~~ | ~~bo-abe.github.io.~~ à supprimer |
-| A | foot-tv | `167.114.185.54` |
-| AAAA | foot-tv | `2607:5300:205:200::1:8f2` |
+| ~~CNAME~~ | ~~foot~~ | ~~bo-abe.github.io.~~ à supprimer |
+| A | foot | `167.114.185.54` |
+| AAAA | foot | `2607:5300:205:200::1:8f2` |
 
 Vérifiez que le changement est vu (la durée de vie actuelle est de 1 h) :
 
 ```
-dig +short foot-tv.sabaibo.com A
+dig +short foot.sabaibo.com A
 ```
 
 Il doit répondre `167.114.185.54`. En attendant, l'ancien site GitHub Pages continue de répondre à ceux dont le DNS n'a pas encore changé.
@@ -113,7 +113,7 @@ cd ~/bomb-arena && docker compose up -d --force-recreate caddy
 ## 7. Vérifier de l'extérieur
 
 ```
-curl -sI https://foot-tv.sabaibo.com/ | head -8
+curl -sI https://foot.sabaibo.com/ | head -8
 ```
 
 `HTTP/2 200` et `via: 1.1 Caddy` : c'est le VPS qui répond (GitHub Pages répondrait `server: GitHub.com`). Ouvrez ensuite le site sur le téléphone ; un site déjà installé sur l'écran d'accueil garde son service worker et se met à jour tout seul.
@@ -135,7 +135,7 @@ ESPN n'offre pas d'API officielle : `direct.py` utilise ses adresses publiques n
 - Vérifier que ESPN reconnaît toujours les 34 clubs de `config.json` : `docker compose exec direct python direct.py --check`
 - Si un match n'apparaît pas en direct, c'est en général un nom d'équipe non reconnu : le `--check` le dit.
 - Calendrier des coupes à la main : `docker compose exec direct python direct.py --cups` (écrit `coupes.json`, que la mise à jour suivante fusionne dans `data.json`). Les clubs y sont reconnus par leur identifiant ESPN, pas par leur nom (« US Marseille » n'est pas l'OM, « Lillestrom » n'est pas Lille).
-- Agenda : `https://foot-tv.sabaibo.com/ics/club-psg.ics` (un flux par club, avec son identifiant de `config.json`) ; la page propose le lien d'abonnement quand 1 à 3 clubs sont sélectionnés.
+- Agenda : `https://foot.sabaibo.com/ics/club-psg.ics` (un flux par club, avec son identifiant de `config.json`) ; la page propose le lien d'abonnement quand 1 à 3 clubs sont sélectionnés.
 - La page ignore `live.json` s'il a plus de 15 minutes : si le service s'arrête, aucun match ne reste « en cours » à tort.
 
 ## Mettre à jour plus tard

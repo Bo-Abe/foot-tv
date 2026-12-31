@@ -7,7 +7,7 @@
 # Pas d'import de `security-headers.caddy` de bomberarena : ses en-tetes sont
 # taillees pour un jeu, pas pour cette page.
 
-foot-tv.sabaibo.com {
+foot.sabaibo.com {
 	encode zstd gzip
 
 	# Le nom que porte le site sur le reseau `edge` (compose.yaml).

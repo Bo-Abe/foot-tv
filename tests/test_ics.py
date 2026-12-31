@@ -12,7 +12,7 @@ M = {"uid": "fd123", "utc": "2026-12-31T19:00:00Z", "match": "Arsenal – Chelse
 
 class Agenda(unittest.TestCase):
     def test_evenement(self):
-        text = ics.calendar("Test", [M], "https://foot-tv.sabaibo.com/", NOW)
+        text = ics.calendar("Test", [M], "https://foot.sabaibo.com/", NOW)
         self.assertIn("\r\nUID:fd123@foot-tv\r\n", text)
         self.assertIn("DTSTART:20261231T190000Z", text)
         self.assertIn("DTEND:20261231T210000Z", text)

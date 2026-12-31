@@ -319,7 +319,7 @@ def main():
     print(len(matches), "matchs")
     try:  # agenda : un fichier par match et par club (facultatif)
         n = ics.write_all(matches, cfg["names"], os.environ.get("ICS_DIR") or os.path.join(os.path.dirname(DATA_FILE) or ".", "ics"),
-                          os.environ.get("SITE_URL", "https://foot-tv.sabaibo.com/"))
+                          os.environ.get("SITE_URL", "https://foot.sabaibo.com/"))
         print(n, "fichiers d'agenda")
     except Exception as e:
         print(f"Agenda indisponible : {e}")
