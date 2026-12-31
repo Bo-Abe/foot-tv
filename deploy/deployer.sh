@@ -25,7 +25,7 @@ main() {
   docker compose build
 
   echo "==> Mise en ligne"
-  docker compose up -d --no-build --wait web
+  docker compose up -d --no-build --wait web direct
 
   # Pour qu'un changement de config.json ou d'extras.json (rebuild de `maj`)
   # soit visible tout de suite, sans attendre le prochain creneau du timer.

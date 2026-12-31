@@ -1,0 +1,684 @@
+{
+ "eng.1": [
+  {
+   "id": "349",
+   "displayName": "AFC Bournemouth",
+   "shortDisplayName": "Bournemouth",
+   "name": "AFC Bournemouth",
+   "location": "AFC Bournemouth"
+  },
+  {
+   "id": "359",
+   "displayName": "Arsenal",
+   "shortDisplayName": "Arsenal",
+   "name": "Arsenal",
+   "location": "Arsenal"
+  },
+  {
+   "id": "362",
+   "displayName": "Aston Villa",
+   "shortDisplayName": "Aston Villa",
+   "name": "Aston Villa",
+   "location": "Aston Villa"
+  },
+  {
+   "id": "337",
+   "displayName": "Brentford",
+   "shortDisplayName": "Brentford",
+   "name": "Brentford",
+   "location": "Brentford"
+  },
+  {
+   "id": "331",
+   "displayName": "Brighton & Hove Albion",
+   "shortDisplayName": "Brighton",
+   "name": "Brighton & Hove Albion",
+   "location": "Brighton & Hove Albion"
+  },
+  {
+   "id": "363",
+   "displayName": "Chelsea",
+   "shortDisplayName": "Chelsea",
+   "name": "Chelsea",
+   "location": "Chelsea"
+  },
+  {
+   "id": "388",
+   "displayName": "Coventry City",
+   "shortDisplayName": "Coventry",
+   "name": "Coventry City",
+   "location": "Coventry City"
+  },
+  {
+   "id": "384",
+   "displayName": "Crystal Palace",
+   "shortDisplayName": "C Palace",
+   "name": "Crystal Palace",
+   "location": "Crystal Palace"
+  },
+  {
+   "id": "368",
+   "displayName": "Everton",
+   "shortDisplayName": "Everton",
+   "name": "Everton",
+   "location": "Everton"
+  },
+  {
+   "id": "370",
+   "displayName": "Fulham",
+   "shortDisplayName": "Fulham",
+   "name": "Fulham",
+   "location": "Fulham"
+  },
+  {
+   "id": "306",
+   "displayName": "Hull City",
+   "shortDisplayName": "Hull",
+   "name": "Hull City",
+   "location": "Hull City"
+  },
+  {
+   "id": "373",
+   "displayName": "Ipswich Town",
+   "shortDisplayName": "Ipswich",
+   "name": "Ipswich Town",
+   "location": "Ipswich Town"
+  },
+  {
+   "id": "357",
+   "displayName": "Leeds United",
+   "shortDisplayName": "Leeds",
+   "name": "Leeds United",
+   "location": "Leeds United"
+  },
+  {
+   "id": "364",
+   "displayName": "Liverpool",
+   "shortDisplayName": "Liverpool",
+   "name": "Liverpool",
+   "location": "Liverpool"
+  },
+  {
+   "id": "382",
+   "displayName": "Manchester City",
+   "shortDisplayName": "Man City",
+   "name": "Manchester City",
+   "location": "Manchester City"
+  },
+  {
+   "id": "360",
+   "displayName": "Manchester United",
+   "shortDisplayName": "Man Utd",
+   "name": "Manchester United",
+   "location": "Manchester United"
+  },
+  {
+   "id": "361",
+   "displayName": "Newcastle United",
+   "shortDisplayName": "Newcastle",
+   "name": "Newcastle United",
+   "location": "Newcastle United"
+  },
+  {
+   "id": "393",
+   "displayName": "Nottingham Forest",
+   "shortDisplayName": "Nottm Forest",
+   "name": "Nottingham Forest",
+   "location": "Nottingham Forest"
+  },
+  {
+   "id": "366",
+   "displayName": "Sunderland",
+   "shortDisplayName": "Sunderland",
+   "name": "Sunderland",
+   "location": "Sunderland"
+  },
+  {
+   "id": "367",
+   "displayName": "Tottenham Hotspur",
+   "shortDisplayName": "Spurs",
+   "name": "Tottenham Hotspur",
+   "location": "Tottenham Hotspur"
+  }
+ ],
+ "esp.1": [
+  {
+   "id": "96",
+   "displayName": "Alavés",
+   "shortDisplayName": "Alavés",
+   "name": "Alavés",
+   "location": "Alavés"
+  },
+  {
+   "id": "93",
+   "displayName": "Athletic Club",
+   "shortDisplayName": "Athletic",
+   "name": "Athletic Club",
+   "location": "Athletic Club"
+  },
+  {
+   "id": "1068",
+   "displayName": "Atlético Madrid",
+   "shortDisplayName": "Atlético",
+   "name": "Atlético Madrid",
+   "location": "Atlético Madrid"
+  },
+  {
+   "id": "83",
+   "displayName": "Barcelona",
+   "shortDisplayName": "Barcelona",
+   "name": "Barcelona",
+   "location": "Barcelona"
+  },
+  {
+   "id": "85",
+   "displayName": "Celta Vigo",
+   "shortDisplayName": "Celta Vigo",
+   "name": "Celta Vigo",
+   "location": "Celta Vigo"
+  },
+  {
+   "id": "90",
+   "displayName": "Deportivo",
+   "shortDisplayName": "Deportivo",
+   "name": "Deportivo",
+   "location": "Deportivo"
+  },
+  {
+   "id": "3751",
+   "displayName": "Elche",
+   "shortDisplayName": "Elche",
+   "name": "Elche",
+   "location": "Elche"
+  },
+  {
+   "id": "88",
+   "displayName": "Espanyol",
+   "shortDisplayName": "Espanyol",
+   "name": "Espanyol",
+   "location": "Espanyol"
+  },
+  {
+   "id": "2922",
+   "displayName": "Getafe",
+   "shortDisplayName": "Getafe",
+   "name": "Getafe",
+   "location": "Getafe"
+  },
+  {
+   "id": "1538",
+   "displayName": "Levante",
+   "shortDisplayName": "Levante",
+   "name": "Levante",
+   "location": "Levante"
+  },
+  {
+   "id": "99",
+   "displayName": "Málaga",
+   "shortDisplayName": "Málaga",
+   "name": "Málaga",
+   "location": "Málaga"
+  },
+  {
+   "id": "97",
+   "displayName": "Osasuna",
+   "shortDisplayName": "Osasuna",
+   "name": "Osasuna",
+   "location": "Osasuna"
+  },
+  {
+   "id": "87",
+   "displayName": "Racing Santander",
+   "shortDisplayName": "Racing",
+   "name": "Racing Santander",
+   "location": "Racing Santander"
+  },
+  {
+   "id": "101",
+   "displayName": "Rayo Vallecano",
+   "shortDisplayName": "Rayo",
+   "name": "Rayo Vallecano",
+   "location": "Rayo Vallecano"
+  },
+  {
+   "id": "244",
+   "displayName": "Real Betis",
+   "shortDisplayName": "Betis",
+   "name": "Real Betis",
+   "location": "Real Betis"
+  },
+  {
+   "id": "86",
+   "displayName": "Real Madrid",
+   "shortDisplayName": "Real Madrid",
+   "name": "Real Madrid",
+   "location": "Real Madrid"
+  },
+  {
+   "id": "89",
+   "displayName": "Real Sociedad",
+   "shortDisplayName": "Real Sociedad",
+   "name": "Real Sociedad",
+   "location": "Real Sociedad"
+  },
+  {
+   "id": "243",
+   "displayName": "Sevilla",
+   "shortDisplayName": "Sevilla",
+   "name": "Sevilla",
+   "location": "Sevilla"
+  },
+  {
+   "id": "94",
+   "displayName": "Valencia",
+   "shortDisplayName": "Valencia",
+   "name": "Valencia",
+   "location": "Valencia"
+  },
+  {
+   "id": "102",
+   "displayName": "Villarreal",
+   "shortDisplayName": "Villarreal",
+   "name": "Villarreal",
+   "location": "Villarreal"
+  }
+ ],
+ "ger.1": [
+  {
+   "id": "598",
+   "displayName": "1. FC Union Berlin",
+   "shortDisplayName": "Union Berlin",
+   "name": "1. FC Union Berlin",
+   "location": "1. FC Union Berlin"
+  },
+  {
+   "id": "131",
+   "displayName": "Bayer Leverkusen",
+   "shortDisplayName": "Leverkusen",
+   "name": "Bayer Leverkusen",
+   "location": "Bayer Leverkusen"
+  },
+  {
+   "id": "132",
+   "displayName": "Bayern Munich",
+   "shortDisplayName": "Bayern",
+   "name": "Bayern Munich",
+   "location": "Bayern Munich"
+  },
+  {
+   "id": "124",
+   "displayName": "Borussia Dortmund",
+   "shortDisplayName": "Dortmund",
+   "name": "Borussia Dortmund",
+   "location": "Borussia Dortmund"
+  },
+  {
+   "id": "268",
+   "displayName": "Borussia Mönchengladbach",
+   "shortDisplayName": "Gladbach",
+   "name": "Borussia Mönchengladbach",
+   "location": "Borussia Mönchengladbach"
+  },
+  {
+   "id": "125",
+   "displayName": "Eintracht Frankfurt",
+   "shortDisplayName": "Frankfurt",
+   "name": "Eintracht Frankfurt",
+   "location": "Eintracht Frankfurt"
+  },
+  {
+   "id": "3841",
+   "displayName": "FC Augsburg",
+   "shortDisplayName": "Augsburg",
+   "name": "FC Augsburg",
+   "location": "FC Augsburg"
+  },
+  {
+   "id": "122",
+   "displayName": "FC Cologne",
+   "shortDisplayName": "Cologne",
+   "name": "FC Cologne",
+   "location": "FC Cologne"
+  },
+  {
+   "id": "127",
+   "displayName": "Hamburg SV",
+   "shortDisplayName": "Hamburg",
+   "name": "Hamburg SV",
+   "location": "Hamburg SV"
+  },
+  {
+   "id": "2950",
+   "displayName": "Mainz",
+   "shortDisplayName": "Mainz",
+   "name": "Mainz",
+   "location": "Mainz"
+  },
+  {
+   "id": "11420",
+   "displayName": "RB Leipzig",
+   "shortDisplayName": "RB Leipzig",
+   "name": "RB Leipzig",
+   "location": "RB Leipzig"
+  },
+  {
+   "id": "126",
+   "displayName": "SC Freiburg",
+   "shortDisplayName": "Freiburg",
+   "name": "SC Freiburg",
+   "location": "SC Freiburg"
+  },
+  {
+   "id": "3307",
+   "displayName": "SC Paderborn 07",
+   "shortDisplayName": "Paderborn",
+   "name": "SC Paderborn 07",
+   "location": "SC Paderborn 07"
+  },
+  {
+   "id": "10388",
+   "displayName": "SV Elversberg",
+   "shortDisplayName": "Elversberg",
+   "name": "SV Elversberg",
+   "location": "SV Elversberg"
+  },
+  {
+   "id": "133",
+   "displayName": "Schalke 04",
+   "shortDisplayName": "Schalke",
+   "name": "Schalke 04",
+   "location": "Schalke 04"
+  },
+  {
+   "id": "7911",
+   "displayName": "TSG Hoffenheim",
+   "shortDisplayName": "Hoffenheim",
+   "name": "TSG Hoffenheim",
+   "location": "TSG Hoffenheim"
+  },
+  {
+   "id": "134",
+   "displayName": "VfB Stuttgart",
+   "shortDisplayName": "Stuttgart",
+   "name": "VfB Stuttgart",
+   "location": "VfB Stuttgart"
+  },
+  {
+   "id": "137",
+   "displayName": "Werder Bremen",
+   "shortDisplayName": "Bremen",
+   "name": "Werder Bremen",
+   "location": "Werder Bremen"
+  }
+ ],
+ "fra.1": [
+  {
+   "id": "172",
+   "displayName": "AJ Auxerre",
+   "shortDisplayName": "Auxerre",
+   "name": "AJ Auxerre",
+   "location": "AJ Auxerre"
+  },
+  {
+   "id": "174",
+   "displayName": "AS Monaco",
+   "shortDisplayName": "Monaco",
+   "name": "AS Monaco",
+   "location": "AS Monaco"
+  },
+  {
+   "id": "7868",
+   "displayName": "Angers",
+   "shortDisplayName": "Angers",
+   "name": "Angers",
+   "location": "Angers"
+  },
+  {
+   "id": "6997",
+   "displayName": "Brest",
+   "shortDisplayName": "Brest",
+   "name": "Brest",
+   "location": "Brest"
+  },
+  {
+   "id": "3236",
+   "displayName": "Le Havre AC",
+   "shortDisplayName": "Le Havre AC",
+   "name": "Le Havre AC",
+   "location": "Le Havre AC"
+  },
+  {
+   "id": "2697",
+   "displayName": "Le Mans",
+   "shortDisplayName": "Le Mans",
+   "name": "Le Mans",
+   "location": "Le Mans"
+  },
+  {
+   "id": "175",
+   "displayName": "Lens",
+   "shortDisplayName": "Lens",
+   "name": "Lens",
+   "location": "Lens"
+  },
+  {
+   "id": "166",
+   "displayName": "Lille",
+   "shortDisplayName": "Lille",
+   "name": "Lille",
+   "location": "Lille"
+  },
+  {
+   "id": "273",
+   "displayName": "Lorient",
+   "shortDisplayName": "Lorient",
+   "name": "Lorient",
+   "location": "Lorient"
+  },
+  {
+   "id": "167",
+   "displayName": "Lyon",
+   "shortDisplayName": "Lyon",
+   "name": "Lyon",
+   "location": "Lyon"
+  },
+  {
+   "id": "176",
+   "displayName": "Marseille",
+   "shortDisplayName": "Marseille",
+   "name": "Marseille",
+   "location": "Marseille"
+  },
+  {
+   "id": "2502",
+   "displayName": "Nice",
+   "shortDisplayName": "Nice",
+   "name": "Nice",
+   "location": "Nice"
+  },
+  {
+   "id": "6851",
+   "displayName": "Paris FC",
+   "shortDisplayName": "Paris FC",
+   "name": "Paris FC",
+   "location": "Paris FC"
+  },
+  {
+   "id": "160",
+   "displayName": "Paris Saint-Germain",
+   "shortDisplayName": "PSG",
+   "name": "Paris Saint-Germain",
+   "location": "Paris Saint-Germain"
+  },
+  {
+   "id": "169",
+   "displayName": "Stade Rennais",
+   "shortDisplayName": "Rennes",
+   "name": "Stade Rennais",
+   "location": "Stade Rennais"
+  },
+  {
+   "id": "180",
+   "displayName": "Strasbourg",
+   "shortDisplayName": "Strasbourg",
+   "name": "Strasbourg",
+   "location": "Strasbourg"
+  },
+  {
+   "id": "179",
+   "displayName": "Toulouse",
+   "shortDisplayName": "Toulouse",
+   "name": "Toulouse",
+   "location": "Toulouse"
+  },
+  {
+   "id": "170",
+   "displayName": "Troyes",
+   "shortDisplayName": "Troyes",
+   "name": "Troyes",
+   "location": "Troyes"
+  }
+ ],
+ "ita.1": [
+  {
+   "id": "103",
+   "displayName": "AC Milan",
+   "shortDisplayName": "Milan",
+   "name": "AC Milan",
+   "location": "AC Milan"
+  },
+  {
+   "id": "104",
+   "displayName": "AS Roma",
+   "shortDisplayName": "AS Roma",
+   "name": "AS Roma",
+   "location": "AS Roma"
+  },
+  {
+   "id": "105",
+   "displayName": "Atalanta",
+   "shortDisplayName": "Atalanta",
+   "name": "Atalanta",
+   "location": "Atalanta"
+  },
+  {
+   "id": "107",
+   "displayName": "Bologna",
+   "shortDisplayName": "Bologna",
+   "name": "Bologna",
+   "location": "Bologna"
+  },
+  {
+   "id": "2925",
+   "displayName": "Cagliari",
+   "shortDisplayName": "Cagliari",
+   "name": "Cagliari",
+   "location": "Cagliari"
+  },
+  {
+   "id": "2572",
+   "displayName": "Como",
+   "shortDisplayName": "Como",
+   "name": "Como",
+   "location": "Como"
+  },
+  {
+   "id": "109",
+   "displayName": "Fiorentina",
+   "shortDisplayName": "Fiorentina",
+   "name": "Fiorentina",
+   "location": "Fiorentina"
+  },
+  {
+   "id": "4057",
+   "displayName": "Frosinone",
+   "shortDisplayName": "Frosinone",
+   "name": "Frosinone",
+   "location": "Frosinone"
+  },
+  {
+   "id": "3263",
+   "displayName": "Genoa",
+   "shortDisplayName": "Genoa",
+   "name": "Genoa",
+   "location": "Genoa"
+  },
+  {
+   "id": "110",
+   "displayName": "Internazionale",
+   "shortDisplayName": "Inter Milan",
+   "name": "Internazionale",
+   "location": "Internazionale"
+  },
+  {
+   "id": "111",
+   "displayName": "Juventus",
+   "shortDisplayName": "Juventus",
+   "name": "Juventus",
+   "location": "Juventus"
+  },
+  {
+   "id": "112",
+   "displayName": "Lazio",
+   "shortDisplayName": "Lazio",
+   "name": "Lazio",
+   "location": "Lazio"
+  },
+  {
+   "id": "113",
+   "displayName": "Lecce",
+   "shortDisplayName": "Lecce",
+   "name": "Lecce",
+   "location": "Lecce"
+  },
+  {
+   "id": "4007",
+   "displayName": "Monza",
+   "shortDisplayName": "Monza",
+   "name": "Monza",
+   "location": "Monza"
+  },
+  {
+   "id": "114",
+   "displayName": "Napoli",
+   "shortDisplayName": "Napoli",
+   "name": "Napoli",
+   "location": "Napoli"
+  },
+  {
+   "id": "115",
+   "displayName": "Parma",
+   "shortDisplayName": "Parma",
+   "name": "Parma",
+   "location": "Parma"
+  },
+  {
+   "id": "3997",
+   "displayName": "Sassuolo",
+   "shortDisplayName": "Sassuolo",
+   "name": "Sassuolo",
+   "location": "Sassuolo"
+  },
+  {
+   "id": "239",
+   "displayName": "Torino",
+   "shortDisplayName": "Torino",
+   "name": "Torino",
+   "location": "Torino"
+  },
+  {
+   "id": "118",
+   "displayName": "Udinese",
+   "shortDisplayName": "Udinese",
+   "name": "Udinese",
+   "location": "Udinese"
+  },
+  {
+   "id": "17530",
+   "displayName": "Venezia",
+   "shortDisplayName": "Venezia",
+   "name": "Venezia",
+   "location": "Venezia"
+  }
+ ]
+}

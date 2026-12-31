@@ -1,8 +1,10 @@
 """Met à jour docs/data.json : matchs (football-data.org) + chaînes (règles + programmes TV XMLTV)."""
-import gzip, io, json, os, re, sys, time, unicodedata, urllib.request
+import gzip, hashlib, io, json, os, re, sys, time, unicodedata, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+
+import ics
 
 # Où lire et écrire data.json : docs/data.json par défaut (GitHub Pages), un volume sur le VPS.
 DATA_FILE = os.environ.get("DATA_FILE", "docs/data.json")
@@ -45,9 +47,13 @@ ALIASES = {"Manchester United": ["man utd", "manchester united", "man united"], 
 def parse(u):
     return datetime.strptime(u, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
+PAUSE = 6.5  # offre gratuite de football-data.org : 10 appels par minute
+
 def fixtures(cfg, token, start, end):
     out = []
-    for code, comp in cfg["competitions"].items():
+    for n, (code, comp) in enumerate(cfg["competitions"].items()):
+        if n:
+            time.sleep(PAUSE)
         url = f"https://api.football-data.org/v4/competitions/{code}/matches?dateFrom={start}&dateTo={end}"
         for m in json.loads(get(url, {"X-Auth-Token": token}))["matches"]:
             home, away = m["homeTeam"], m["awayTeam"]
@@ -57,7 +63,7 @@ def fixtures(cfg, token, start, end):
                 continue
             local = parse(m["utcDate"]).astimezone(ZoneInfo("Europe/London"))
             blackout = code == "PL" and local.weekday() == 5 and local.hour == 15
-            entry = dict(utc=m["utcDate"], timeTbc=m["status"] == "SCHEDULED",
+            entry = dict(uid=f'fd{m["id"]}', utc=m["utcDate"], timeTbc=m["status"] == "SCHEDULED",
                 match=f'{home.get("shortName") or names[0]} – {away.get("shortName") or names[1]}',
                 teams=ids, comp=comp["name"], fr=comp["fr"], uk=[] if blackout else comp["uk"],
                 es=comp["es"], it=comp.get("it", []), us=comp.get("us", []), blackout=blackout, confirmed=[])
@@ -67,6 +73,113 @@ def fixtures(cfg, token, start, end):
                     entry.update(status=m["status"], score=[ft["home"], ft["away"]], _id=m["id"], _home=home.get("id"))
             out.append(entry)
     return out
+
+def team_name(t):
+    """Le nom qui sert à la fois dans « Équipe – Équipe » (match) et dans la forme : les deux doivent coïncider."""
+    return t.get("shortName") or t.get("name") or ""
+
+def form_by_team(finished, last=5):
+    """{équipe: [[V|N|D, adversaire, buts pour, buts contre, d|e, date], ...]} : ses `last` derniers matchs terminés,
+    du plus ancien au plus récent. d = à domicile, e = à l'extérieur. Résultat à la fin du temps de jeu (hors tirs au but)."""
+    games = {}
+    for m in finished:
+        ft = (m.get("score") or {}).get("fullTime") or {}
+        if m.get("status") != "FINISHED" or ft.get("home") is None or ft.get("away") is None:
+            continue
+        h, a, day = team_name(m["homeTeam"]), team_name(m["awayTeam"]), m["utcDate"][:10]
+        for me, opp, gf, ga, loc in ((h, a, ft["home"], ft["away"], "d"), (a, h, ft["away"], ft["home"], "e")):
+            games.setdefault(me, []).append((m["utcDate"], ["V" if gf > ga else "D" if gf < ga else "N", opp, gf, ga, loc, day]))
+    return {t: [g for _, g in sorted(v, key=lambda x: x[0])[-last:]] for t, v in games.items()}
+
+def rank_by_team(standings):
+    """{équipe: [rang, points, matchs joués]} depuis /standings (tableaux TOTAL : le classement général)."""
+    out = {}
+    for st in standings.get("standings") or []:
+        if st.get("type") != "TOTAL":
+            continue
+        for row in st.get("table") or []:
+            out[team_name(row["team"])] = [row["position"], row["points"], row["playedGames"]]
+    return out
+
+def h2h_between(finished, a, b, last=3):
+    """Les `last` derniers matchs terminés entre a et b cette saison, du plus ancien au plus récent : [date, domicile, extérieur, buts dom., buts ext.]."""
+    games = []
+    for m in finished:
+        ft = (m.get("score") or {}).get("fullTime") or {}
+        if m.get("status") != "FINISHED" or ft.get("home") is None or ft.get("away") is None:
+            continue
+        h, x = team_name(m["homeTeam"]), team_name(m["awayTeam"])
+        if {h, x} == {a, b}:
+            games.append((m["utcDate"], [m["utcDate"][:10], h, x, ft["home"], ft["away"]]))
+    return [g for _, g in sorted(games)[-last:]]
+
+def merge_extras(matches, extras, cups, start, end):
+    """Les matchs à ajouter à `matches` : ceux de extras.json (saisis à la main, avec leurs chaînes), puis ceux du calendrier ESPN
+    (coupes.json). Un club ne joue qu'un match par jour : un match ESPN du même jour et du même club qu'un match déjà connu est
+    un doublon (« Nottingham Forest » dans extras.json, « Nottm Forest » chez ESPN), il est écarté."""
+    day = lambda m: (m["utc"][:10], tuple(sorted(m.get("teams") or [])))
+    known = {(x["utc"], x["match"]) for x in matches}
+    taken = {day(x) for x in matches if x.get("teams")}
+    out = []
+    for source in (extras, cups):
+        gained = set()
+        for e in source:
+            if not start - timedelta(days=1) <= parse(e["utc"]).date() <= end or (e["utc"], e["match"]) in known:
+                continue
+            if source is cups and day(e) in taken:
+                continue
+            out.append(e)
+            known.add((e["utc"], e["match"]))        # le même match deux fois dans une source : une seule entrée
+            if e.get("teams"):
+                gained.add(day(e))
+        taken |= gained
+    return out
+
+
+def fetch_season(cfg, token, comps):
+    """{compétition: {finished, form, table}} : un appel pour les matchs terminés (forme et face-à-face), un pour le classement.
+    Une compétition en erreur vaut None (on garde alors les anciennes données) ; le classement est facultatif."""
+    out = {}
+    for code, comp in cfg["competitions"].items():
+        if comp["name"] not in comps:
+            continue
+        base = f"https://api.football-data.org/v4/competitions/{code}"
+        try:
+            time.sleep(PAUSE)
+            finished = json.loads(get(base + "/matches?status=FINISHED", {"X-Auth-Token": token}))["matches"]
+        except Exception as e:
+            print(f"Saison indisponible pour {comp['name']} : {e}")
+            out[comp["name"]] = None
+            continue
+        table = {}
+        try:
+            time.sleep(PAUSE)
+            table = rank_by_team(json.loads(get(base + "/standings", {"X-Auth-Token": token})))
+        except Exception as e:
+            print(f"Classement indisponible pour {comp['name']} : {e}")
+        out[comp["name"]] = dict(finished=finished, form=form_by_team(finished), table=table)
+    return out
+
+SEASON_FIELDS = ("form", "rank", "h2h")
+
+def attach_season(matches, season, old):
+    """Ajoute form (5 derniers matchs), rank (rang, points, joués) et h2h (face-à-face) : une entrée par équipe, dans l'ordre du match.
+    Pour une compétition dont l'API a échoué (ou si season vaut None), reprend les données de la mise à jour précédente."""
+    for m in matches:
+        sides = [x.strip() for x in m["match"].split(" – ")]
+        s = (season or {}).get(m["comp"])
+        if s is not None and len(sides) == 2:
+            got = {"form": [s["form"].get(x, []) for x in sides],
+                   "rank": [s["table"].get(x) for x in sides],
+                   "h2h": h2h_between(s["finished"], sides[0], sides[1])}
+            got["form"] = got["form"] if any(got["form"]) else None
+            got["rank"] = got["rank"] if any(got["rank"]) else None
+            got["h2h"] = got["h2h"] or None
+        else:
+            got = old.get((m["utc"], m["match"])) or {}
+        for k in SEASON_FIELDS:
+            if got.get(k):
+                m[k] = got[k]
 
 def add_goals(matches, token, old, limit=8):
     """Buteurs des matchs terminés (1 appel par match, réutilise l'ancien data.json). Facultatif : une erreur est ignorée."""
@@ -158,16 +271,32 @@ def main():
     start, end = now.date(), (now + timedelta(days=31)).date()
     matches = fixtures(cfg, token, start - timedelta(days=1), end)  # en cas d'erreur, l'ancien data.json reste en place
     try:
-        old = {(o["utc"], o["match"]): o["goals"] for o in json.load(open(DATA_FILE, encoding="utf8"))["matches"] if "goals" in o}
+        previous_matches = json.load(open(DATA_FILE, encoding="utf8"))["matches"]
+        old = {(o["utc"], o["match"]): o["goals"] for o in previous_matches if "goals" in o}
+        old_season = {(o["utc"], o["match"]): {k: o[k] for k in SEASON_FIELDS if k in o} for o in previous_matches}
     except Exception:
-        old = {}
+        old, old_season = {}, {}
+    try:  # facultatif : une erreur garde les anciennes données, la mise à jour continue
+        season = fetch_season(cfg, token, {m["comp"] for m in matches})
+    except Exception as e:
+        print(f"Saison indisponible : {e}")
+        season = None
+    attach_season(matches, season, old_season)
     if cfg.get("goals"):  # buteurs : offre payante de football-data.org uniquement (désactivé par défaut)
         add_goals(matches, token, old)
     for m in matches:
         m.pop("_id", None)
         m.pop("_home", None)
     extras = json.load(open("extras.json", encoding="utf8"))
-    matches += [e for e in extras if start <= parse(e["utc"]).date() <= end]
+    # Coupes et Ligue Europa : calendrier tenu par direct.py (ESPN), dans coupes.json à côté de data.json.
+    try:
+        with open(os.path.join(os.path.dirname(DATA_FILE) or ".", "coupes.json"), encoding="utf8") as f:
+            cups = json.load(f).get("matches") or []
+    except Exception:
+        cups = []
+    matches += merge_extras(matches, extras, cups, start, end)
+    for m in matches:  # identifiant stable de l'agenda pour les matchs saisis à la main
+        m.setdefault("uid", "x" + hashlib.sha1(f'{m["utc"]}|{m["match"]}'.encode()).hexdigest()[:10])
     for country, url in cfg["epg"].items():
         try:
             enrich(matches, cfg, country, gzip.decompress(get(url)))
@@ -188,6 +317,12 @@ def main():
         json.dump({**doc, "generatedAt": stamp}, f, ensure_ascii=False, indent=1)
     os.replace(tmp, DATA_FILE)
     print(len(matches), "matchs")
+    try:  # agenda : un fichier par match et par club (facultatif)
+        n = ics.write_all(matches, cfg["names"], os.environ.get("ICS_DIR") or os.path.join(os.path.dirname(DATA_FILE) or ".", "ics"),
+                          os.environ.get("SITE_URL", "https://foot-tv.sabaibo.com/"))
+        print(n, "fichiers d'agenda")
+    except Exception as e:
+        print(f"Agenda indisponible : {e}")
 
 if __name__ == "__main__":
     main()

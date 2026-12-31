@@ -1,0 +1,244 @@
+{
+ "events": [
+  {
+   "id": "401915483",
+   "date": "2027-01-21T17:45Z",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "timeValid": true,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "id": "20024",
+        "displayName": "Ararat-Armenia",
+        "shortDisplayName": "Ararat-Armenia",
+        "name": "Ararat-Armenia",
+        "location": "Ararat-Armenia"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "3362",
+        "displayName": "NK Celje",
+        "shortDisplayName": "NK Celje",
+        "name": "NK Celje",
+        "location": "NK Celje"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401915484",
+   "date": "2027-01-21T17:45Z",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "timeValid": true,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "id": "622",
+        "displayName": "Ferencvaros",
+        "shortDisplayName": "Ferencvaros",
+        "name": "Ferencvaros",
+        "location": "Ferencvaros"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "111",
+        "displayName": "Juventus",
+        "shortDisplayName": "Juventus",
+        "name": "Juventus",
+        "location": "Juventus"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401915480",
+   "date": "2027-01-21T17:45Z",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "timeValid": true,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "id": "11505",
+        "displayName": "Jagiellonia Bialystok",
+        "shortDisplayName": "Jagiellonia ",
+        "name": "Jagiellonia Bialystok",
+        "location": "Jagiellonia Bialystok"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "167",
+        "displayName": "Lyon",
+        "shortDisplayName": "Lyon",
+        "name": "Lyon",
+        "location": "Lyon"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401915456",
+   "date": "2027-01-28T20:00Z",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "timeValid": true,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "id": "103",
+        "displayName": "AC Milan",
+        "shortDisplayName": "Milan",
+        "name": "AC Milan",
+        "location": "AC Milan"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "20024",
+        "displayName": "Ararat-Armenia",
+        "shortDisplayName": "Ararat-Armenia",
+        "name": "Ararat-Armenia",
+        "location": "Ararat-Armenia"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401915467",
+   "date": "2027-01-28T20:00Z",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "timeValid": true,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "id": "7911",
+        "displayName": "TSG Hoffenheim",
+        "shortDisplayName": "Hoffenheim",
+        "name": "TSG Hoffenheim",
+        "location": "TSG Hoffenheim"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "622",
+        "displayName": "Ferencvaros",
+        "shortDisplayName": "Ferencvaros",
+        "name": "Ferencvaros",
+        "location": "Ferencvaros"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401915457",
+   "date": "2027-01-28T20:00Z",
+   "status": {
+    "type": {
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false
+    }
+   },
+   "competitions": [
+    {
+     "timeValid": true,
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "id": "11706",
+        "displayName": "Viktoria Plzen",
+        "shortDisplayName": "Viktoria Plzen",
+        "name": "Viktoria Plzen",
+        "location": "Viktoria Plzen"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "11505",
+        "displayName": "Jagiellonia Bialystok",
+        "shortDisplayName": "Jagiellonia ",
+        "name": "Jagiellonia Bialystok",
+        "location": "Jagiellonia Bialystok"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

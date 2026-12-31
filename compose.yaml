@@ -45,6 +45,29 @@ services:
     logging: *logging
     restart: unless-stopped
 
+  # Scores, buteurs et compositions pendant les matchs (ESPN, non officiel).
+  # Service permanent : il dort hors de la fenetre d'un match (voir direct.py).
+  # S'il tombe ou si ESPN change, le site continue avec les donnees horaires.
+  direct:
+    image: foot-tv-maj
+    # C'est lui qui construit l'image partagee avec `maj` : `docker compose
+    # build` ignore les services a profil, donc `maj` seul ne serait jamais
+    # reconstruit par deploy/deployer.sh.
+    build:
+      context: .
+      target: maj
+    command: ['python', 'direct.py']
+    volumes:
+      - donnees:/donnees
+    environment:
+      LIVE_FILE: /donnees/live.json
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 64m
+    logging: *logging
+    restart: unless-stopped
+
   # Mise a jour des matchs, lancee par foot-tv-maj.timer (toutes les heures) :
   #   docker compose run --rm -T maj
   maj:

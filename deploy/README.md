@@ -6,12 +6,14 @@ et 443 et le HTTPS, sert aussi `foot-tv.sabaibo.com`.
 
 ```
 Internet ─443─► caddy de bomberarena ─(réseau edge)─► foot-tv-web:8080 ◄─ volume donnees
-                                       timer systemd ─► maj ──────────────┘
+                                       timer systemd ─► maj ──────────────┤  data.json (chaque heure)
+                                       service permanent  direct ─────────┘  live.json (pendant les matchs)
 ```
 
 - **`web`** : nginx, sert `docs/`. Il lit `data.json` dans le volume `donnees`, pas dans l'image : un déploiement n'écrase donc pas les données.
-- **`maj`** : lance `update.py` (API football-data.org + programmes TV) et remplace `data.json` dans ce volume. Le timer systemd le lance toutes les heures, comme l'ancien cron GitHub. Si l'API est en erreur, le script s'arrête avant d'écrire : l'ancien fichier reste servi.
-- Les deux tournent sans privilèges, système de fichiers en lecture seule, sans port public.
+- **`maj`** : lance `update.py` (API football-data.org + programmes TV) et remplace `data.json` dans ce volume. Le timer systemd le lance toutes les heures, comme l'ancien cron GitHub. Il calcule aussi le classement, la forme, les face-à-face et écrit l'agenda (`ics/`) dans le même volume. Un passage dure environ 2 minutes (limite de 10 appels par minute de l'API). Si l'API est en erreur, le script s'arrête avant d'écrire : l'ancien fichier reste servi.
+- **`direct`** : service permanent (`direct.py`) qui suit les matchs de vos clubs pendant leur déroulement, via l'API publique d'**ESPN** : score et minute, buteurs, cartons, remplacements, compositions d'équipes. Il tient aussi le calendrier des coupes et de la Ligue Europa (`coupes.json`, toutes les 6 h). Il dort tant qu'aucun match n'est dans sa fenêtre (75 min avant le coup d'envoi jusqu'à 3 h 30 après) et interroge ESPN toutes les 2 min pendant. Il écrit `live.json`, que la page relit chaque minute.
+- Les trois tournent sans privilèges, système de fichiers en lecture seule, sans port public.
 
 > **⚠ Ne lancez jamais `docker compose down -v`** dans `~/foot-tv`, ni
 > `docker volume prune` : le `-v` supprime le volume `donnees`. (Ici ce n'est
@@ -24,6 +26,9 @@ Internet ─443─► caddy de bomberarena ─(réseau edge)─► foot-tv-web:8
 | `Dockerfile` (racine) | les images `site` (nginx) et `maj` (python) |
 | `deploy/nginx.conf` | la configuration de nginx |
 | `deploy/foot-tv.caddy` | la configuration du site pour le Caddy de bomberarena |
+| `direct.py` | scores, buteurs, cartons, remplacements et compositions en direct ; calendrier des coupes (ESPN) |
+| `ics.py` | l'agenda : un fichier `.ics` par match et par club |
+| `tests/` | `python -m unittest discover tests` : sans réseau (3 tests demandent la base des fuseaux horaires : sous Windows, lancez-les dans un conteneur : `docker run --rm -v "${PWD}:/app" -w /app python:3.12-slim python -m unittest discover tests`) |
 | `deploy/deployer.sh` | met `main` en ligne |
 | `deploy/foot-tv-maj.{service,timer}` | la mise à jour horaire |
 
@@ -121,6 +126,18 @@ Tant que ce n'est pas fait, GitHub continue de régénérer `data.json` toutes l
 2. **Settings → Pages** : retirez le domaine personnalisé, ou désactivez Pages.
 3. **Settings → Secrets and variables → Actions** : supprimez `FOOTBALL_DATA_TOKEN` (la clé reste valable, elle est dans `~/foot-tv/.env`).
 
+## Le direct (ESPN)
+
+ESPN n'offre pas d'API officielle : `direct.py` utilise ses adresses publiques non documentées, qui peuvent changer sans préavis. C'est un **complément** : si ESPN ne répond plus, le site continue avec `data.json` (football-data.org), seuls le direct et les compositions disparaissent. Pour un usage familial et peu de requêtes (une par compétition suivie toutes les 2 min pendant un match, rien hors des matchs).
+
+- Voir ce que fait le service : `docker compose logs --tail 30 direct`
+- Un passage à la main : `docker compose exec direct python direct.py --once`
+- Vérifier que ESPN reconnaît toujours les 34 clubs de `config.json` : `docker compose exec direct python direct.py --check`
+- Si un match n'apparaît pas en direct, c'est en général un nom d'équipe non reconnu : le `--check` le dit.
+- Calendrier des coupes à la main : `docker compose exec direct python direct.py --cups` (écrit `coupes.json`, que la mise à jour suivante fusionne dans `data.json`). Les clubs y sont reconnus par leur identifiant ESPN, pas par leur nom (« US Marseille » n'est pas l'OM, « Lillestrom » n'est pas Lille).
+- Agenda : `https://foot-tv.sabaibo.com/ics/club-psg.ics` (un flux par club, avec son identifiant de `config.json`) ; la page propose le lien d'abonnement quand 1 à 3 clubs sont sélectionnés.
+- La page ignore `live.json` s'il a plus de 15 minutes : si le service s'arrête, aucun match ne reste « en cours » à tort.
+
 ## Mettre à jour plus tard
 
 - Une modification du code, de `config.json` ou de `extras.json` : `git push`, puis sur le VPS `~/foot-tv/deploy/deployer.sh`.
@@ -130,6 +147,7 @@ Tant que ce n'est pas fait, GitHub continue de régénérer `data.json` toutes l
 
 | Symptôme | Piste |
 |---|---|
+| Pas de score ni de compositions pendant un match | `docker compose ps` (`direct` doit être `Up`), puis `docker compose logs --tail 30 direct` |
 | `data.json` ne change pas | `journalctl -u foot-tv-maj.service -n 30 --no-pager` ; une erreur 403/429 de l'API signale une clé fausse ou une limite atteinte (10 appels/minute) |
 | `FOOTBALL_DATA_TOKEN manquant` | `.env` absent ou vide dans `~/foot-tv` |
 | Erreur de certificat juste après l'étape 6 | le DNS ne pointe pas encore vers le VPS ; attendez et regardez `docker logs bomb-arena-caddy-1 --tail 30` |

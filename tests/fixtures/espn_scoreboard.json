@@ -1,0 +1,204 @@
+{
+ "events": [
+  {
+   "id": "401879195",
+   "date": "2026-12-27T16:30Z",
+   "status": {
+    "displayClock": "90'+6'",
+    "type": {
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true
+    }
+   },
+   "competitions": [
+    {
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "2",
+       "team": {
+        "id": "360",
+        "abbreviation": "MAN",
+        "displayName": "Manchester United",
+        "shortDisplayName": "Man Utd",
+        "name": "Manchester United",
+        "location": "Manchester United"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "393",
+        "abbreviation": "NFO",
+        "displayName": "Nottingham Forest",
+        "shortDisplayName": "Nottm Forest",
+        "name": "Nottingham Forest",
+        "location": "Nottingham Forest"
+       }
+      }
+     ],
+     "details": [
+      {
+       "type": {
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "displayValue": "28'"
+       },
+       "team": {
+        "id": "360"
+       },
+       "scoringPlay": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "124091",
+         "displayName": "Bruno Fernandes",
+         "team": {
+          "id": "360"
+         }
+        }
+       ],
+       "redCard": false,
+       "yellowCard": true
+      },
+      {
+       "type": {
+        "text": "Goal"
+       },
+       "clock": {
+        "displayValue": "47'"
+       },
+       "team": {
+        "id": "360"
+       },
+       "scoringPlay": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "193297",
+         "displayName": "Youri Tielemans",
+         "team": {
+          "id": "360"
+         }
+        }
+       ],
+       "redCard": false,
+       "yellowCard": false
+      },
+      {
+       "type": {
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "displayValue": "49'"
+       },
+       "team": {
+        "id": "393"
+       },
+       "scoringPlay": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "307114",
+         "displayName": "Liam Delap",
+         "team": {
+          "id": "393"
+         }
+        }
+       ],
+       "redCard": false,
+       "yellowCard": true
+      },
+      {
+       "type": {
+        "text": "Goal"
+       },
+       "clock": {
+        "displayValue": "51'"
+       },
+       "team": {
+        "id": "360"
+       },
+       "scoringPlay": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "230945",
+         "displayName": "Marcus Rashford",
+         "team": {
+          "id": "360"
+         }
+        }
+       ],
+       "redCard": false,
+       "yellowCard": false
+      },
+      {
+       "type": {
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "displayValue": "54'"
+       },
+       "team": {
+        "id": "360"
+       },
+       "scoringPlay": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "157073",
+         "displayName": "Harry Maguire",
+         "team": {
+          "id": "360"
+         }
+        }
+       ],
+       "redCard": false,
+       "yellowCard": true
+      },
+      {
+       "type": {
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "displayValue": "54'"
+       },
+       "team": {
+        "id": "393"
+       },
+       "scoringPlay": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "343964",
+         "displayName": "Ousmane Diomande",
+         "team": {
+          "id": "393"
+         }
+        }
+       ],
+       "redCard": false,
+       "yellowCard": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

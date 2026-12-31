@@ -1,6 +1,6 @@
 # Foot TV (gratuit, sans base de données)
 
-> **Hébergement actuel : le VPS OVHcloud, en Docker** (voir `deploy/README.md`). Les étapes ci-dessous décrivent l'ancien hébergement sur GitHub Pages, gardé comme solution de secours.
+> **Hébergement actuel : le VPS OVHcloud, en Docker** (voir `deploy/README.md`). Les étapes ci-dessous décrivent l'ancien hébergement sur GitHub Pages, gardé comme solution de secours. Pendant les matchs, la page affiche score, minute, buteurs et compositions (`direct.py`, source ESPN non officielle) ; sous les matchs du jour, une section « Hier » rappelle les scores de la veille.
 
 1. Créez un compte gratuit sur https://www.football-data.org et copiez votre clé API.
 2. Sur GitHub, créez un dépôt public et déposez-y tout le contenu de ce dossier, y compris `.github` (dossier caché).
@@ -10,7 +10,8 @@
 6. Partagez l'adresse https://VOTRE-NOM.github.io/NOM-DU-DEPOT/ (menu du navigateur > Ajouter à l'écran d'accueil).
 
 ## À savoir
-- Coupes nationales et finale intercontinentale : à ajouter à la main dans `extras.json`. La Ligue Europa (Lyon) n'est pas incluse.
+- Coupes nationales et Ligue Europa : le calendrier vient d'ESPN (`direct.py`, fichier `coupes.json`, toutes les 6 h), seulement pour vos clubs. La finale intercontinentale et les chaînes de diffusion des coupes se saisissent à la main dans `extras.json` ; une entrée de `extras.json` l'emporte sur le même match venu d'ESPN.
+- Agenda : chaque match a un fichier `ics/<id>.ics` (rappel 15 min avant) et chaque club un flux `ics/club-<id>.ics` auquel on s'abonne depuis la page (Apple, Google Agenda, Outlook). Générés par `update.py` dans le volume du VPS.
 - Chaînes habituelles et adresses des programmes TV : `config.json`. L'adresse britannique est à vérifier au premier lancement.
 - Les programmes TV ne couvrent que quelques jours ; au-delà, la chaîne affichée est la chaîne habituelle.
 - Usage privé : vérifiez les conditions de football-data.org et de la source des programmes TV.

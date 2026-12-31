@@ -21,7 +21,7 @@ FROM python:3.12-slim AS maj
 LABEL projet=foot-tv
 RUN mkdir /donnees && chown 101:101 /donnees
 WORKDIR /app
-COPY update.py config.json extras.json ./
+COPY update.py direct.py ics.py config.json extras.json ./
 ENV DATA_FILE=/donnees/data.json PYTHONUNBUFFERED=1
 USER 101
 CMD ["python", "update.py"]

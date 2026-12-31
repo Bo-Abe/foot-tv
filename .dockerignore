@@ -2,9 +2,13 @@
 *
 !docs/
 !update.py
+!direct.py
+!ics.py
 !config.json
 !extras.json
 !deploy/nginx.conf
 !deploy/donnees-initiales.sh
 # Le CNAME est pour GitHub Pages, pas pour le serveur.
 docs/CNAME
+# Agenda genere par update.py : il vit dans le volume, pas dans l'image.
+docs/ics

@@ -1,1 +1,6 @@
 .env
+# Produits par update.py quand il tourne hors Docker.
+docs/ics/
+docs/coupes.json
+docs/live.json
+__pycache__/
