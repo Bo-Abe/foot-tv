@@ -1,0 +1,12 @@
+# Toutes les heures, a la minute 17 : le meme rythme que l'ancien cron GitHub.
+
+[Unit]
+Description=Foot TV - mise a jour horaire
+
+[Timer]
+OnCalendar=*-*-* *:17:00
+# Un creneau manque pendant un redemarrage est rattrape au retour.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

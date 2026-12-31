@@ -1,0 +1,75 @@
+# Foot TV sur le VPS partage avec bomberarena et Carbureo (deploy/README.md).
+#
+#   Internet ─443─► caddy de bomberarena ─(reseau edge)─► web:8080 ◄─ volume donnees
+#                                          timer systemd ─► maj ──────────┘
+#
+# A la racine du depot : Compose y lit son .env.
+# ⚠ Ne lance pas `docker compose down -v` : le -v supprime le volume donnees.
+
+name: foot-tv
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: '3'
+
+services:
+  web:
+    image: foot-tv-web
+    build:
+      context: .
+      target: site
+    networks:
+      default: {}
+      edge:
+        # Le nom sous lequel le Caddy de bomberarena joint le site.
+        aliases: [foot-tv-web]
+    volumes:
+      - donnees:/donnees
+    # Pour tester avant la bascule DNS, par tunnel SSH. Jamais sur 0.0.0.0 :
+    # un port publie par Docker contourne le pare-feu ufw.
+    ports: ['127.0.0.1:${FOOT_TV_PORT:-18080}:8080']
+    healthcheck:
+      test: ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:8080/data.json']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+      start_interval: 2s
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 64m
+    logging: *logging
+    restart: unless-stopped
+
+  # Mise a jour des matchs, lancee par foot-tv-maj.timer (toutes les heures) :
+  #   docker compose run --rm -T maj
+  maj:
+    image: foot-tv-maj
+    build:
+      context: .
+      target: maj
+    # Jamais demarre par `docker compose up` : seulement par `run`.
+    profiles: [outils]
+    environment:
+      FOOTBALL_DATA_TOKEN: ${FOOTBALL_DATA_TOKEN:-}
+    volumes:
+      - donnees:/donnees
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 256m
+    logging: *logging
+
+networks:
+  default: {}
+  # Partage avec le Caddy de bomberarena. Deja cree sur le VPS.
+  edge:
+    external: true
+    name: edge
+
+volumes:
+  donnees:

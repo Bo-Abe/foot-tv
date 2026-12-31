@@ -4,6 +4,9 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+# Où lire et écrire data.json : docs/data.json par défaut (GitHub Pages), un volume sur le VPS.
+DATA_FILE = os.environ.get("DATA_FILE", "docs/data.json")
+
 def get(url, headers=None):
     req = urllib.request.Request(url, headers={"User-Agent": "foot-tv-famille", **(headers or {})})
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -155,7 +158,7 @@ def main():
     start, end = now.date(), (now + timedelta(days=31)).date()
     matches = fixtures(cfg, token, start - timedelta(days=1), end)  # en cas d'erreur, l'ancien data.json reste en place
     try:
-        old = {(o["utc"], o["match"]): o["goals"] for o in json.load(open("docs/data.json", encoding="utf8"))["matches"] if "goals" in o}
+        old = {(o["utc"], o["match"]): o["goals"] for o in json.load(open(DATA_FILE, encoding="utf8"))["matches"] if "goals" in o}
     except Exception:
         old = {}
     if cfg.get("goals"):  # buteurs : offre payante de football-data.org uniquement (désactivé par défaut)
@@ -174,13 +177,16 @@ def main():
     doc = dict(updated=str(start), teams=cfg["names"], matches=matches)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     try:  # l'horodatage ne change que si les données changent (évite un commit à chaque exécution)
-        previous = json.load(open("docs/data.json", encoding="utf8"))
+        previous = json.load(open(DATA_FILE, encoding="utf8"))
         if {k: v for k, v in previous.items() if k != "generatedAt"} == doc:
             stamp = previous.get("generatedAt", stamp)
     except Exception:
         pass
-    json.dump({**doc, "generatedAt": stamp},
-              open("docs/data.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    # Écriture atomique : le serveur web lit ce fichier pendant qu'on le remplace.
+    tmp = DATA_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf8") as f:
+        json.dump({**doc, "generatedAt": stamp}, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, DATA_FILE)
     print(len(matches), "matchs")
 
 if __name__ == "__main__":

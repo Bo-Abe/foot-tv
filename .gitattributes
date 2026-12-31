@@ -1,0 +1,8 @@
+# Ces fichiers sont lus par Linux (conteneurs, systemd, Caddy) : toujours en LF.
+*.sh        text eol=lf
+*.service   text eol=lf
+*.timer     text eol=lf
+*.caddy     text eol=lf
+Dockerfile  text eol=lf
+deploy/nginx.conf text eol=lf
+compose.yaml text eol=lf

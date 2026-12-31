@@ -1,0 +1,10 @@
+# Liste blanche : seul ce dont les images ont besoin entre dans le contexte.
+*
+!docs/
+!update.py
+!config.json
+!extras.json
+!deploy/nginx.conf
+!deploy/donnees-initiales.sh
+# Le CNAME est pour GitHub Pages, pas pour le serveur.
+docs/CNAME

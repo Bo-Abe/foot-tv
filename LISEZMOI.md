@@ -1,5 +1,7 @@
 # Foot TV (gratuit, sans base de données)
 
+> **Hébergement actuel : le VPS OVHcloud, en Docker** (voir `deploy/README.md`). Les étapes ci-dessous décrivent l'ancien hébergement sur GitHub Pages, gardé comme solution de secours.
+
 1. Créez un compte gratuit sur https://www.football-data.org et copiez votre clé API.
 2. Sur GitHub, créez un dépôt public et déposez-y tout le contenu de ce dossier, y compris `.github` (dossier caché).
 3. Settings > Secrets and variables > Actions > New repository secret : `FOOTBALL_DATA_TOKEN` = votre clé.

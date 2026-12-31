@@ -1,0 +1,19 @@
+# Mise a jour des matchs : remplace le workflow GitHub `update.yml`.
+# Declenche par foot-tv-maj.timer. Un service `oneshot` deja en cours n'est pas
+# relance par le timer : deux mises a jour ne se chevauchent jamais.
+# Si l'API est en erreur, le script s'arrete avant d'ecrire : l'ancien
+# data.json reste en place et le site continue de le servir.
+
+[Unit]
+Description=Foot TV - mise a jour des matchs
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# `ubuntu` est dans le groupe docker, comme pour bomberarena.
+User=ubuntu
+WorkingDirectory=/home/ubuntu/foot-tv
+ExecStart=/usr/bin/docker compose run --rm -T maj
+TimeoutStartSec=10min
