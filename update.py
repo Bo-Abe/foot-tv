@@ -42,14 +42,25 @@ ALIASES = {"Manchester United": ["man utd", "manchester united", "man united"], 
            "AS Roma": ["roma"],
            "Lazio": ["lazio"],
            "Atalanta": ["atalanta"],
-           "Real Sociedad": ["sociedad"]}
+           "Real Sociedad": ["sociedad"],
+           "1. FC Köln": ["koln", "cologne"], "Hamburger SV": ["hsv", "hamburg"]}
 
 def parse(u):
     return datetime.strptime(u, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 PAUSE = 6.5  # offre gratuite de football-data.org : 10 appels par minute
 
-def fixtures(cfg, token, start, end):
+def team_key(cfg, t):
+    """La clé d'un club : celle de config.json s'il y figure, sinon « t<identifiant football-data> ». None si l'API n'en donne pas."""
+    for k, v in cfg["teams"].items():
+        if v in (t.get("name") or ""):
+            return k
+    return f't{t["id"]}' if t.get("id") is not None else None
+
+def fixtures(cfg, token, start, end, clubs=None):
+    """Les matchs à afficher. Compétitions marquées `all` (les 5 championnats et la Ligue des champions) : tous les matchs, et tous
+    les clubs (clés « t123 » pour ceux qui ne sont pas dans config.json). Les autres : seulement les matchs d'un club de config.json.
+    `clubs`, s'il est donné, se remplit de {clé: (nom court, pays)} pour les clubs hors config.json."""
     out = []
     for n, (code, comp) in enumerate(cfg["competitions"].items()):
         if n:
@@ -58,7 +69,15 @@ def fixtures(cfg, token, start, end):
         for m in json.loads(get(url, {"X-Auth-Token": token}))["matches"]:
             home, away = m["homeTeam"], m["awayTeam"]
             names = [home.get("name") or "", away.get("name") or ""]
-            ids = [k for k, v in cfg["teams"].items() if any(v in n for n in names)]
+            keys = [team_key(cfg, home), team_key(cfg, away)]
+            if comp.get("all"):
+                ids = [k for k in keys if k]
+                if clubs is not None:
+                    for t, k in ((home, keys[0]), (away, keys[1])):
+                        if k and k.startswith("t") and k not in cfg["teams"]:
+                            clubs.setdefault(k, (team_name(t) or t.get("name") or k, comp.get("group") or comp["name"]))  # 1er groupe : le pays
+            else:
+                ids = [k for k in keys if k and k in cfg["teams"]]
             if not ids or m["status"] in ("POSTPONED", "CANCELLED"):
                 continue
             local = parse(m["utcDate"]).astimezone(ZoneInfo("Europe/London"))
@@ -99,6 +118,18 @@ def rank_by_team(standings):
             continue
         for row in st.get("table") or []:
             out[team_name(row["team"])] = [row["position"], row["points"], row["playedGames"]]
+    return out
+
+def table_rows(standings, cfg):
+    """Le classement complet : [{g: groupe ou None, rows: [[rang, clé, nom, joués, V, N, D, buts pour, buts contre, points]]}].
+    La clé relie la ligne à la sélection d'équipes de la page ; elle manque pour un club qui ne joue pas dans nos championnats."""
+    tables = [st for st in standings.get("standings") or [] if st.get("type") == "TOTAL"]
+    out = []
+    for st in tables:
+        rows = [[r["position"], team_key(cfg, r["team"]), team_name(r["team"]), r.get("playedGames", 0), r.get("won", 0), r.get("draw", 0),
+                 r.get("lost", 0), r.get("goalsFor", 0), r.get("goalsAgainst", 0), r.get("points", 0)] for r in st.get("table") or []]
+        if rows:
+            out.append({"g": (st.get("group") or None) if len(tables) > 1 else None, "rows": rows})
     return out
 
 def h2h_between(finished, a, b, last=3):
@@ -151,13 +182,15 @@ def fetch_season(cfg, token, comps):
             print(f"Saison indisponible pour {comp['name']} : {e}")
             out[comp["name"]] = None
             continue
-        table = {}
+        table, tables = {}, []
         try:
             time.sleep(PAUSE)
-            table = rank_by_team(json.loads(get(base + "/standings", {"X-Auth-Token": token})))
+            standings = json.loads(get(base + "/standings", {"X-Auth-Token": token}))
+            table = rank_by_team(standings)
+            tables = table_rows(standings, cfg)
         except Exception as e:
             print(f"Classement indisponible pour {comp['name']} : {e}")
-        out[comp["name"]] = dict(finished=finished, form=form_by_team(finished), table=table)
+        out[comp["name"]] = dict(finished=finished, form=form_by_team(finished), table=table, tables=tables)
     return out
 
 SEASON_FIELDS = ("form", "rank", "h2h")
@@ -269,9 +302,13 @@ def main():
         sys.exit(0 if check_teams(cfg, token) else 1)
     now = datetime.now(timezone.utc)
     start, end = now.date(), (now + timedelta(days=31)).date()
-    matches = fixtures(cfg, token, start - timedelta(days=1), end)  # en cas d'erreur, l'ancien data.json reste en place
+    clubs = {}
+    matches = fixtures(cfg, token, start - timedelta(days=1), end, clubs)  # en cas d'erreur, l'ancien data.json reste en place
+    old_standings = {}
     try:
-        previous_matches = json.load(open(DATA_FILE, encoding="utf8"))["matches"]
+        previous_doc = json.load(open(DATA_FILE, encoding="utf8"))
+        old_standings = previous_doc.get("standings") or {}
+        previous_matches = previous_doc["matches"]
         old = {(o["utc"], o["match"]): o["goals"] for o in previous_matches if "goals" in o}
         old_season = {(o["utc"], o["match"]): {k: o[k] for k in SEASON_FIELDS if k in o} for o in previous_matches}
     except Exception:
@@ -303,7 +340,17 @@ def main():
         except Exception as e:
             print(f"Programme TV {country} indisponible : {e}")
     matches.sort(key=lambda m: m["utc"])
-    doc = dict(updated=str(start), teams=cfg["names"], matches=matches)
+    names = {**{k: v[0] for k, v in clubs.items()}, **cfg["names"]}
+    groups = {}
+    for k, (name, group) in clubs.items():
+        groups.setdefault(group, []).append(k)
+    groups = {g: sorted(ks, key=lambda k: norm(names[k])) for g, ks in sorted(groups.items())}
+    standings = {}
+    for comp in cfg["competitions"].values():   # classement complet : celui de la mise à jour précédente si l'API a échoué
+        got = ((season or {}).get(comp["name"]) or {}).get("tables") or old_standings.get(comp["name"])
+        if got:
+            standings[comp["name"]] = got
+    doc = dict(updated=str(start), teams=names, groups=groups, standings=standings, matches=matches)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     try:  # l'horodatage ne change que si les données changent (évite un commit à chaque exécution)
         previous = json.load(open(DATA_FILE, encoding="utf8"))
@@ -318,7 +365,7 @@ def main():
     os.replace(tmp, DATA_FILE)
     print(len(matches), "matchs")
     try:  # agenda : un fichier par match et par club (facultatif)
-        n = ics.write_all(matches, cfg["names"], os.environ.get("ICS_DIR") or os.path.join(os.path.dirname(DATA_FILE) or ".", "ics"),
+        n = ics.write_all(matches, names, os.environ.get("ICS_DIR") or os.path.join(os.path.dirname(DATA_FILE) or ".", "ics"),
                           os.environ.get("SITE_URL", "https://foot.sabaibo.com/"))
         print(n, "fichiers d'agenda")
     except Exception as e:

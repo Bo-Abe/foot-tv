@@ -136,6 +136,13 @@ def status_of(ev):
     return None
 
 
+def followed(m):
+    """Le match concerne-t-il un club de config.json ? Les autres clubs des championnats portent une clé « t<nombre> » :
+    leur score et leurs buteurs viennent du tableau de bord (un appel par championnat et par jour) ; compositions et
+    remplacements, eux, coûtent un appel par match : réservés à vos clubs."""
+    return any(not re.fullmatch(r"t\d+", t) for t in m.get("teams") or [])
+
+
 def minute_of(clock):
     """« 90'+6' » -> « 90+6 » (le format de data.json)."""
     return ((clock or {}).get("displayValue") or "").replace("'+", "+").replace("'", "")
@@ -400,8 +407,8 @@ def run_once(now=None, fetch=fetch_json):
                     entry["lineups"] = old["lineups"]
                 subs = [x for x in old.get("ev", []) if x.get("k") == "sub"]
                 # Le résumé donne les compositions (une fois publiées) et les remplacements (pendant le match, et une dernière fois à la fin).
-                waiting = "lineups" not in entry and now - _attempts.get(k, datetime.min.replace(tzinfo=timezone.utc)) >= SUMMARY_EVERY
-                if waiting or entry.get("status") in ("IN_PLAY", "PAUSED", "FINISHED"):
+                waiting = followed(m) and "lineups" not in entry and now - _attempts.get(k, datetime.min.replace(tzinfo=timezone.utc)) >= SUMMARY_EVERY
+                if waiting or (followed(m) and entry.get("status") in ("IN_PLAY", "PAUSED", "FINISHED")):
                     _attempts[k] = now
                     try:
                         summary = fetch(f"{BASE}/{code}/summary?event={ev['id']}")

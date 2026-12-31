@@ -19,7 +19,7 @@ def fixture(name):
 
 UTC = timezone.utc
 KICK = "2026-12-27T16:30:00Z"                    # Manchester United 2-0 Nottingham Forest dans les fixtures
-MATCH = {"utc": KICK, "match": "Man United – Nottingham", "comp": "Premier League", "timeTbc": False}
+MATCH = {"utc": KICK, "match": "Man United – Nottingham", "comp": "Premier League", "timeTbc": False, "teams": ["mun"]}
 NOW = datetime(2026, 12, 27, 17, 40, tzinfo=UTC)  # en plein match
 
 
@@ -258,6 +258,23 @@ class Passage(unittest.TestCase):
         self.assertEqual(sum("summary" in c for c in self.calls), 1)
         direct.run_once(t0 + timedelta(minutes=5), f)
         self.assertEqual(sum("summary" in c for c in self.calls), 2)
+
+    def test_club_non_suivi_score_et_buteurs_sans_appel_de_resume(self):
+        other = dict(MATCH, teams=["t123", "t456"])            # aucun club de config.json
+        with open(direct.DATA_FILE, "w", encoding="utf8") as f:
+            json.dump({"matches": [other]}, f)
+        board = scoreboard(name="STATUS_SECOND_HALF", state="in", completed=False)
+        direct.run_once(NOW, self.fetch(board))
+        self.assertEqual(sum("summary" in c for c in self.calls), 0)
+        e = self.live()["matches"][f"{KICK}|{MATCH['match']}"]
+        self.assertEqual(e["status"], "IN_PLAY")
+        self.assertTrue(e["goals"])                                # buteurs : ils viennent du tableau de bord
+        self.assertNotIn("lineups", e)
+
+    def test_clef_t_nombre_n_est_pas_un_club_suivi(self):
+        self.assertFalse(direct.followed({"teams": ["t123"]}))
+        self.assertTrue(direct.followed({"teams": ["tot", "t123"]}))                # « tot » (Tottenham) commence par t
+        self.assertFalse(direct.followed({}))
 
     def test_cartons_et_remplacements_du_match(self):
         board = scoreboard(name="STATUS_SECOND_HALF", state="in", completed=False)

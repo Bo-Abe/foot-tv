@@ -72,13 +72,19 @@ class DeBoutEnBout(unittest.TestCase):
             if "/standings" in url:
                 if fail_standings:
                     raise OSError("429")
-                row = lambda n, pos, pts: {"position": pos, "points": pts, "playedGames": 18, "team": {"shortName": n}}
+                row = lambda n, pos, pts: {"position": pos, "points": pts, "playedGames": 18, "won": 12, "draw": 4, "lost": 2,
+                                           "goalsFor": 30, "goalsAgainst": 10, "team": {"id": abs(hash(n)) % 9999, "name": n + " FC", "shortName": n}}
                 return json.dumps({"standings": [{"type": "TOTAL", "table": [row("Arsenal", 1, 40), row("Chelsea", 4, 31)]}]}).encode()
             if "status=FINISHED" in url:
                 return json.dumps({"matches": [api_match(past, "Arsenal", "Chelsea", 2, 1, "FINISHED", 7),
                                                api_match(past + timedelta(days=9), "Spurs", "Arsenal", 0, 0, "FINISHED", 8)]}).encode()
             if "/PL/matches" in url:
-                return json.dumps({"matches": [api_match(self.kick, "Arsenal", "Chelsea", mid=99)]}).encode()
+                return json.dumps({"matches": [api_match(self.kick, "Arsenal", "Chelsea", mid=99),
+                                               api_match(self.kick, "Fulham", "Brentford", mid=98)]}).encode()
+            if "/CL/matches" in url:
+                return json.dumps({"matches": [api_match(self.kick, "Arsenal", "Ajax", mid=97),
+                                               api_match(self.kick, "Ajax", "Benfica", mid=96),
+                                               api_match(self.kick, "Fulham", "Ajax", mid=95)]}).encode()
             return json.dumps({"matches": []}).encode()
         return get
 
@@ -98,6 +104,45 @@ class DeBoutEnBout(unittest.TestCase):
         ics_dir = os.path.join(self.tmp.name, "ics")
         self.assertIn("fd99.ics", os.listdir(ics_dir))
         self.assertIn("club-ars.ics", os.listdir(ics_dir))
+
+    def test_tous_les_clubs_des_championnats(self):
+        doc = self.run_main()
+        # « Fulham » ne figure pas dans config.json : il apparaît quand même, avec une clé t<nombre>
+        self.assertIn("Fulham – Brentford", [m["match"] for m in doc["matches"]])
+        m = next(x for x in doc["matches"] if x["match"] == "Fulham – Brentford")
+        self.assertTrue(all(t.startswith("t") and t[1:].isdigit() for t in m["teams"]))
+        for t in m["teams"]:
+            self.assertIn(t, doc["teams"])
+            self.assertIn(t, doc["groups"]["Angleterre"])
+        self.assertEqual(doc["groups"]["Angleterre"], sorted(doc["groups"]["Angleterre"], key=lambda k: doc["teams"][k]))
+        self.assertIn("club-" + m["teams"][0] + ".ics", os.listdir(os.path.join(self.tmp.name, "ics")))
+
+    def test_ligue_des_champions_tous_les_matchs(self):
+        doc = self.run_main()
+        names = [m["match"] for m in doc["matches"]]
+        self.assertIn("Ajax – Benfica", names)                                     # aucun club de config.json
+        self.assertIn("Arsenal – Ajax", names)
+        ajax = next(m for m in doc["matches"] if m["match"] == "Ajax – Benfica")
+        for t in ajax["teams"]:
+            self.assertIn(t, doc["groups"]["Europe"])
+        # un club de championnat garde son pays, même en Ligue des champions
+        fulham_cl = next(m for m in doc["matches"] if m["match"] == "Fulham – Ajax")
+        fulham = next(t for t in fulham_cl["teams"] if doc["teams"][t] == "Fulham")
+        self.assertIn(fulham, doc["groups"]["Angleterre"])
+        self.assertNotIn(fulham, doc["groups"]["Europe"])
+
+    def test_classement_complet(self):
+        doc = self.run_main()
+        (table,) = doc["standings"]["Premier League"]
+        self.assertIsNone(table["g"])
+        first = table["rows"][0]
+        self.assertEqual(first[:3], [1, "ars", "Arsenal"])                    # clé de config.json pour un club suivi
+        self.assertEqual(first[3:], [18, 12, 4, 2, 30, 10, 40])
+
+    def test_classement_conserve_si_l_api_tombe(self):
+        self.run_main()
+        again = self.run_main(fail_standings=True)
+        self.assertIn("Premier League", again["standings"])
 
     def test_classement_en_panne_n_empeche_pas_la_forme(self):
         m = next(x for x in self.run_main(fail_standings=True)["matches"] if x["match"] == "Arsenal – Chelsea")

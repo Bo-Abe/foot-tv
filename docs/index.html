@@ -143,6 +143,24 @@ h3 .n{background:var(--accsoft);color:var(--ink);border-radius:999px;padding:0 7
 .tl .mn{min-width:3.2em;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
 .tl em{color:var(--mute);font-style:normal;font-size:12px}
 .tl i{color:var(--mute);font-style:normal}
+.row1[hidden]{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.cps button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700}
+.cps button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.stw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px}
+.st{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.st th,.st td{padding:7px 5px;text-align:center;border-bottom:1px solid var(--line);font-weight:500}
+.st tbody tr:last-child>*{border-bottom:0}
+.st thead th{font-size:11px;color:var(--mute);text-transform:uppercase;font-weight:700}
+.st .tm{text-align:left;font-weight:700}
+.st .tm button{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.st .tm button:hover,.st .tm button:focus-visible{text-decoration:underline}
+.st tr.on{background:rgba(27,122,67,.14)}
+.st .wide{display:none}
+@media(min-width:560px){.st .wide{display:table-cell}}
+.sg{margin:16px 2px 0;font-size:14px}
+.stn{color:var(--mute);font-size:12px;margin:10px 2px}
 .yd{margin-top:18px}
 .yd summary{cursor:pointer;list-style:none;font-weight:900;font-size:14px;color:var(--mute);padding:8px 0;text-transform:capitalize}
 .yd summary::-webkit-details-marker{display:none}
@@ -189,8 +207,8 @@ details.legal ul{margin:8px 0 0;padding-left:18px}
  </div>
 </header>
 <section class="panel" aria-label="Choix de l'affichage">
- <div class="tabs" role="tablist" aria-label="Vue"><button role="tab" id="tm" aria-selected="true">Championnat</button><button role="tab" id="tc" aria-selected="false">🏆 Ligue des champions</button></div>
- <div class="row1">
+ <div class="tabs" role="tablist" aria-label="Vue"><button role="tab" id="tm" aria-selected="true">Championnat</button><button role="tab" id="tc" aria-selected="false">🏆 Ligue des champions</button><button role="tab" id="tr" aria-selected="false">📊 Classements</button></div>
+ <div class="row1" id="row1">
   <div class="seg" role="group" aria-label="Période" id="per"><button id="bd" aria-pressed="true">Jour</button><button id="bw" aria-pressed="false">Semaine</button><button id="bm" aria-pressed="false">Mois</button></div>
   <button class="fbtn" id="ftog" aria-expanded="false" aria-controls="filters">⚙ Filtres <b id="fn"></b></button>
  </div>
@@ -209,7 +227,7 @@ details.legal ul{margin:8px 0 0;padding-left:18px}
 <div id="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 <div class="foot">
  <p class="legend"><span class="c fr">Canal+ ✓</span> chaîne confirmée par le programme TV · <span class="c fr prob">Canal+</span> chaîne habituelle de la compétition, à vérifier. En-tête de carte : heure de votre appareil ; bulle : heure locale du pays.</p>
- <p>Scores : suivis pendant les matchs à quelques minutes près (source gratuite, non officielle), avec buteurs, cartons, remplacements et compositions quand elles sont publiées. Classement, forme (5 derniers matchs de la compétition) et face-à-face sont mis à jour toutes les heures. Coupes et Ligue Europa : calendrier ESPN, chaînes à confirmer quand elles ne figurent pas dans les programmes TV. Le 📅 d'un match ajoute un rappel 15 minutes avant à votre agenda.</p>
+ <p>Scores : suivis pendant les matchs à quelques minutes près (source gratuite, non officielle), avec buteurs, cartons, remplacements et compositions quand elles sont publiées. Tous les clubs des cinq championnats et de la Ligue des champions sont affichés ; l'onglet Classements donne les tableaux complets. Classement, forme (5 derniers matchs de la compétition) et face-à-face sont mis à jour toutes les heures. Coupes et Ligue Europa : calendrier ESPN, chaînes à confirmer quand elles ne figurent pas dans les programmes TV. Le 📅 d'un match ajoute un rappel 15 minutes avant à votre agenda.</p>
  <details class="legal"><summary>Sources et mentions</summary>
   <ul>
    <li>Matchs, scores et buteurs : football-data.org. Programmes TV : epgshare01.online (source non officielle). Les chaînes « habituelles » sont indicatives.</li>
@@ -227,7 +245,7 @@ const GROUPS=[["France",["psg","om","lyo","rcl","mon","lil","nic"]],["Angleterre
 const TZ={us:["America/New_York","États-Unis (ET)"],fr:["Europe/Paris","France"],uk:["Europe/London","Royaume-Uni"],es:["Europe/Madrid","Espagne"],it:["Europe/Rome","Italie"]};
 let D={teams:{},matches:[]},raw="",loaded=false,failed=false,offline=false,fetchedAt=null,lastH=null,LIVE={},liveRaw="{}";
 const openL=new Set();
-let week=0,mode="d",dayoff=0,tab="m",view="c",sel=new Set(),cs=new Set(CCALL),col=new Set(),q="";
+let week=0,mode="d",dayoff=0,tab="m",stc="",view="c",sel=new Set(),cs=new Set(CCALL),col=new Set(),q="";
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 col=new Set(csv(store.get("col")));
 if(store.get("hier")!=="0")openL.add("__hier");
@@ -243,7 +261,8 @@ function readURL(){
  if(p.has("equipes"))sel=new Set(csv(p.get("equipes")));
  if(p.get("vue")==="mois")mode="m";else if(p.get("vue")==="semaine")mode="w";
  const dj=parseInt(p.get("jour"),10);if(dj>=0&&dj<=MAXD)dayoff=dj;
- if(p.get("onglet")==="ldc")tab="c";
+ if(p.get("onglet")==="ldc")tab="c";else if(p.get("onglet")==="classements")tab="r";
+ if(p.get("champ"))stc=p.get("champ");
  if(p.get("tri")==="heure")view="h";
  const w=parseInt(p.get("sem"),10);if(w>=0&&w<=MAXW)week=w;
  if(p.has("pays")){const c=csv(p.get("pays")).filter(x=>CCALL.includes(x));if(c.length)cs=new Set(c)}
@@ -251,7 +270,7 @@ function readURL(){
 function buildURL(){
  const p=new URLSearchParams();
  if(sel.size)p.set("equipes",[...sel].join(","));
- if(tab==="c")p.set("onglet","ldc");
+ if(tab==="c")p.set("onglet","ldc");else if(tab==="r"){p.set("onglet","classements");if(stc)p.set("champ",stc)}
  if(view==="h")p.set("tri","heure");
  if(mode==="m")p.set("vue","mois");else if(mode==="w"){p.set("vue","semaine");if(week)p.set("sem",week)}else if(dayoff)p.set("jour",dayoff);
  if(cs.size<CCALL.length)p.set("pays",CCALL.filter(c=>cs.has(c)).join(","));
@@ -306,8 +325,9 @@ function tv(m,k){
 
 /* Contrôles */
 function groups(){
- const have=new Set(Object.keys(D.teams)),seen=new Set(),out=[];
- for(const[g,l]of GROUPS){const v=l.filter(i=>have.has(i));v.forEach(i=>seen.add(i));if(v.length)out.push([g,v])}
+ const have=new Set(Object.keys(D.teams)),seen=new Set(),out=[],X=D.groups||{};
+ for(const[g,l]of GROUPS){const v=[...l,...(X[g]||[])].filter(i=>have.has(i));v.forEach(i=>seen.add(i));if(v.length)out.push([g,v])}
+ for(const[g,l]of Object.entries(X)){if(GROUPS.some(y=>y[0]===g))continue;const v=l.filter(i=>have.has(i)&&!seen.has(i));v.forEach(i=>seen.add(i));if(v.length)out.push([g,v])}
  const rest=[...have].filter(i=>!seen.has(i));if(rest.length)out.push(["Autres",rest]);return out}
 function drawTeams(){
  const chip=i=>`<button class="tchip" data-t="${esc(i)}" aria-pressed="${sel.has(i)}">${esc(D.teams[i])}</button>`,fq=fold(q.trim());
@@ -321,8 +341,9 @@ function drawCountries(){
  $("cf").innerHTML=rows().map(c=>`<button data-c="${c}" aria-pressed="${cs.has(c)}" aria-label="Chaînes ${TZ[c][1]}">${c.toUpperCase()}</button>`).join("")}
 function ctl(){
  const{a,b,cl,off,mx}=win();
- $("tm").setAttribute("aria-selected",!cl);$("tc").setAttribute("aria-selected",cl);
- $("nav").hidden=mode==="m";$("prev").disabled=off===0;$("next").disabled=off===mx;$("today").hidden=mode==="m"||off===0;
+ $("tm").setAttribute("aria-selected",tab==="m");$("tc").setAttribute("aria-selected",cl);$("tr").setAttribute("aria-selected",tab==="r");
+ $("row1").hidden=tab==="r";if(tab==="r")$("filters").hidden=true;
+ $("nav").hidden=mode==="m"||tab==="r";$("prev").disabled=off===0;$("next").disabled=off===mx;$("today").hidden=mode==="m"||off===0||tab==="r";
  $("prev").setAttribute("aria-label",mode==="d"?"Jour précédent":"Semaine précédente");$("next").setAttribute("aria-label",mode==="d"?"Jour suivant":"Semaine suivante");
  for(const[id,v]of[["bd",mode==="d"],["bw",mode==="w"],["bm",mode==="m"],["vh",view==="h"],["vc",view==="c"]])$(id).setAttribute("aria-pressed",v);
  const s={day:"numeric",month:"short"};$("range").textContent=mode==="d"?f(a,{weekday:"long",day:"numeric",month:"long"}):mode==="w"?f(a,s)+" – "+f(new Date(+b-1),s):"31 prochains jours";
@@ -334,9 +355,26 @@ function ctl(){
  document.querySelectorAll("#cf button").forEach(e=>e.setAttribute("aria-pressed",cs.has(e.dataset.c)));
 }
 
+/* Classements : tableau complet d'un championnat ; un clic sur un club affiche ses matchs */
+function renderTable(){
+ $("count").textContent="";$("hint").hidden=true;
+ const S=D.standings||{},ks=Object.keys(S);let h;
+ if(!ks.length)h=`<div class="empty"><div class="big" aria-hidden="true">📊</div><p>Les classements ne sont pas encore disponibles.</p></div>`;
+ else{
+  if(!S[stc])stc=ks[0];
+  const sg=n=>n>0?"+"+n:String(n);
+  h=`<div class="cps" role="group" aria-label="Championnat">${ks.map(k=>`<button data-act="cp" data-v="${esc(k)}" aria-pressed="${k===stc}">${esc(k)}</button>`).join("")}</div>`
+   +S[stc].map(t=>`${t.g?`<h3 class="sg">${esc(t.g)}</h3>`:""}<div class="stw"><table class="st"><caption class="vh">Classement : ${esc(stc)}</caption><thead><tr><th scope="col">#</th><th scope="col" class="tm">Équipe</th><th scope="col" title="Matchs joués">J</th><th scope="col" title="Victoires">V</th><th scope="col" title="Nuls">N</th><th scope="col" title="Défaites">D</th><th scope="col" class="wide" title="Buts pour : contre">Buts</th><th scope="col" title="Différence de buts">Diff</th><th scope="col" title="Points">Pts</th></tr></thead><tbody>${t.rows.map(([p,k,n,j,v,nu,d,bp,bc,pts])=>{
+    const nm=k&&D.teams[k]?D.teams[k]:n;
+    return `<tr${k&&sel.has(k)?' class="on"':""}><td>${p}</td><th scope="row" class="tm">${k&&D.teams[k]?`<button data-act="team" data-t="${esc(k)}" title="Voir les matchs de ${esc(nm)}">${esc(nm)}</button>`:esc(nm)}</th><td>${j}</td><td>${v}</td><td>${nu}</td><td>${d}</td><td class="wide">${bp}:${bc}</td><td>${sg(bp-bc)}</td><td><b>${pts}</b></td></tr>`}).join("")}</tbody></table></div>`).join("")
+   +`<p class="stn">Touchez un club pour voir ses matchs. Classement général, mis à jour toutes les heures.</p>`}
+ if(h!==lastH){hidePop();$("list").innerHTML=h;lastH=h}
+}
+
 /* Liste (mise à jour du DOM seulement si le HTML change) */
 function renderList(){
  if(!loaded&&!failed)return;
+ if(tab==="r"&&loaded)return renderTable();
  const now=new Date(),{today,cl,a,b,off,mx}=win(),dkey=t=>t.toDateString(),tom=new Date(+today+DAY),names=[...sel].map(i=>D.teams[i]).filter(Boolean),all=D.matches.map(mg);
  const r=all.filter(m=>{const t=new Date(m.utc);return t>=a&&t<b&&keep(m,cl)}).sort((x,y)=>(isDone(x,now)-isDone(y,now))||(x.utc<y.utc?-1:x.utc>y.utc?1:0));
  const days=new Map();for(const m of r.slice().sort((x,y)=>x.utc<y.utc?-1:1)){const k=dkey(new Date(m.utc));if(!days.has(k))days.set(k,[])}
@@ -405,7 +443,7 @@ $("clear").onclick=()=>{sel.clear();upd()};
 $("save").onclick=()=>{store.set("mine",[...sel].join(","));ctl();toast("Équipes enregistrées ★")};
 $("mine").onclick=()=>{sel=new Set(csv(store.get("mine")).filter(i=>D.teams[i]));upd()};
 $("cf").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c;if(cs.has(c)){if(cs.size>1)cs.delete(c)}else cs.add(c);upd()};
-$("tm").onclick=()=>{tab="m";drawCountries();upd()};$("tc").onclick=()=>{tab="c";drawCountries();upd()};
+$("tm").onclick=()=>{tab="m";drawCountries();upd()};$("tc").onclick=()=>{tab="c";drawCountries();upd()};$("tr").onclick=()=>{tab="r";upd()};
 $("vh").onclick=()=>{view="h";upd()};$("vc").onclick=()=>{view="c";upd()};
 $("bd").onclick=()=>{mode="d";upd()};$("bw").onclick=()=>{mode="w";upd()};$("bm").onclick=()=>{mode="m";upd()};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
@@ -414,6 +452,8 @@ $("list").addEventListener("click",e=>{
  const a=e.target.closest("[data-act]");if(!a)return;
  if(a.dataset.act==="goto"){const v=+a.dataset.v;mode==="d"?dayoff=v:week=v;upd();scrollTo({top:0,behavior:"smooth"})}
  else if(a.dataset.act==="all"){sel.clear();upd()}
+ else if(a.dataset.act==="cp"){stc=a.dataset.v;upd()}
+ else if(a.dataset.act==="team"){sel=new Set([a.dataset.t]);tab="m";mode="m";drawCountries();upd();scrollTo({top:0,behavior:"smooth"})}
  else if(a.dataset.act==="today"){dayoff=0;week=0;upd();scrollTo({top:0,behavior:"smooth"})}
  else if(a.dataset.act==="copy"){const u=a.dataset.url;navigator.clipboard.writeText(u).then(()=>toast("Lien copié ✓"),()=>prompt("Copiez ce lien :",u))}
  else if(a.dataset.act==="retry"){failed=false;load()}});
