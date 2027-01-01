@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "teams": {
-  "t63": "Fulham",
-  "t1076": "Coventry City",
-  "t402": "Brentford",
-  "t351": "Nottingham",
-  "t71": "Sunderland",
-  "t354": "Crystal Palace",
-  "t1044": "Bournemouth",
-  "t349": "Ipswich Town",
   "t341": "Leeds United",
   "t62": "Everton",
   "t397": "Brighton Hove",
+  "t402": "Brentford",
+  "t354": "Crystal Palace",
+  "t349": "Ipswich Town",
+  "t71": "Sunderland",
   "t322": "Hull City",
+  "t1076": "Coventry City",
+  "t351": "Nottingham",
+  "t63": "Fulham",
+  "t1044": "Bournemouth",
   "t87": "Rayo Vallecano",
   "t88": "Levante",
   "t95": "Valencia",
@@ -1834,1019 +1834,6 @@
  },
  "matches": [
   {
-   "uid": "fd560712",
-   "utc": "2026-12-30T19:30:00Z",
-   "timeTbc": false,
-   "match": "Fulham – Arsenal",
-   "teams": [
-    "t63",
-    "ars"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 1",
-    "CANAL+SPORT360"
-   ],
-   "uk": [
-    "Sky Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport  251",
-    "Sky Sport 4K"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr",
-    "it"
-   ],
-   "status": "FINISHED",
-   "score": [
-    1,
-    2
-   ],
-   "form": [
-    [
-     [
-      "N",
-      "Everton",
-      2,
-      2,
-      "e",
-      "2026-12-06"
-     ],
-     [
-      "D",
-      "Brentford",
-      0,
-      2,
-      "d",
-      "2026-12-12"
-     ],
-     [
-      "D",
-      "Leeds United",
-      0,
-      3,
-      "e",
-      "2026-12-19"
-     ],
-     [
-      "D",
-      "Brighton Hove",
-      0,
-      4,
-      "d",
-      "2026-12-26"
-     ],
-     [
-      "D",
-      "Arsenal",
-      1,
-      2,
-      "d",
-      "2026-12-30"
-     ]
-    ],
-    [
-     [
-      "N",
-      "Tottenham",
-      1,
-      1,
-      "e",
-      "2026-12-06"
-     ],
-     [
-      "V",
-      "Bournemouth",
-      4,
-      1,
-      "d",
-      "2026-12-13"
-     ],
-     [
-      "V",
-      "Man United",
-      3,
-      2,
-      "d",
-      "2026-12-20"
-     ],
-     [
-      "N",
-      "Crystal Palace",
-      1,
-      1,
-      "e",
-      "2026-12-27"
-     ],
-     [
-      "V",
-      "Fulham",
-      2,
-      1,
-      "e",
-      "2026-12-30"
-     ]
-    ]
-   ],
-   "rank": [
-    [
-     18,
-     13,
-     18
-    ],
-    [
-     1,
-     41,
-     18
-    ]
-   ],
-   "h2h": [
-    [
-     "2026-12-30",
-     "Fulham",
-     "Arsenal",
-     1,
-     2
-    ]
-   ],
-   "at": {
-    "fr": "2026-12-30T19:25:00Z",
-    "it": "2026-12-30T19:00:00Z"
-   }
-  },
-  {
-   "uid": "fd560713",
-   "utc": "2026-12-30T19:30:00Z",
-   "timeTbc": false,
-   "match": "Coventry City – Brentford",
-   "teams": [
-    "t1076",
-    "t402"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 7"
-   ],
-   "uk": [
-    "Sky Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport ou DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr"
-   ],
-   "status": "FINISHED",
-   "score": [
-    1,
-    3
-   ],
-   "form": [
-    [
-     [
-      "D",
-      "Man United",
-      1,
-      3,
-      "e",
-      "2026-12-05"
-     ],
-     [
-      "D",
-      "Aston Villa",
-      0,
-      6,
-      "d",
-      "2026-12-13"
-     ],
-     [
-      "N",
-      "Bournemouth",
-      1,
-      1,
-      "e",
-      "2026-12-19"
-     ],
-     [
-      "D",
-      "Chelsea",
-      1,
-      3,
-      "d",
-      "2026-12-27"
-     ],
-     [
-      "D",
-      "Brentford",
-      1,
-      3,
-      "d",
-      "2026-12-30"
-     ]
-    ],
-    [
-     [
-      "N",
-      "Man City",
-      1,
-      1,
-      "d",
-      "2026-12-05"
-     ],
-     [
-      "V",
-      "Fulham",
-      2,
-      0,
-      "e",
-      "2026-12-12"
-     ],
-     [
-      "D",
-      "Newcastle",
-      1,
-      4,
-      "d",
-      "2026-12-19"
-     ],
-     [
-      "N",
-      "Ipswich Town",
-      0,
-      0,
-      "e",
-      "2026-12-26"
-     ],
-     [
-      "V",
-      "Coventry City",
-      3,
-      1,
-      "e",
-      "2026-12-30"
-     ]
-    ]
-   ],
-   "rank": [
-    [
-     17,
-     16,
-     18
-    ],
-    [
-     6,
-     29,
-     18
-    ]
-   ],
-   "h2h": [
-    [
-     "2026-12-30",
-     "Coventry City",
-     "Brentford",
-     1,
-     3
-    ]
-   ],
-   "at": {
-    "fr": "2026-12-30T19:25:00Z"
-   }
-  },
-  {
-   "uid": "fd560715",
-   "utc": "2026-12-30T19:30:00Z",
-   "timeTbc": false,
-   "match": "Newcastle – Nottingham",
-   "teams": [
-    "new",
-    "t351"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 5"
-   ],
-   "uk": [
-    "Sky Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport  253"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr",
-    "it"
-   ],
-   "status": "FINISHED",
-   "score": [
-    2,
-    2
-   ],
-   "form": [
-    [
-     [
-      "D",
-      "Sunderland",
-      0,
-      1,
-      "d",
-      "2026-12-06"
-     ],
-     [
-      "V",
-      "Ipswich Town",
-      3,
-      0,
-      "e",
-      "2026-12-12"
-     ],
-     [
-      "V",
-      "Brentford",
-      4,
-      1,
-      "e",
-      "2026-12-19"
-     ],
-     [
-      "D",
-      "Man City",
-      1,
-      2,
-      "d",
-      "2026-12-26"
-     ],
-     [
-      "N",
-      "Nottingham",
-      2,
-      2,
-      "d",
-      "2026-12-30"
-     ]
-    ],
-    [
-     [
-      "N",
-      "Brighton Hove",
-      0,
-      0,
-      "d",
-      "2026-12-05"
-     ],
-     [
-      "N",
-      "Sunderland",
-      2,
-      2,
-      "e",
-      "2026-12-13"
-     ],
-     [
-      "V",
-      "Everton",
-      2,
-      1,
-      "d",
-      "2026-12-20"
-     ],
-     [
-      "D",
-      "Man United",
-      0,
-      2,
-      "e",
-      "2026-12-27"
-     ],
-     [
-      "N",
-      "Newcastle",
-      2,
-      2,
-      "e",
-      "2026-12-30"
-     ]
-    ]
-   ],
-   "rank": [
-    [
-     9,
-     26,
-     18
-    ],
-    [
-     13,
-     19,
-     18
-    ]
-   ],
-   "h2h": [
-    [
-     "2026-12-30",
-     "Newcastle",
-     "Nottingham",
-     2,
-     2
-    ]
-   ],
-   "at": {
-    "fr": "2026-12-30T19:25:00Z",
-    "it": "2026-12-30T19:00:00Z"
-   }
-  },
-  {
-   "uid": "fd560717",
-   "utc": "2026-12-30T19:30:00Z",
-   "timeTbc": false,
-   "match": "Man United – Sunderland",
-   "teams": [
-    "mun",
-    "t71"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 2"
-   ],
-   "uk": [
-    "Sky Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN 4"
-   ],
-   "it": [
-    "Sky Sport ou DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr",
-    "es"
-   ],
-   "status": "FINISHED",
-   "score": [
-    2,
-    0
-   ],
-   "form": [
-    [
-     [
-      "V",
-      "Coventry City",
-      3,
-      1,
-      "d",
-      "2026-12-05"
-     ],
-     [
-      "D",
-      "Crystal Palace",
-      1,
-      2,
-      "e",
-      "2026-12-13"
-     ],
-     [
-      "D",
-      "Arsenal",
-      2,
-      3,
-      "e",
-      "2026-12-20"
-     ],
-     [
-      "V",
-      "Nottingham",
-      2,
-      0,
-      "d",
-      "2026-12-27"
-     ],
-     [
-      "V",
-      "Sunderland",
-      2,
-      0,
-      "d",
-      "2026-12-30"
-     ]
-    ],
-    [
-     [
-      "V",
-      "Newcastle",
-      1,
-      0,
-      "e",
-      "2026-12-06"
-     ],
-     [
-      "N",
-      "Nottingham",
-      2,
-      2,
-      "d",
-      "2026-12-13"
-     ],
-     [
-      "N",
-      "Crystal Palace",
-      2,
-      2,
-      "d",
-      "2026-12-20"
-     ],
-     [
-      "V",
-      "Everton",
-      2,
-      0,
-      "e",
-      "2026-12-26"
-     ],
-     [
-      "D",
-      "Man United",
-      0,
-      2,
-      "e",
-      "2026-12-30"
-     ]
-    ]
-   ],
-   "rank": [
-    [
-     15,
-     17,
-     18
-    ],
-    [
-     16,
-     17,
-     18
-    ]
-   ],
-   "h2h": [
-    [
-     "2026-12-30",
-     "Man United",
-     "Sunderland",
-     2,
-     0
-    ]
-   ],
-   "at": {
-    "fr": "2026-12-30T19:25:00Z",
-    "es": "2026-12-30T19:20:00Z"
-   }
-  },
-  {
-   "uid": "fd560721",
-   "utc": "2026-12-30T19:30:00Z",
-   "timeTbc": false,
-   "match": "Crystal Palace – Bournemouth",
-   "teams": [
-    "t354",
-    "t1044"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 6"
-   ],
-   "uk": [
-    "Sky Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport ou DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr"
-   ],
-   "status": "FINISHED",
-   "score": [
-    0,
-    2
-   ],
-   "form": [
-    [
-     [
-      "N",
-      "Aston Villa",
-      3,
-      3,
-      "e",
-      "2026-12-05"
-     ],
-     [
-      "V",
-      "Man United",
-      2,
-      1,
-      "d",
-      "2026-12-13"
-     ],
-     [
-      "N",
-      "Sunderland",
-      2,
-      2,
-      "e",
-      "2026-12-20"
-     ],
-     [
-      "N",
-      "Arsenal",
-      1,
-      1,
-      "d",
-      "2026-12-27"
-     ],
-     [
-      "D",
-      "Bournemouth",
-      0,
-      2,
-      "d",
-      "2026-12-30"
-     ]
-    ],
-    [
-     [
-      "D",
-      "Hull City",
-      0,
-      2,
-      "d",
-      "2026-12-05"
-     ],
-     [
-      "D",
-      "Arsenal",
-      1,
-      4,
-      "e",
-      "2026-12-13"
-     ],
-     [
-      "N",
-      "Coventry City",
-      1,
-      1,
-      "d",
-      "2026-12-19"
-     ],
-     [
-      "D",
-      "Tottenham",
-      0,
-      1,
-      "e",
-      "2026-12-26"
-     ],
-     [
-      "V",
-      "Crystal Palace",
-      2,
-      0,
-      "e",
-      "2026-12-30"
-     ]
-    ]
-   ],
-   "rank": [
-    [
-     19,
-     13,
-     18
-    ],
-    [
-     10,
-     26,
-     18
-    ]
-   ],
-   "h2h": [
-    [
-     "2026-12-30",
-     "Crystal Palace",
-     "Bournemouth",
-     0,
-     2
-    ]
-   ],
-   "at": {
-    "fr": "2026-12-30T19:25:00Z"
-   }
-  },
-  {
-   "uid": "fd560714",
-   "utc": "2026-12-30T20:15:00Z",
-   "timeTbc": false,
-   "match": "Aston Villa – Liverpool",
-   "teams": [
-    "avl",
-    "liv"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 3"
-   ],
-   "uk": [
-    "Sky Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN"
-   ],
-   "it": [
-    "Sky Sport Arena"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr",
-    "it"
-   ],
-   "status": "FINISHED",
-   "score": [
-    2,
-    5
-   ],
-   "form": [
-    [
-     [
-      "N",
-      "Crystal Palace",
-      3,
-      3,
-      "d",
-      "2026-12-05"
-     ],
-     [
-      "V",
-      "Coventry City",
-      6,
-      0,
-      "e",
-      "2026-12-13"
-     ],
-     [
-      "V",
-      "Chelsea",
-      2,
-      0,
-      "e",
-      "2026-12-21"
-     ],
-     [
-      "V",
-      "Leeds United",
-      2,
-      0,
-      "d",
-      "2026-12-26"
-     ],
-     [
-      "D",
-      "Liverpool",
-      2,
-      5,
-      "d",
-      "2026-12-30"
-     ]
-    ],
-    [
-     [
-      "D",
-      "Chelsea",
-      0,
-      3,
-      "e",
-      "2026-12-05"
-     ],
-     [
-      "N",
-      "Leeds United",
-      0,
-      0,
-      "d",
-      "2026-12-12"
-     ],
-     [
-      "V",
-      "Tottenham",
-      2,
-      1,
-      "d",
-      "2026-12-19"
-     ],
-     [
-      "N",
-      "Hull City",
-      1,
-      1,
-      "e",
-      "2026-12-26"
-     ],
-     [
-      "V",
-      "Aston Villa",
-      5,
-      2,
-      "e",
-      "2026-12-30"
-     ]
-    ]
-   ],
-   "rank": [
-    [
-     8,
-     28,
-     18
-    ],
-    [
-     4,
-     33,
-     18
-    ]
-   ],
-   "h2h": [
-    [
-     "2026-12-30",
-     "Aston Villa",
-     "Liverpool",
-     2,
-     5
-    ]
-   ],
-   "at": {
-    "fr": "2026-12-30T20:10:00Z",
-    "it": "2026-12-30T20:10:00Z"
-   }
-  },
-  {
-   "uid": "fd560718",
-   "utc": "2026-12-30T20:15:00Z",
-   "timeTbc": false,
-   "match": "Ipswich Town – Chelsea",
-   "teams": [
-    "t349",
-    "che"
-   ],
-   "comp": "Premier League",
-   "fr": [
-    "CANAL+LIVE 4"
-   ],
-   "uk": [
-    "Sky Sports ou TNT Sports"
-   ],
-   "es": [
-    "DAZN 3"
-   ],
-   "it": [
-    "Sky Sport ou DAZN"
-   ],
-   "us": [],
-   "blackout": false,
-   "confirmed": [
-    "fr",
-    "es"
-   ],
-   "status": "FINISHED",
-   "score": [
-    0,
-    4
-   ],
-   "form": [
-    [
-     [
-      "D",
-      "Leeds United",
-      1,
-      2,
-      "e",
-      "2026-12-05"
-     ],
-     [
-      "D",
-      "Newcastle",
-      0,
-      3,
-      "d",
-      "2026-12-12"
-     ],
-     [
-      "D",
-      "Brighton Hove",
-      0,
-      4,
-      "e",
-      "2026-12-20"
-     ],
-     [
-      "N",
-      "Brentford",
-      0,
-      0,
-      "d",
-      "2026-12-26"
-     ],
-     [
-      "D",
-      "Chelsea",
-      0,
-      4,
-      "d",
-      "2026-12-30"
-     ]
-    ],
-    [
-     [
-      "V",
-      "Liverpool",
-      3,
-      0,
-      "d",
-      "2026-12-05"
-     ],
-     [
-      "N",
-      "Man City",
-      3,
-      3,
-      "e",
-      "2026-12-12"
-     ],
-     [
-      "D",
-      "Aston Villa",
-      0,
-      2,
-      "d",
-      "2026-12-21"
-     ],
-     [
-      "V",
-      "Coventry City",
-      3,
-      1,
-      "e",
-      "2026-12-27"
-     ],
-     [
-      "V",
-      "Ipswich Town",
-      4,
-      0,
-      "e",
-      "2026-12-30"
-     ]
-    ]
-   ],
-   "rank": [
-    [
-     20,
-     13,
-     18
-    ],
-    [
-     7,
-     29,
-     18
-    ]
-   ],
-   "h2h": [
-    [
-     "2026-12-30",
-     "Ipswich Town",
-     "Chelsea",
-     0,
-     4
-    ]
-   ],
-   "at": {
-    "fr": "2026-12-30T20:10:00Z",
-    "es": "2026-12-30T20:05:00Z"
-   }
-  },
-  {
    "uid": "fd560724",
    "utc": "2027-01-01T20:00:00Z",
    "timeTbc": false,
@@ -3886,11 +2873,13 @@
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport  258"
    ],
    "us": [],
    "blackout": true,
-   "confirmed": [],
+   "confirmed": [
+    "it"
+   ],
    "form": [
     [
      [
@@ -3988,7 +2977,10 @@
      25,
      18
     ]
-   ]
+   ],
+   "at": {
+    "it": "2027-01-02T14:30:00Z"
+   }
   },
   {
    "uid": "fd560727",
@@ -4135,11 +3127,13 @@
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport  259"
    ],
    "us": [],
    "blackout": true,
-   "confirmed": [],
+   "confirmed": [
+    "it"
+   ],
    "form": [
     [
      [
@@ -4237,7 +3231,10 @@
      13,
      18
     ]
-   ]
+   ],
+   "at": {
+    "it": "2027-01-02T14:30:00Z"
+   }
   },
   {
    "uid": "fd564800",
@@ -4891,17 +3888,18 @@
     "TNT Sports 2 HD"
    ],
    "es": [
-    "DAZN"
+    "DAZN 2"
    ],
    "it": [
+    "Sky Sport  251",
     "Sky Sport 4K",
-    "Sky Sport Calcio",
-    "Sky Sport Uno"
+    "Sky Sport Calcio"
    ],
    "us": [],
    "blackout": false,
    "confirmed": [
     "uk",
+    "es",
     "it"
    ],
    "form": [
@@ -5004,7 +4002,8 @@
    ],
    "at": {
     "uk": "2027-01-02T19:30:00Z",
-    "it": "2027-01-02T19:40:00Z"
+    "es": "2027-01-02T19:38:00Z",
+    "it": "2027-01-02T19:00:00Z"
    }
   },
   {
@@ -5653,11 +4652,13 @@
     "DAZN"
    ],
    "it": [
-    "DAZN ou Sky Sport"
+    "DAZN 1"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": [],
+   "confirmed": [
+    "it"
+   ],
    "form": [
     [
      [
@@ -5755,7 +4756,10 @@
      15,
      16
     ]
-   ]
+   ],
+   "at": {
+    "it": "2027-01-03T11:30:00Z"
+   }
   },
   {
    "uid": "fd564806",
@@ -5896,17 +4900,21 @@
     "Canal+"
    ],
    "uk": [
-    "Sky Sports ou TNT Sports"
+    "SkySpMainEvHD"
    ],
    "es": [
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport 4K",
+    "Sky Sport Uno"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": [],
+   "confirmed": [
+    "uk",
+    "it"
+   ],
    "form": [
     [
      [
@@ -6004,7 +5012,11 @@
      26,
      18
     ]
-   ]
+   ],
+   "at": {
+    "uk": "2027-01-03T14:00:00Z",
+    "it": "2027-01-03T13:55:00Z"
+   }
   },
   {
    "uid": "fd559586",
@@ -6150,11 +5162,13 @@
     "DAZN"
    ],
    "it": [
-    "DAZN ou Sky Sport"
+    "DAZN 2"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": [],
+   "confirmed": [
+    "it"
+   ],
    "form": [
     [
      [
@@ -6252,7 +5266,10 @@
      23,
      16
     ]
-   ]
+   ],
+   "at": {
+    "it": "2027-01-03T14:00:00Z"
+   }
   },
   {
    "uid": "fd558470",
@@ -6765,17 +5782,22 @@
     "Canal+"
    ],
    "uk": [
-    "Sky Sports ou TNT Sports"
+    "Sky Sports Ultra HD 1",
+    "SkySp PL HD",
+    "SkySpMainEvHD"
    ],
    "es": [
     "DAZN"
    ],
    "it": [
-    "Sky Sport ou DAZN"
+    "Sky Sport Uno"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": [],
+   "confirmed": [
+    "uk",
+    "it"
+   ],
    "form": [
     [
      [
@@ -6873,7 +5895,11 @@
      24,
      18
     ]
-   ]
+   ],
+   "at": {
+    "uk": "2027-01-03T16:00:00Z",
+    "it": "2027-01-03T16:25:00Z"
+   }
   },
   {
    "uid": "fd558472",
@@ -6889,17 +5915,21 @@
     "DAZN ou beIN SPORTS"
    ],
    "uk": [
-    "Premier Sports ou TNT Sports"
+    "BBC ALBA HD"
    ],
    "es": [
     "DAZN"
    ],
    "it": [
-    "DAZN ou Sky Sport"
+    "Sky Sport 4K",
+    "Sky Sport Calcio"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": [],
+   "confirmed": [
+    "uk",
+    "it"
+   ],
    "form": [
     [
      [
@@ -6997,7 +6027,11 @@
      21,
      16
     ]
-   ]
+   ],
+   "at": {
+    "uk": "2027-01-03T16:55:00Z",
+    "it": "2027-01-03T16:55:00Z"
+   }
   },
   {
    "uid": "fd564801",
@@ -7387,17 +6421,20 @@
     "DAZN ou beIN SPORTS"
    ],
    "uk": [
-    "Premier Sports ou TNT Sports"
+    "TNT Sports 1 HD"
    ],
    "es": [
     "DAZN"
    ],
    "it": [
-    "DAZN ou Sky Sport"
+    "DAZN 1"
    ],
    "us": [],
    "blackout": false,
-   "confirmed": [],
+   "confirmed": [
+    "uk",
+    "it"
+   ],
    "form": [
     [
      [
@@ -7495,7 +6532,11 @@
      27,
      16
     ]
-   ]
+   ],
+   "at": {
+    "uk": "2027-01-03T19:30:00Z",
+    "it": "2027-01-03T19:45:00Z"
+   }
   },
   {
    "uid": "fd564804",
@@ -7512,7 +6553,7 @@
     "Disney+"
    ],
    "uk": [
-    "Premier Sports ou Disney+"
+    "Premier Sports 1 HD"
    ],
    "es": [
     "Movistar Plus+ ou DAZN"
@@ -7522,7 +6563,9 @@
    ],
    "us": [],
    "blackout": false,
-   "confirmed": [],
+   "confirmed": [
+    "uk"
+   ],
    "form": [
     [
      [
@@ -7620,7 +6663,10 @@
      19,
      17
     ]
-   ]
+   ],
+   "at": {
+    "uk": "2027-01-03T19:55:00Z"
+   }
   },
   {
    "uid": "fd564803",
@@ -38474,7 +37520,140 @@
      1
     ]
    ]
+  },
+  {
+   "uid": "fd560763",
+   "utc": "2027-02-01T20:00:00Z",
+   "timeTbc": false,
+   "match": "Brentford – Man United",
+   "teams": [
+    "t402",
+    "mun"
+   ],
+   "comp": "Premier League",
+   "fr": [
+    "Canal+"
+   ],
+   "uk": [
+    "Sky Sports ou TNT Sports"
+   ],
+   "es": [
+    "DAZN"
+   ],
+   "it": [
+    "Sky Sport ou DAZN"
+   ],
+   "us": [],
+   "blackout": false,
+   "confirmed": [],
+   "form": [
+    [
+     [
+      "N",
+      "Man City",
+      1,
+      1,
+      "d",
+      "2026-12-05"
+     ],
+     [
+      "V",
+      "Fulham",
+      2,
+      0,
+      "e",
+      "2026-12-12"
+     ],
+     [
+      "D",
+      "Newcastle",
+      1,
+      4,
+      "d",
+      "2026-12-19"
+     ],
+     [
+      "N",
+      "Ipswich Town",
+      0,
+      0,
+      "e",
+      "2026-12-26"
+     ],
+     [
+      "V",
+      "Coventry City",
+      3,
+      1,
+      "e",
+      "2026-12-30"
+     ]
+    ],
+    [
+     [
+      "V",
+      "Coventry City",
+      3,
+      1,
+      "d",
+      "2026-12-05"
+     ],
+     [
+      "D",
+      "Crystal Palace",
+      1,
+      2,
+      "e",
+      "2026-12-13"
+     ],
+     [
+      "D",
+      "Arsenal",
+      2,
+      3,
+      "e",
+      "2026-12-20"
+     ],
+     [
+      "V",
+      "Nottingham",
+      2,
+      0,
+      "d",
+      "2026-12-27"
+     ],
+     [
+      "V",
+      "Sunderland",
+      2,
+      0,
+      "d",
+      "2026-12-30"
+     ]
+    ]
+   ],
+   "rank": [
+    [
+     6,
+     29,
+     18
+    ],
+    [
+     15,
+     17,
+     18
+    ]
+   ],
+   "h2h": [
+    [
+     "2026-11-28",
+     "Man United",
+     "Brentford",
+     0,
+     4
+    ]
+   ]
   }
  ],
- "generatedAt": "2026-12-31T18:43:04Z"
+ "generatedAt": "2027-01-01T00:31:39Z"
 }
